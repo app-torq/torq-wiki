@@ -1,0 +1,54 @@
+---
+title: Public Vehicle Links
+sidebar_label: Public vehicle links
+---
+
+*Available since `v1.10.0` · Default: **Off** for every vehicle · Access: Read-only, no sign-in required.*
+
+A vehicle can have a public link that shares its maintenance record with anyone who holds the URL — useful when dropping a car off at a workshop or showing a buyer that the vehicle has been properly maintained.
+
+## What the public page shows
+
+| Visibility | Included data |
+|---|---|
+| **Always shown** | Make, model, year, vehicle details (chassis/engine code, displacement, power, fuel), current odometer or hours; **Upcoming maintenance** (overdue, due-soon, and upcoming reminders with remaining distance/time/hours); **Service history** (date, reading, category, brand, specification, quantity, part numbers); **Specifications** (spec sheet + manual entries); your [shop name and logo](/docs/access-and-branding/shop-name-and-logo) if configured |
+| **Only when enabled** | Costs, license plate, VIN, **Accessories** (since `v1.16.0`: name, manufacturer, model, part number, installation/removal date, warranty end, reading when fitted) |
+| **Never shown** | Notes, attachments and photos, repair projects, user names, and accessory costs or dealers |
+
+The public page adapts to the visitor's browser language (English or German), formats values using the instance's default units (**Settings → Instance**), and prints cleanly from the browser.
+
+## Enabling a public link
+
+On the vehicle's **Overview**, open the **Public link** section inside the [QR code](/docs/projects-and-sharing/qr-codes) card:
+
+1. Click **Turn on** to generate the link (disabled for all vehicles by default).
+2. **Copy** the URL, or switch the QR code above to **Public link** to download or print a label reading *"Scan to see the maintenance record"*.
+3. Under **Also show**, toggle costs, license plate, VIN, or accessories. Changes take effect immediately without changing the URL.
+
+Users whose [role](/docs/access-and-branding/roles-and-permissions) grants **Manage the public link** on the vehicle can turn it on, configure visibility, renew, or turn it off; other users with vehicle access can view and copy the existing URL.
+
+## Renewing, pausing, and disabling
+
+- **Renew link:** Generates a brand-new URL. The old link (and any printed public QR codes) stops working immediately.
+- **Turn off:** Disables the link. Turning it back on later generates a new URL.
+- **Archiving a vehicle:** Pauses its public link; restoring the vehicle reactivates the same link. Deleting a vehicle deletes its link.
+
+Any disabled, renewed, paused, or invalid link returns `"Link not found"` without revealing which state applies.
+
+## Administrator controls
+
+Under **Settings → Instance → Public links**, administrators see every vehicle with an active link, who enabled it, when it was last opened, and a **Turn off** button for each. Unchecking **Allow public links** disables the feature server-wide (all existing links return `"Link not found"` until re-enabled).
+
+:::note Demo mode
+In `TORQ_DEMO_MODE=true`, public links cannot be turned on or renewed.
+:::
+
+## Security properties
+
+- Each link uses a random 43-character token that cannot be guessed or derived from the vehicle ID.
+- After 10 failed lookup attempts from one IP address, torq temporarily rate-limits further attempts.
+- The page sends `noindex` headers/meta, disables browser/proxy caching, strips referrers on outbound links, and omits tokens from application logs.
+
+:::tip Treat the link like a key
+Anyone with the URL can view the selected record, and links can be forwarded. Use **Renew link** if a URL was shared more widely than intended.
+:::

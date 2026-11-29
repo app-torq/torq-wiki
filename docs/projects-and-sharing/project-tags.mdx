@@ -1,0 +1,33 @@
+---
+title: Project Tags
+sidebar_label: Project tags
+---
+
+*Available since `v1.6.0` · Configured under **Settings → Project tags**.*
+
+Self-repair projects support free-form **tags** — for example the repair type, affected subsystem, or part manufacturer. Priorities sort; tags filter.
+
+## Tagging projects
+
+Add tags when creating or editing a project. Existing tags are auto-suggested case-insensitively (typing `brembo` matches an existing `Brembo` tag so duplicates aren't created), while typing a new name creates a new tag on the fly.
+
+Tags are `1–40` characters long and cannot contain commas or double quotes (which are reserved for search syntax). Tags have no colors so they stay visually distinct from colored [priorities](/docs/projects-and-sharing/project-priorities).
+
+## Shared tag management
+
+Under **Settings → Project tags**, you can rename a tag across every project at once or delete it.
+
+## Filtering and search
+
+| Method | How it works |
+|---|---|
+| **Filter** | Pick one or more tags in the board or list view to show projects matching **all** selected tags. The selection is stored in the URL so you can bookmark filtered views. |
+| **Search** | Prefix your query with `tags:` to filter by tags alongside text search, e.g. `tags:brake-fluid,brake-discs weak braking`. Wrap tags containing spaces in quotes: `tags:"rear axle"`. Plain text search does not match tags. |
+
+## Display preferences
+
+Board cards and list rows display the first three tags followed by `+ n more`. Under **Settings → Preferences**, each user can adjust how many tags appear (fewer, more, or all).
+
+## API
+
+Endpoints: `GET /repair-tags` and `PATCH/DELETE /repair-tags/{id}`. Projects include `tags`, and `GET /repairs` supports `tag` (repeatable) as well as the `tags:` prefix in `q`. See [API and apps](/docs/operations/api-and-apps).

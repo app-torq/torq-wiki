@@ -1,0 +1,34 @@
+---
+title: QR Codes
+sidebar_label: QR codes
+---
+
+*Available since `v1.9.0` · Found under Vehicle **Overview → QR code** card.*
+
+Every vehicle has a QR code that opens its page directly in torq. Print a label and stick it inside the engine bay, fuel door, or tool chest — scanning it with your phone takes you straight to the vehicle's history so you can log work on the spot.
+
+## Downloading and printing
+
+The vehicle's **Overview** page includes a **QR code** card showing the code and target URL:
+
+| Action | Output |
+|---|---|
+| **Download PNG** | Downloads the QR code image for custom label layouts |
+| **Print label** | Opens a ~7 cm printable label with the vehicle name, license plate, QR code, and your [shop name and logo](/docs/access-and-branding/shop-name-and-logo) if configured (print or save as PDF) |
+
+## Target address
+
+The QR code encodes `<the URL you currently have torq open under>/vehicles/<id>`.
+
+:::warning Don't print `localhost` labels
+If you open torq via `localhost` or `127.0.0.1`, the card warns you because your phone won't be able to reach that address. Always open torq using its LAN IP or public reverse-proxy URL (matching `TORQ_BASE_URL`) before printing labels. If your domain or IP changes later, reprint the labels.
+:::
+
+## Scanning behavior
+
+- Scanning while signed out prompts for sign-in, then redirects to the vehicle.
+- On **iOS**, scanning a QR code with the Camera app opens in Safari rather than the [home-screen PWA](/docs/notifications-and-apps/phone-app), so you'll need to sign in once in Safari.
+
+## QR code for public links
+
+If the vehicle has an active [public vehicle link](/docs/projects-and-sharing/public-vehicle-links), the QR card lets you switch between **Open in torq** and **Public link**. The public QR code opens the read-only maintenance record without signing in, and the printed label reads *"Scan to see the maintenance record"*.

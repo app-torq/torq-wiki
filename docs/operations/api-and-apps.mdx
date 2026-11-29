@@ -1,0 +1,48 @@
+---
+title: API and Apps
+sidebar_label: API and apps
+---
+
+The torq web interface and any external scripts or integrations use the same JSON REST API under `/api/v1`.
+
+| Resource | Link |
+|---|---|
+| **OpenAPI 3.1 contract** | [`openapi.yaml`](https://github.com/app-torq/torq/blob/main/openapi.yaml) — attached to every release |
+| **API guide** | [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md) — authentication, error codes, units, and compatibility rules |
+
+## Signing in & managing devices
+
+- **Browsers** authenticate using the `torq_session` cookie.
+- **Scripts and apps** sign in with `"token": true` and send `Authorization: Bearer <token>`. Like browser sessions, tokens expire after `30 days` of inactivity.
+- `GET /api/v1/instance` returns pre-login instance metadata, including `api_version` for capability detection.
+
+Every user can view all active browser and API sessions under **Settings → Devices** (showing device name, last activity, and IP address) and sign out a single device or all other devices at once.
+
+:::danger Never add CORS headers
+Do **not** add `Access-Control-Allow-Origin` or other CORS headers in torq or in your reverse proxy. Bearer token requests intentionally skip CSRF header checks because browsers cannot send custom `Authorization` headers cross-site without CORS; enabling CORS would bypass that protection.
+:::
+
+## Compatibility & API levels
+
+Within `/api/v1`, changes are strictly additive: existing fields, routes, and error codes are never renamed or removed, and no existing request field becomes required. `api_version` increments whenever a release adds new endpoints or capabilities.
+
+| Level | Release | Additions |
+|---|---|---|
+| `4` | `v1.5.0` | Displacement and power units per vehicle |
+| `5` | `v1.6.0` | Project tags |
+| `6` | `v1.7.0` | Hour meters, hours on entries and reminders, cost per hour |
+| `7` | `v1.8.0` | Instance name, logo, and contact details (`branding`) |
+| `8` | `v1.8.0` | Vehicle types, motorcycle catalog filter, motorcycle spec fields, type-specific service categories |
+| `9` | `v1.10.0` | [Public vehicle links](/docs/projects-and-sharing/public-vehicle-links) (`/vehicles/{id}/share`, `/shared/{token}`) |
+| `10` | `v1.11.0` | [Roles and permissions](/docs/access-and-branding/roles-and-permissions) (`/roles`, vehicle access, `permissions`, `x-torq-permission`) |
+| `11` | `v1.12.0` | [Two-factor sign-in and passkeys](/docs/access-and-branding/two-factor-sign-in) (`/me/mfa`, `mfa_*`, `require_mfa`) |
+| `12` | `v1.13.0` | Field-level `*.view` visibility permissions (`x-torq-see`) |
+| `13` | `v1.14.0` | User-initiated vehicle sharing (`vehicle_access.share`, `/vehicles/{id}/shared-with`) |
+| `14` | `v1.15.0` | [Legal links](/docs/access-and-branding/legal-notice-and-privacy) on instance info and settings |
+| `15` | `v1.16.0` | [Accessories](/docs/garage/accessories) endpoints and `accessories.*` permissions |
+| `16` | `v1.17.0` | [Email notifications](/docs/notifications-and-apps/email-notifications) (`/me/email`, `/settings/email`) |
+| `17` | `v1.18.0` | [Password reset](/docs/access-and-branding/password-reset) and email confirmation endpoints |
+
+## Units in the API
+
+The API always accepts and returns metric values (`*_km`, `*_ml`, `Nm`, `bar`, `cm³`, `power_w`). Display vehicle distances in the vehicle's `odometer_unit`, and all other quantities in the signed-in user's preferences from `GET /auth/me`. See [Units and formats](/docs/garage/units-and-formats).

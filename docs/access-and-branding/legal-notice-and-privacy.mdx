@@ -1,0 +1,33 @@
+---
+title: Legal Notice and Privacy Policy
+sidebar_label: Legal notice & privacy
+---
+
+*Available since `v1.15.0` · Configured under **Settings → Instance → Legal notice and privacy**.*
+
+If customers, club members, or other external users sign in to your torq instance, local regulations (such as German DDG/DSGVO) may require linking a legal notice (*Impressum*) and privacy policy (*Datenschutzerklärung*). torq links to pages hosted on your own website rather than hosting legal text itself.
+
+## Configuration
+
+Under **Settings → Instance → Legal notice and privacy**:
+
+- **Show the links:** Disabled by default. Toggling off hides the links while preserving the entered URLs.
+- **Legal notice** and **Privacy policy:** Full URLs starting with `https://` (or `http://`). Both are optional.
+- **More links:** Up to five additional links, each with a custom label and URL (for example terms of service or a contact page).
+
+:::note Administrator only
+Only administrators can edit these links. In `TORQ_DEMO_MODE=true`, they are locked and point to the project's own legal pages.
+:::
+
+## Where the links appear
+
+| Location | Behavior |
+|---|---|
+| **Sign-in, setup & 2FA screens** | Displayed below the form |
+| **Every authenticated page** | Displayed in a compact footer at the bottom |
+| **[Public vehicle links](/docs/projects-and-sharing/public-vehicle-links)** | Shown at the bottom (including invalid/expired link pages; omitted when printed) |
+| **Mobile & API clients** | Exposed via `GET /api/v1/instance` (see [API and apps](/docs/operations/api-and-apps)) |
+
+The two standard links are automatically labeled in the visitor's language (*Legal notice* / *Impressum*, *Privacy policy* / *Datenschutzerklärung*). All links open in a new tab.
+
+For details on what torq stores and transmits to help you draft your own privacy policy, see [Privacy notes for operators](/docs/operations/privacy-notes-for-operators).

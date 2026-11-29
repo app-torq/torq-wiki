@@ -1,0 +1,73 @@
+import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+
+const sidebars: SidebarsConfig = {
+  docsSidebar: [
+    'intro',
+    {
+      type: 'category',
+      label: 'Getting Started',
+      collapsed: false,
+      items: [
+        'getting-started/installation',
+        'getting-started/configuration',
+        'getting-started/deployment',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Garage & Maintenance',
+      collapsed: false,
+      items: [
+        'garage/units-and-formats',
+        'garage/vehicle-catalog',
+        'garage/motorcycles',
+        'garage/spec-sheet-auto-fill',
+        'garage/hour-meters',
+        'garage/reminders',
+        'garage/accessories',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Projects & Sharing',
+      items: [
+        'projects-and-sharing/project-priorities',
+        'projects-and-sharing/project-tags',
+        'projects-and-sharing/qr-codes',
+        'projects-and-sharing/public-vehicle-links',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Access & Branding',
+      items: [
+        'access-and-branding/roles-and-permissions',
+        'access-and-branding/two-factor-sign-in',
+        'access-and-branding/password-reset',
+        'access-and-branding/shop-name-and-logo',
+        'access-and-branding/legal-notice-and-privacy',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Notifications & Apps',
+      items: [
+        'notifications-and-apps/notifications-and-webhooks',
+        'notifications-and-apps/email-notifications',
+        'notifications-and-apps/phone-app',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Operations',
+      items: [
+        'operations/data-and-backups',
+        'operations/privacy-notes-for-operators',
+        'operations/api-and-apps',
+        'operations/troubleshooting',
+      ],
+    },
+  ],
+};
+
+export default sidebars;

@@ -1,0 +1,51 @@
+---
+title: Motorcycles
+sidebar_label: Motorcycles
+---
+
+*Available since `v1.8.0`.*
+
+Every vehicle in torq is either a **Car** or a **Motorcycle**. Motorcycles get their own catalog, spec sheet fields, and service categories.
+
+## Vehicle type
+
+Choose the type at the top of the vehicle form. You can switch it later at any time — nothing is deleted, and fields that do not apply to the selected type are simply hidden until you switch back. Vehicles created before `v1.8.0` default to cars. Motorcycles without a photo display a motorbike icon.
+
+## Adding a motorcycle
+
+- **Make → model → version:** The [vehicle catalog](/docs/garage/vehicle-catalog) filters to motorcycle makes and models only. After picking a model, choose from its **versions** (e.g. `821 cm³ · 82 kW · 2015–2020`, shown in your displacement and power units). Restricted versions (`A2`, `35 kW`) appear as separate versions.
+- **HSN/TSN:** German registration certificate lookups work for motorcycles as well.
+- **Free text:** Every field accepts custom text, including frame codes (e.g. `RC46`) in the chassis code field.
+
+## Motorcycle spec sheet
+
+Alongside engine oil, brake fluid, coolant, and tyre pressure, a motorcycle's spec sheet includes:
+
+| Group | Fields |
+|---|---|
+| **Drivetrain** | Final drive (`chain`, `belt`, or `shaft`); front and rear sprocket teeth, chain size (e.g. `525 X-ring`), and link count for chain drive |
+| **Fork oil** | Oil type and quantity **per fork leg** (in your volume unit) |
+| **Valve clearance** | Intake and exhaust ranges in `mm` (e.g. `0.10–0.15 mm`) |
+
+Shaft-driven motorcycles show **final drive oil** instead of chain data, and wheel lug nut torque is omitted. [Spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill) populates the shared fields only; enter motorcycle-specific values manually.
+
+Printable histories and exports include all motorcycle spec fields. Valve clearance is always shown in `mm`.
+
+## Motorcycle service categories
+
+Motorcycles include built-in service categories with default intervals you can adjust per reminder:
+
+| Category | Default interval |
+|---|---|
+| **Chain: clean, lube, adjust** | `1,000 km` |
+| **Chain and sprockets** | *(none)* |
+| **Valve clearance check** | `24,000 km` |
+| **Fork oil** | `24 months` |
+| **Final drive oil** | `24 months` |
+| **Drive belt** | *(none)* |
+
+Service entries and reminders only offer categories relevant to the vehicle type (shared categories like engine oil, brake fluid, and spark plugs, plus type-specific and custom categories). Car-only categories such as cabin filter and differential are hidden on motorcycles. Under **Settings → Service categories**, you can see which built-in categories belong to each type. Changing a vehicle's type later preserves existing entries.
+
+:::note Planned additions
+Tyre sizes and model-specific service intervals are tracked in [issue #28](https://github.com/app-torq/torq/issues/28).
+:::

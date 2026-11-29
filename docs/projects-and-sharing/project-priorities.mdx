@@ -1,0 +1,46 @@
+---
+title: Project Priorities
+sidebar_label: Project priorities
+---
+
+*Available since `v1.4.0` · Configured under **Settings → Project priorities**.*
+
+Every self-repair project can have a **priority** indicating urgency. Both the board and list views sort and filter projects by priority.
+
+## Managing the priority list
+
+Each garage maintains one ordered list of priorities under **Settings → Project priorities**. torq starts with **Urgent**, **High**, **Normal**, and **Low**. Users whose [role](/docs/access-and-branding/roles-and-permissions) permits managing priorities and tags (every member by default) can:
+
+- **Rename** any priority (clearing the name restores the translated built-in label).
+- **Recolor** it from a fixed 12-color palette designed to stay legible in dark mode.
+- **Reorder** the list using the arrow buttons (top = highest urgency).
+- **Add** custom priorities (for example `Before winter`).
+- **Delete** a priority (moving its projects to another priority or clearing it).
+- Mark one priority as the **default for new projects** (initially `Normal`), or choose none.
+
+## On projects
+
+- New projects preselect the default priority in the **New project** dialog; you can change it at creation or later via **Edit**, or leave **No priority**.
+- Projects without a priority sort after all prioritized projects (projects created before `v1.4.0` have no priority).
+- Priority chips appear on board cards, in the list view, on the project detail page, and on the dashboard.
+
+## Sorting and filtering
+
+| View | Behavior |
+|---|---|
+| **Board** | Each status column sorts by priority, then by last update |
+| **List** | **Sort by** Priority (default), Status, or Last updated (saved in the browser) |
+| **Dashboard** | Open projects sorted by status, then priority |
+| **Filter** | **Priority** filter selects one or more priorities and/or *No priority* (stored in the URL for bookmarking) |
+
+:::note Manual drag-ordering
+Manual drag-and-drop ordering within a column is not part of the current release (tracked in [issue #15](https://github.com/app-torq/torq/issues/15)). For finer grouping, use [project tags](/docs/projects-and-sharing/project-tags).
+:::
+
+## Display preferences
+
+Under **Settings → Preferences → Show project priorities as**, each user chooses **Color and name**, **Color only**, or **Name only**. In *Color only* mode, the priority name remains accessible via hover tooltip and screen readers.
+
+## API
+
+Endpoints: `GET/POST /repair-priorities`, `PATCH/DELETE /repair-priorities/{id}`, and `PUT /repair-priorities/order`. Projects carry `priority_id`, and `GET /repairs` accepts `priority` (repeatable, ID or `none`) and `sort` (`status`, `priority`, `updated`). See [API and apps](/docs/operations/api-and-apps).

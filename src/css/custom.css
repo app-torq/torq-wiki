@@ -1,0 +1,130 @@
+/**
+ * Torq Design System — Zinc + Amber palette, dark-default, system fonts.
+ * Matches ../torq/web/src/index.css and ../torq-website/src/styles/global.css.
+ */
+
+:root {
+  --ifm-font-family-base: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ifm-font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* Light mode: WCAG AA amber-700/800 accents on zinc-50/white */
+  --ifm-color-primary: #b45309;
+  --ifm-color-primary-dark: #92400e;
+  --ifm-color-primary-darker: #78350f;
+  --ifm-color-primary-darkest: #451a03;
+  --ifm-color-primary-light: #d97706;
+  --ifm-color-primary-lighter: #f59e0b;
+  --ifm-color-primary-lightest: #fbbf24;
+
+  --ifm-background-color: #fafafa;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-code-font-size: 92%;
+  --docusaurus-highlighted-code-line-bg: rgba(180, 83, 9, 0.12);
+
+  --torq-border-color: #e4e4e7;
+  --torq-card-bg: #ffffff;
+  --torq-muted-text: #52525b;
+  --torq-focus-ring: #0284c7;
+}
+
+[data-theme='dark'] {
+  /* Dark mode: Amber-400/500 accents on Zinc-950/900/800 */
+  --ifm-color-primary: #fbbf24;
+  --ifm-color-primary-dark: #f59e0b;
+  --ifm-color-primary-darker: #d97706;
+  --ifm-color-primary-darkest: #b45309;
+  --ifm-color-primary-light: #fcd34d;
+  --ifm-color-primary-lighter: #fde68a;
+  --ifm-color-primary-lightest: #fef3c7;
+
+  --ifm-background-color: #09090b;
+  --ifm-background-surface-color: #18181b;
+  --ifm-navbar-background-color: #09090b;
+  --ifm-footer-background-color: #09090b;
+  --ifm-toc-border-color: #27272a;
+  --ifm-hr-border-color: #27272a;
+  --ifm-table-border-color: #27272a;
+  --ifm-table-stripe-background: #18181b;
+  --ifm-code-background: #18181b;
+  --ifm-pre-background: #18181b;
+  --ifm-card-background-color: #18181b;
+  --ifm-menu-color-background-active: rgba(251, 191, 36, 0.1);
+  --ifm-menu-color-background-hover: #18181b;
+  --ifm-hover-overlay: #18181b;
+
+  --ifm-font-color-base: #f4f4f5;
+  --ifm-heading-color: #f4f4f5;
+  --ifm-menu-color: #a1a1aa;
+  --ifm-navbar-link-color: #e4e4e7;
+
+  --docusaurus-highlighted-code-line-bg: rgba(251, 191, 36, 0.14);
+
+  --torq-border-color: #27272a;
+  --torq-card-bg: #18181b;
+  --torq-muted-text: #a1a1aa;
+  --torq-focus-ring: #38bdf8;
+}
+
+/* Sky-400 focus ring matching torq and torq-website */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ifm-background-color), 0 0 0 4px var(--torq-focus-ring);
+  border-radius: 0.375rem;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--torq-border-color);
+}
+
+.navbar__logo {
+  height: 1.75rem;
+}
+
+.footer {
+  border-top: 1px solid var(--torq-border-color);
+}
+
+[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #09090b;
+  --ifm-footer-color: #a1a1aa;
+  --ifm-footer-link-color: #e4e4e7;
+  --ifm-footer-title-color: #f4f4f5;
+}
+
+/* Legal pages prose */
+.torq-legal {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.torq-legal h1 {
+  margin-bottom: 1.5rem;
+}
+
+.torq-legal h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.torq-legal h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.torq-legal p,
+.torq-legal ul {
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+/* Screenshots in docs */
+.torq-screenshot {
+  border-radius: 0.5rem;
+  border: 1px solid var(--torq-border-color);
+}

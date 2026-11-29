@@ -1,0 +1,60 @@
+---
+title: Using torq on Your Phone
+sidebar_label: Using torq on your phone
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+torq is a **Progressive Web App (PWA)** — there is no app store download. Install it directly from your browser to open it in its own window with instant startup.
+
+## Install
+
+<Tabs>
+  <TabItem value="ios" label="iPhone / iPad (Safari)" default>
+
+1. Open your torq URL in **Safari**.
+2. Tap **Share** (the square with the upward arrow).
+3. Tap **Add to Home Screen**.
+
+:::note Separate storage on iOS
+On iPhone and iPad, the home-screen app uses separate storage from Safari — sign in once more after adding it.
+:::
+
+  </TabItem>
+  <TabItem value="android" label="Android (Chrome)">
+
+1. Open your torq URL in **Chrome**.
+2. Tap the **⋮** menu and select **Install app** (or **Add to Home screen**). Chrome may also show an install prompt automatically.
+
+  </TabItem>
+  <TabItem value="desktop" label="Desktop (Chrome / Edge)">
+
+Click the **install icon** in the right side of the address bar, or open the browser menu and select **Install torq**.
+
+  </TabItem>
+</Tabs>
+
+The mobile dashboard displays a quick install hint until you install torq or dismiss it; the instructions are also always available under **Settings → About**.
+
+:::note Native iOS app status
+The standalone native iOS app is currently on hold ([details](https://github.com/app-torq/torq-ios#why-on-ice)). The PWA is the recommended way to use torq on iOS and Android.
+:::
+
+## Why HTTPS matters
+
+The full PWA experience requires **HTTPS** (or `localhost`):
+- Chrome and Edge only offer **Install app** over HTTPS.
+- Instant startup and the *"Can't reach your torq server"* offline screen rely on a Service Worker, which browsers restrict to HTTPS.
+
+Over plain HTTP on a local network (e.g. `http://192.168.1.20:8080`), torq still works as a home-screen shortcut, but requires a live connection to open. To enable HTTPS, place a reverse proxy or Cloudflare Tunnel in front of torq (see [Installation](/docs/getting-started/installation#behind-a-reverse-proxy) and [Deployment](/docs/getting-started/deployment)).
+
+## Offline & data storage
+
+Only the torq app shell (HTML, scripts, styles, and icons) is cached on your phone — **none of your vehicle data, entries, or photos are stored locally**. Signing out leaves zero personal data on a shared phone or tablet.
+
+## Updates & reverse-proxy caching
+
+- When you upgrade your torq server, the PWA checks for updates on launch, when returning to the foreground, and hourly, switching seamlessly on your next navigation (or showing an **Update available → Reload now** banner if you're mid-form).
+- **Reverse proxies:** Do not configure your proxy to cache `/sw.js` or `/manifest.webmanifest` longer than torq's own cache headers.
+- **Notifications:** The PWA itself does not push native notifications — pair torq with [ntfy](https://ntfy.sh) or [email notifications](/docs/notifications-and-apps/email-notifications) for mobile alerts.

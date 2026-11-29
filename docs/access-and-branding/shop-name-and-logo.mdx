@@ -1,0 +1,39 @@
+---
+title: Shop Name and Logo
+sidebar_label: Shop name and logo
+---
+
+*Available since `v1.8.0` · Configured under **Settings → Instance → Name and logo**.*
+
+Administrators can customize the torq instance with a shop, club, or garage name, a custom logo, and contact details.
+
+## Configuration
+
+Under **Settings → Instance → Name and logo**:
+
+- **Logo:** Upload a `PNG`, `JPEG`, or `SVG` up to `512 KB`. Replace or remove it anytime.
+- **Name:** Displayed next to the logo (leave blank if your logo already includes the lettering).
+- **Contact details:** Address, phone number, email, and website.
+
+:::note Optional & demo behavior
+All branding fields are optional. In `TORQ_DEMO_MODE=true`, they cannot be changed.
+:::
+
+## Where branding appears
+
+| Location | Behavior |
+|---|---|
+| **Header & sign-in page** | Replaces the torq mark and lettering (or shows just the logo if no name is set) |
+| **Browser tab** | `<Name> · torq` |
+| **Printed vehicle history** | Name, logo, and contact details at the top of the printout |
+| **QR code labels** | Shown on [printed QR labels](/docs/projects-and-sharing/qr-codes) |
+| **Public vehicle links** | Shown on [public vehicle pages](/docs/projects-and-sharing/public-vehicle-links) |
+| **JSON & CSV exports** | Included as `instance.name` in JSON and a leading `instance` row in CSV |
+| **Webhooks** | Discord posts use the name as sender; ntfy and Gotify titles start with it; generic JSON includes `instance.name` |
+
+## Good to know
+
+- The **name and logo** are visible on the sign-in page to anyone who can reach your server; **contact details** are shown only to signed-in users.
+- Uploaded `SVG` logos are served strictly as sandboxed images so embedded scripts cannot execute.
+- The PWA home-screen app icon remains the torq icon.
+- Uploaded logos are stored in the SQLite database inside `/data`, so they are automatically included in backups.

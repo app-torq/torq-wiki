@@ -1,0 +1,60 @@
+---
+title: Units and Formats
+sidebar_label: Units and formats
+---
+
+torq shows and accepts metric, US, or UK units. Values are always **stored internally in metric** (`km`, `mL`, `Nm`, `bar`, `cm³`, `W`), so switching display units only changes how numbers are formatted — nothing in your historical data is altered.
+
+## Odometer unit per vehicle
+
+Each vehicle has an **odometer unit** (`km` or `mi`) set in the vehicle form. It is a property of the vehicle rather than the user viewing it, so a JDM import with a `km` odometer and a US car in `mi` can share the same garage.
+
+Everything belonging to the vehicle uses its unit:
+- Odometer and quick updates
+- Service and repair entries
+- Reminder intervals and "due soon" distances
+- Remaining distance, cost per distance in reports, timeline, and printable history
+
+A new vehicle starts with the distance unit of the user who creates it. Changing the unit later only changes the display; the stored kilometers remain the same.
+
+## Displacement and power per vehicle
+
+*Available since `v1.5.0`.*
+
+A vehicle can also display its displacement and power in its own units, regardless of each user's preference: pick **cm³**, **L**, or **ci** and **kW**, **PS**, or **hp** in the vehicle form, or leave **My preference**. The overview, spec sheet, and printable history use the vehicle's units. Changing the unit in the form converts the number you typed (so `321 hp` becomes `325 PS` rather than `321 PS`).
+
+## Hours and motorcycle values
+
+- **Operating hours** are never converted; see [Hour meters](/docs/garage/hour-meters).
+- A motorcycle's **fork oil** follows your fluid unit; **valve clearance** is always shown in `mm` for everyone. See [Motorcycles](/docs/garage/motorcycles).
+
+## Your personal units
+
+Under **Settings → Preferences**, each user chooses:
+
+| Quantity | Choices |
+|---|---|
+| **Distance** (new vehicles, category defaults) | `km`, `mi` |
+| **Fluids** | `L` / `mL`, or `US qt` / `gal` / `fl oz` |
+| **Torque** | `Nm`, `lb-ft` |
+| **Tyre pressure** | `bar`, `psi`, `kPa` |
+| **Displacement** | `cm³`, `L`, `ci` |
+| **Power** | `kW`, `PS`, `hp` (the equivalent unit is shown in brackets) |
+
+The **Metric**, **US**, and **UK** presets set all quantities at once (UK: `mi`, `L`, `Nm`, `psi`, `cm³`, `hp`). The same page configures date format (`YYYY-MM-DD`, `DD.MM.YYYY`, `MM/DD/YYYY`), 24- or 12-hour clock, number format, and currency.
+
+Service entries remember the unit an amount was typed in, so `5 qt` displays as `5 qt` to everyone.
+
+## Defaults for new users
+
+Administrators set the formats and units new accounts start with under **Settings → Instance → Defaults for new users**. Existing users keep their own settings. During first-time setup, torq asks for the initial units; that choice becomes both the administrator's preference and the default for new accounts.
+
+## Where values stay metric
+
+- **REST API:** Always sends metric values (`*_km`, `*_ml`, `power_w`, …), plus `odometer_unit` and the user's preferences so clients can convert. See [API and apps](/docs/operations/api-and-apps).
+- **Exports:** CSV exports are always metric. JSON exports are metric and include each vehicle's `odometer_unit`.
+- **Webhooks:** Human-readable text uses the vehicle's unit (`559 mi left`), while structured JSON fields stay in `km`. See [Notifications and webhooks](/docs/notifications-and-apps/notifications-and-webhooks).
+
+:::note No rounding drift on untouched fields
+Rounding never alters data you didn't edit: a `1998 cm³` engine displayed as `2.0 L` is saved back as `1998 cm³` unless you actively edit the field. Whole miles, cubic inches, and horsepower round-trip without drift.
+:::

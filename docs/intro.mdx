@@ -1,0 +1,95 @@
+---
+id: intro
+title: Overview
+sidebar_label: Overview
+slug: /intro
+---
+
+import Link from '@docusaurus/Link';
+
+# torq Documentation
+
+**torq** is a self-hosted maintenance logbook and DIY repair tracker for cars and motorcycles. It runs as a single small Docker container with an embedded SQLite database — your vehicle records, receipts, and photos stay on your own server.
+
+<div className="row" style={{marginBottom: '1.5rem'}}>
+  <div className="col col--6" style={{marginBottom: '1rem'}}>
+    <img
+      src="/img/screenshot-vehicle.png"
+      alt="Vehicle overview with details and odometer history"
+      className="torq-screenshot"
+    />
+  </div>
+  <div className="col col--6" style={{marginBottom: '1rem'}}>
+    <img
+      src="/img/screenshot-repairs.png"
+      alt="Self-repair projects on a board from planned to completed"
+      className="torq-screenshot"
+    />
+  </div>
+</div>
+
+:::tip Try it in 30 seconds
+```bash
+docker run -d --name torq --restart unless-stopped \
+  -p 8080:8080 \
+  -v torq-data:/data \
+  -e TZ=Europe/Berlin \
+  ghcr.io/app-torq/torq:latest
+```
+Open `http://localhost:8080` and create the administrator account right away. Or try the public demo at **[demo.torq-app.tech](https://demo.torq-app.tech)** (username `demo`, password `password123`).
+:::
+
+## Start here
+
+| Guide | What you'll find |
+|---|---|
+| **[Installation](/docs/getting-started/installation)** | Run torq with Docker or Docker Compose, create the first account, and set up a reverse proxy |
+| **[Configuration](/docs/getting-started/configuration)** | Every environment variable, defaults, and where to place settings |
+| **[Deployment](/docs/getting-started/deployment)** | Run torq on a small VPS with HTTPS, Cloudflare Tunnel, and automatic updates |
+
+## Garage & maintenance
+
+| Guide | What you'll find |
+|---|---|
+| **[Units and formats](/docs/garage/units-and-formats)** | Metric, US, or UK units, per-vehicle odometer unit, and date/time formats |
+| **[Vehicle catalog](/docs/garage/vehicle-catalog)** | HSN/TSN quick-fill, make → model → chassis → engine lookups, online updates, and licenses |
+| **[Motorcycles](/docs/garage/motorcycles)** | Motorcycle vehicle type, catalog, spec sheet fields, and service categories |
+| **[Spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill)** | Look up fluids, capacities, lug torque, and tyre pressure on the web, with sources |
+| **[Hour meters](/docs/garage/hour-meters)** | Operating hours for tractors, machinery, or generators, with hour-based reminders |
+| **[Reminders](/docs/garage/reminders)** | Distance, hour, or time intervals, due-soon windows, and never-done items |
+| **[Accessories](/docs/garage/accessories)** | Aftermarket parts fitted after purchase, with costs, warranty, invoices, and photos |
+
+## Repair projects & sharing
+
+| Guide | What you'll find |
+|---|---|
+| **[Project priorities](/docs/projects-and-sharing/project-priorities)** | Custom priority levels to sort and filter repair projects |
+| **[Project tags](/docs/projects-and-sharing/project-tags)** | Free-form tags and `tags:` search syntax |
+| **[QR codes](/docs/projects-and-sharing/qr-codes)** | Printable QR labels per vehicle that open it directly in torq |
+| **[Public vehicle links](/docs/projects-and-sharing/public-vehicle-links)** | Read-only maintenance record for a workshop or buyer without an account |
+
+## Team, security & branding
+
+| Guide | What you'll find |
+|---|---|
+| **[Roles and permissions](/docs/access-and-branding/roles-and-permissions)** | Control what each user can change, which vehicles they see, and what fields are hidden |
+| **[Two-factor sign-in & passkeys](/docs/access-and-branding/two-factor-sign-in)** | Authenticator apps (TOTP), recovery codes, and passkeys |
+| **[Password reset](/docs/access-and-branding/password-reset)** | Self-service password resets and email invitations for users |
+| **[Shop name and logo](/docs/access-and-branding/shop-name-and-logo)** | Custom instance name, logo, and contact details in the app and printed history |
+| **[Legal notice & privacy](/docs/access-and-branding/legal-notice-and-privacy)** | Link your own Impressum and privacy policy from every page |
+
+## Notifications & operations
+
+| Guide | What you'll find |
+|---|---|
+| **[Notifications and webhooks](/docs/notifications-and-apps/notifications-and-webhooks)** | Discord, ntfy, Gotify, Home Assistant, and generic JSON payloads |
+| **[Email notifications](/docs/notifications-and-apps/email-notifications)** | Due, overdue, and digest emails through your own mail server |
+| **[Using torq on your phone](/docs/notifications-and-apps/phone-app)** | Install torq as a Progressive Web App (PWA) from Safari or Chrome |
+| **[Data and backups](/docs/operations/data-and-backups)** | `/data` layout, online backups, `secret.key`, upgrades, and rollbacks |
+| **[Privacy notes for operators](/docs/operations/privacy-notes-for-operators)** | What torq stores and sends, as input for your own privacy policy |
+| **[API and apps](/docs/operations/api-and-apps)** | REST API overview, Bearer token sign-in, compatibility, and Devices list |
+| **[Troubleshooting](/docs/operations/troubleshooting)** | Solutions for common reverse-proxy, HTTPS, backup, and email issues |
+
+:::note Looking for developer or contributor docs?
+Guides for building torq from source, running tests, and contributing code live in the [torq GitHub Wiki (Development)](https://github.com/app-torq/torq/wiki/Development).
+:::

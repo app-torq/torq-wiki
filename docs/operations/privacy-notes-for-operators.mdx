@@ -1,0 +1,52 @@
+---
+title: Privacy Notes for Operators
+sidebar_label: Privacy notes for operators
+---
+
+This page summarizes what torq stores and transmits, serving as a technical reference when writing your own privacy policy for users of your instance.
+
+:::important Not legal advice
+What you must disclose depends on your jurisdiction, who uses your instance, and your hosting setup (reverse proxy, server logs, backups). Configure links to your own policy under [Legal notice and privacy policy](/docs/access-and-branding/legal-notice-and-privacy).
+:::
+
+## Data stored in `/data`
+
+All persistent data resides in `/data` (SQLite database and uploaded files — see [Data and backups](/docs/operations/data-and-backups)):
+
+| Category | Stored data |
+|---|---|
+| **Accounts** | Username, display name, password hash (`argon2id`), role, language, unit/format preferences, email address, confirmation timestamp, email notification preferences, account creation and disable timestamps |
+| **Second factors** | TOTP authenticator secrets (encrypted with `secret.key`), hashed recovery codes, passkey public keys and device labels |
+| **Sessions** | Hashed session/API token, created/last-used/expiry timestamps (`30 days` of inactivity), client IP address, browser User-Agent, and app device name. Users can inspect and revoke these under **Settings → Devices**. |
+| **Vehicle data** | Vehicles (including VIN and license plate if entered), service entries, repair projects, parts, costs, accessories, reminders, notes, tags, and creator account reference |
+| **Uploads** | Photos and PDFs attached to vehicles, service entries, projects, and accessories, plus vehicle cover photos and the instance logo |
+| **Public vehicle links** | Link token, visibility options, who enabled it, and last-opened timestamp (no visitor IP or tracking data) |
+| **Webhook deliveries** | Payload, HTTP status, and endpoint response for the delivery log |
+| **Sent emails** | Recipient address, subject, content, status, and SMTP server response (newest `500` entries retained) |
+| **Reset & confirmation tokens** | Hashed token, target email address, and expiry timestamp (deleted upon use, replacement, or expiration; links are omitted from the sent-emails log) |
+| **Mail server settings** | SMTP host, username, and password (encrypted with `secret.key`) |
+
+Failed sign-in attempts are rate-limited per IP and per username **in memory only** (never written to disk). Application HTTP logs record method, path, status code, and duration — with no IP addresses, usernames, request bodies, or public link tokens. (Your reverse proxy may log client IPs separately.)
+
+## Browser storage & cookies
+
+- **One session cookie:** `torq_session` (`HttpOnly`, `SameSite=Lax`, `Secure` over HTTPS, `30 days` sliding expiry). Strictly necessary for authentication; no other cookies are set.
+- **Local storage:** Stores two non-personal UI preferences (`torq.installHint.dismissed` and `torq.repairs.view`). The PWA caches only the app shell for offline startup — never any vehicle or user data.
+- **Zero third-party assets:** No external fonts, analytics, trackers, or ads are loaded by the web app.
+
+## Outbound network requests
+
+torq never phones home, checks for updates, or reports telemetry. Outbound requests occur only when explicitly configured or triggered by an administrator:
+
+| Feature | Destination & data sent |
+|---|---|
+| **[Webhooks](/docs/notifications-and-apps/notifications-and-webhooks)** | Sends reminder/digest messages (vehicle name, maintenance item, instance name) to administrator-configured endpoints (Discord, ntfy, Gotify, Home Assistant, or custom URL). |
+| **[Email](/docs/notifications-and-apps/email-notifications)** | Sends reminders, summaries, and reset links via your configured SMTP server (contains recipient email, vehicle name, license plate if role allows, maintenance item, instance name). |
+| **[Catalog update](/docs/garage/vehicle-catalog)** | When triggered by an admin, downloads public vehicle data from KBA, GitHub, and RDW. No user or vehicle data is sent. |
+| **[Spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill)** | Only when `TAVILY_API_KEY` and `GEMINI_API_KEY` are set and a user clicks the button: sends make, model, chassis code, year, engine, and HSN/TSN to Tavily and Google Gemini. No personal data. |
+
+## User rights & deletion
+
+- **Access & export:** Users view active sessions under **Settings → Devices**; vehicle histories export as JSON or CSV.
+- **Account deletion:** Deleting a user under **Settings → Users** removes their sessions and second factors. Vehicles and maintenance entries belong to the shared garage rather than a single account, so they are retained with the user reference removed.
+- **Backups:** Deleted records remain in historical backups until those backups are rotated.

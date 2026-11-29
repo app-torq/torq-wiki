@@ -1,0 +1,44 @@
+---
+title: Accessories
+sidebar_label: Accessories
+---
+
+*Available since `v1.16.0` · Found under Vehicle → **Accessories** tab.*
+
+Track aftermarket parts and equipment fitted after purchase: tow bars, auxiliary lights, roof racks, radios, winches, retrofitted electronics, wheels, or suspension upgrades. Accessories sit in their own tab rather than cluttering routine service or repair projects, keeping everything organized for insurance or resale.
+
+## Recording an accessory
+
+Open a vehicle, switch to **Accessories**, and select **Add accessory**:
+
+| Field | Notes |
+|---|---|
+| **Name** | Required (e.g. `Tow bar`) |
+| **Manufacturer, model, part number** | Optional |
+| **Dealer or supplier** | Optional (never shown on public vehicle links) |
+| **Purchased on** | Optional (cannot be after the installation date) |
+| **Fitted on** | Required (cannot be in the future) |
+| **Odometer / hours when fitted** | Optional; records the reading with the accessory without altering the vehicle's odometer |
+| **Warranty until** | Optional (may be in the future) |
+| **Removed on** | Optional; moves the item to the **Removed** section |
+| **Part cost, installation cost** | Optional |
+| **Notes** | Optional |
+
+After saving, open the accessory to attach **documents and photos** (invoices, ABE/approval PDFs, manuals, and installation photos with captions).
+
+## Fitted vs. removed
+
+- **Total cost:** Sums all accessories, including removed ones.
+- **Fitted:** Currently installed items, ordered newest first, showing date, reading, cost, and warranty end. Expired warranties are labeled **Warranty ended**.
+- **Removed:** Items with a **Removed on** date.
+
+:::tip Remove instead of deleting
+If you sell a set of wheels or remove a tow bar, set a **Removed on** date rather than deleting it so the history and costs remain intact. **Delete** permanently removes the accessory and all its attachments.
+:::
+
+## Integration across torq
+
+- **Cost report:** Accessories appear as their own share alongside routine service and self-repair projects (dated by purchase date, or installation date if omitted). Part cost counts toward parts; installation cost counts toward other.
+- **Printable history & exports:** Included in JSON and CSV exports (respecting your options and role visibility).
+- **[Public vehicle links](/docs/projects-and-sharing/public-vehicle-links):** Enable **Accessories** under *Also show* to display fitted accessories without costs, dealer, notes, or files.
+- **[Roles and permissions](/docs/access-and-branding/roles-and-permissions):** Controlled by `accessories.view`, `accessories.write`, and `accessories.delete` (plus `*.view` visibility permissions for costs, notes, and attachments).

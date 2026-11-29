@@ -1,0 +1,37 @@
+---
+title: Hour Meters
+sidebar_label: Hour meters
+---
+
+*Available since `v1.7.0` · Dual odometer + hours quick input since `v1.9.0`.*
+
+Vehicles can track **operating hours** alongside their odometer or instead of it — ideal for tractors, machinery, and equipment without an odometer, or auxiliary equipment on a vehicle that has one (such as a motorhome's generator).
+
+## Tracking modes
+
+When adding a vehicle, **Track by** selects **Odometer only**, **Hours only**, or **Both**. An existing vehicle can also have an hour meter added on its vehicle page. Give the meter a descriptive name such as `Engine hours` or `Generator` (one hour meter per vehicle).
+
+| Mode | Distance shown? | Hours shown? | Cost report |
+|---|---|---|---|
+| **Odometer only** | Yes | No | Cost per `km` / `mi` |
+| **Hours only** | Never | Yes | Cost per hour |
+| **Both** | Yes | Yes | Cost per `km` / `mi` |
+
+## Updating hours
+
+Hours work just like an odometer: update them from the vehicle page, the dashboard, or quick actions, with a full reading history. For vehicles tracked by **Both**, the dashboard and quick actions offer both inputs side by side. torq asks for confirmation before saving a lower reading or an unusually large jump.
+
+Hours support one decimal place (e.g. `1,250.4 h`) and are never unit-converted.
+
+## Service entries, repairs, and reminders
+
+- **Service entries & repairs:** Record operating hours on any entry or completed repair. For **Hours only** vehicles, hours replace the odometer field; otherwise they are optional.
+- **Reminders:** Combine hours, time, and distance freely — whichever limit is reached first triggers the reminder (for example, engine oil every `250 h` or `12 months`). Early warnings default to one-tenth of the hours interval. See [Reminders](/docs/garage/reminders).
+
+## History, exports, and cost reports
+
+Printable histories, timelines, and JSON/CSV exports all include operating hours. **Hours only** vehicles automatically calculate **cost per hour** in the cost report.
+
+:::note Legacy mobile clients
+Older versions of mobile API clients show **Hours only** vehicles with `0 km` while continuing to function normally.
+:::

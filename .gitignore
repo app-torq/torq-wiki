@@ -109,6 +109,12 @@ dist
 
 # Docusaurus cache and generated files
 .docusaurus
+build/
+
+# Local planning and agent files
+PLAN.md
+TODO.md
+AGENTS.md
 
 # Serverless directories
 .serverless/

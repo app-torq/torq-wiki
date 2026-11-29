@@ -1,0 +1,119 @@
+---
+title: Roles and Permissions
+sidebar_label: Roles and permissions
+---
+
+*Available since `v1.11.0` · Field visibility (`*.view`) since `v1.13.0` · User-initiated sharing since `v1.14.0`.*
+
+Multiple people can share one torq garage without everyone seeing or changing everything. Administrators configure per role what users may change, which vehicles they can access, and which sections or fields of a vehicle are visible.
+
+```mermaid
+flowchart TD
+    U["User signs in"] --> R{"Role vehicle scope"}
+    R -->|"All vehicles"| S["Apply role 'Sees' & edit permissions"]
+    R -->|"Assigned vehicles"| A["Check admin assignments\n+ vehicles shared by owners"]
+    A -->|"None"| H["Hidden everywhere\n(404 / omitted)"]
+    A -->|"View"| V["Read-only + role 'Sees'"]
+    A -->|"Edit"| S
+```
+
+## Built-in and custom roles
+
+Every user has exactly one role. torq ships with three built-in roles:
+
+| Role | Capabilities |
+|---|---|
+| **Administrator** | Full access, including users, roles, webhooks, email server, and instance settings. Cannot be modified. |
+| **Member** | Everything members could do before roles existed: add and edit vehicles, service entries, reminders, projects, categories, priorities, and tags. Online catalog updates remain admin-only. |
+| **Viewer** | Read-only access across all vehicles. |
+
+**Member** and **Viewer** can be renamed and customized, though not deleted. Under **Settings → Roles → Add role**, administrators can create custom roles with a name, optional description, vehicle scope, visibility rules, and edit permissions.
+
+## What a role sees
+
+On vehicles a user can access, the role's **Sees** permissions control which areas and fields are visible. Unticking a permission hides that data across screens, exports, printouts, search results, emails, and the [REST API](/docs/operations/api-and-apps) — enforced on the server, not merely in the UI.
+
+| Permission | What is hidden when unticked |
+|---|---|
+| **See the Service Logbook** | Service Logbook menu, tab, and entries |
+| **See self-repair projects** | Repair projects board, list, and entries |
+| **See accessories** | [Accessories](/docs/garage/accessories) tab and entries |
+| **See reminders** | Reminders tab, dashboard due items, and reminder emails |
+| **See reports and the vehicle history** | Cost report and vehicle History tab |
+| **See costs** | Prices, totals, cost types, and the cost report |
+| **See notes** | Notes on service entries and accessories, and project procedure notes |
+| **See attachments** | Photos and files on service entries, spec entries, projects, and accessories (the vehicle cover photo stays visible) |
+| **See VIN and license plate** | VIN and license plate across screens, exports, and emails |
+
+:::note Rules for visibility and editing
+- **Changing requires seeing:** A role cannot edit an area it cannot see. Enabling **Add and edit service entries** automatically enables **See the Service Logbook**; unticking a *See* permission unticks its matching edit permissions.
+- **Hidden fields are preserved on edit:** A user who cannot see costs or notes can still edit a service entry or project if their role allows it — existing costs and notes remain intact, and new entries are saved without them.
+- **Administrators** always see everything.
+:::
+
+:::tip Example: Customer role
+Create a **Customer** role with **Assigned vehicles** and untick **See costs** and **See notes**. Customers can inspect all maintenance performed on their vehicle without seeing internal part markups or workshop notes.
+:::
+
+## What a role can change
+
+### Per-vehicle permissions
+
+Apply to vehicles where the user has **Edit** access:
+
+- Edit vehicles (profile, odometer and hours, hour meters, cover photo, archive)
+- Delete vehicles
+- Edit the spec sheet
+- Add and edit service entries (including attachments)
+- Delete service entries
+- Manage reminders
+- Add and edit projects (including parts, status, photos, and new tags)
+- Delete projects
+- Add and edit accessories (including documents and photos)
+- Delete accessories
+- Manage the [public vehicle link](/docs/projects-and-sharing/public-vehicle-links) (only allowed to expose costs, VIN, or license plate if the role can see them)
+- Share own vehicles with other users
+- Export and print the vehicle history
+
+### Garage-wide permissions
+
+- Add vehicles
+- Manage service categories
+- Manage project priorities and tags
+- Update the vehicle catalog online
+
+Users, roles, webhooks, email server, and instance settings are always restricted to **Administrator**.
+
+## Vehicle access scoping
+
+A role grants access to either **All vehicles** or **Assigned vehicles**. For users on an *Assigned vehicles* role, open **Settings → Users** and click the vehicle count next to the user to set per-vehicle access:
+
+| Level | Effect |
+|---|---|
+| **None** | Vehicle is completely hidden (omitted from lists, dashboard, reports, and returns `404` by URL). |
+| **View** | User sees the vehicle (subject to the role's *Sees* permissions) but cannot make changes. |
+| **Edit** | The role's per-vehicle edit permissions apply. |
+
+Any vehicle a user creates themselves is automatically assigned to them with **Edit** access. Administrators can inspect everyone who has access to a vehicle in the **Access** card on the vehicle's **Overview**.
+
+## Users sharing their own vehicles
+
+With the **Share own vehicles** permission enabled on their role, users can grant other users **View** or **Edit** access to vehicles they own (vehicles they created or hold **Edit** access on from an administrator) via the **Shared with** card on the vehicle's **Overview**:
+
+1. Enter the recipient's exact **username** (there is no user directory dropdown, so usernames are not exposed).
+2. Choose **View** or **Edit** and click **Share**.
+3. Adjust the access level or revoke the share at any time.
+
+Key rules:
+- **No re-sharing:** A vehicle shared with you by another user cannot be shared further.
+- **Recipients:** Only active users on an *Assigned vehicles* role can receive shares (users on *All vehicles* already see every vehicle).
+- **Role permissions still apply:** Sharing grants **View** or **Edit** access to the vehicle, while the recipient's own role still governs which sections, fields, and actions are permitted.
+- **Lifecycle:** Shares are automatically removed if the sharer loses **Edit** access on the vehicle or their account is deleted. Administrators see *"shared by …"* in the **Access** card and **Settings → Users**, and can override or remove any share.
+
+## Good to know
+
+- Role and assignment changes take effect **immediately** without requiring users to sign in again.
+- At least one active **Administrator** must always remain (the last administrator cannot be demoted, disabled, or deleted).
+- Deleting a role prompts you to migrate its users to another role.
+- Roles can also require [two-factor sign-in](/docs/access-and-branding/two-factor-sign-in) for all members of that role.
+- In `TORQ_DEMO_MODE=true`, roles, vehicle access, and sharing cannot be modified.

@@ -1,0 +1,42 @@
+.hero {
+  padding: 4rem 0 2.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--torq-border-color);
+}
+
+.logo {
+  height: 56px;
+  margin-bottom: 1.25rem;
+}
+
+.subtitle {
+  max-width: 40rem;
+  margin: 0 auto 2rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--torq-muted-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.screenshots {
+  padding: 2.5rem 0 0.5rem;
+}
+
+.screenshotGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.screenshotImg {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--torq-border-color);
+}
