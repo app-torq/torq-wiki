@@ -55,10 +55,10 @@ echo "TORQ_IMAGE=ghcr.io/<owner>/torq:sha-<commit>" > .env
 docker compose up -d
 ```
 
-:::warning Forward-only schema migrations
+:::warning[Forward-only schema migrations]
 Database migrations only move forward. Before each upgrade, torq automatically copies the database to `/data/backups/`. If an older container refuses a newer database schema, restore the matching pre-upgrade backup from `/data/backups/` (or a server snapshot). See [Data and backups](/docs/operations/data-and-backups).
 :::
 
-:::tip Using your own reverse proxy instead?
+:::tip[Using your own reverse proxy instead?]
 You don't have to use Cloudflare Tunnel or the CI/CD pipeline. Run `ghcr.io/app-torq/torq:latest` anywhere Docker runs and place Caddy, Nginx, or Traefik in front of it — see [Installation](/docs/getting-started/installation#behind-a-reverse-proxy).
 :::

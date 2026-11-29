@@ -52,6 +52,12 @@ const forbiddenSnippets = [
   'fonts.gstatic.com',
   'googletagmanager.com',
   'raw.githubusercontent.com',
+  ':::tip',
+  ':::note',
+  ':::info',
+  ':::warning',
+  ':::danger',
+  ':::important',
 ];
 
 const htmlFiles = walkHtml(buildDir);

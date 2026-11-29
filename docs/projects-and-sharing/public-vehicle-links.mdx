@@ -39,7 +39,7 @@ Any disabled, renewed, paused, or invalid link returns `"Link not found"` withou
 
 Under **Settings → Instance → Public links**, administrators see every vehicle with an active link, who enabled it, when it was last opened, and a **Turn off** button for each. Unchecking **Allow public links** disables the feature server-wide (all existing links return `"Link not found"` until re-enabled).
 
-:::note Demo mode
+:::note[Demo mode]
 In `TORQ_DEMO_MODE=true`, public links cannot be turned on or renewed.
 :::
 
@@ -49,6 +49,6 @@ In `TORQ_DEMO_MODE=true`, public links cannot be turned on or renewed.
 - After 10 failed lookup attempts from one IP address, torq temporarily rate-limits further attempts.
 - The page sends `noindex` headers/meta, disables browser/proxy caching, strips referrers on outbound links, and omits tokens from application logs.
 
-:::tip Treat the link like a key
+:::tip[Treat the link like a key]
 Anyone with the URL can view the selected record, and links can be forwarded. Use **Renew link** if a URL was shared more widely than intended.
 :::

@@ -49,7 +49,7 @@ If codes are rejected, verify that your phone's clock is set to automatic networ
 2. Under **Settings → Sign-in & security**, click **Add passkey**, give it a name (e.g. `iPhone` or `Laptop`), and confirm with your device's biometrics or PIN.
 3. You can register multiple passkeys, rename them, or remove them at any time.
 
-:::important `TORQ_BASE_URL` requirement
+:::warning[`TORQ_BASE_URL` requirement]
 Passkeys are cryptographically bound to the server's origin. Without `TORQ_BASE_URL` set, passkeys are unavailable (authenticator apps still work). If you change your domain later, existing passkeys stop working — sign in with your password and re-register them.
 :::
 
@@ -96,7 +96,7 @@ sqlite3 /data/torq.db "DELETE FROM user_totp WHERE user_id = (SELECT id FROM use
 
 ## Security notes
 
-:::warning Back up `secret.key` with your database
+:::warning[Back up `secret.key` with your database]
 Authenticator secrets are encrypted using `secret.key` in `/data`. Always back up the entire `/data` directory (see [Data and backups](/docs/operations/data-and-backups)); without `secret.key`, TOTP codes stop working and users must use recovery codes.
 :::
 

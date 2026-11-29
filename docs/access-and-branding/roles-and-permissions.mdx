@@ -45,13 +45,13 @@ On vehicles a user can access, the role's **Sees** permissions control which are
 | **See attachments** | Photos and files on service entries, spec entries, projects, and accessories (the vehicle cover photo stays visible) |
 | **See VIN and license plate** | VIN and license plate across screens, exports, and emails |
 
-:::note Rules for visibility and editing
+:::note[Rules for visibility and editing]
 - **Changing requires seeing:** A role cannot edit an area it cannot see. Enabling **Add and edit service entries** automatically enables **See the Service Logbook**; unticking a *See* permission unticks its matching edit permissions.
 - **Hidden fields are preserved on edit:** A user who cannot see costs or notes can still edit a service entry or project if their role allows it — existing costs and notes remain intact, and new entries are saved without them.
 - **Administrators** always see everything.
 :::
 
-:::tip Example: Customer role
+:::tip[Example: Customer role]
 Create a **Customer** role with **Assigned vehicles** and untick **See costs** and **See notes**. Customers can inspect all maintenance performed on their vehicle without seeing internal part markups or workshop notes.
 :::
 

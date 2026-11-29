@@ -18,7 +18,7 @@ The torq web interface and any external scripts or integrations use the same JSO
 
 Every user can view all active browser and API sessions under **Settings → Devices** (showing device name, last activity, and IP address) and sign out a single device or all other devices at once.
 
-:::danger Never add CORS headers
+:::danger[Never add CORS headers]
 Do **not** add `Access-Control-Allow-Origin` or other CORS headers in torq or in your reverse proxy. Bearer token requests intentionally skip CSRF header checks because browsers cannot send custom `Authorization` headers cross-site without CORS; enabling CORS would bypass that protection.
 :::
 

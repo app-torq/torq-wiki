@@ -55,6 +55,6 @@ Administrators set the formats and units new accounts start with under **Setting
 - **Exports:** CSV exports are always metric. JSON exports are metric and include each vehicle's `odometer_unit`.
 - **Webhooks:** Human-readable text uses the vehicle's unit (`559 mi left`), while structured JSON fields stay in `km`. See [Notifications and webhooks](/docs/notifications-and-apps/notifications-and-webhooks).
 
-:::note No rounding drift on untouched fields
+:::note[No rounding drift on untouched fields]
 Rounding never alters data you didn't edit: a `1998 cm³` engine displayed as `2.0 L` is saved back as `1998 cm³` unless you actively edit the field. Whole miles, cubic inches, and horsepower round-trip without drift.
 :::

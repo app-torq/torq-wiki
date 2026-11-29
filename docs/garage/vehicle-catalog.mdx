@@ -31,7 +31,7 @@ When the vehicle type is set to **Motorcycle**, the catalog lists only motorcycl
 
 The motorcycle catalog is built from Dutch registration data, which covers almost every model sold in Europe. Model names are cleaned up (duplicate spellings merged, power suffixes such as `(74 KW)` turned into versions), though a few models appear under their registered type code (e.g. Yamaha `MTN690`).
 
-:::tip Suggesting catalog corrections
+:::tip[Suggesting catalog corrections]
 Chassis codes are maintained in [`chassis.txt`](https://github.com/app-torq/torq/blob/main/internal/catalog/catalogsync/chassis.txt) and motorcycle name fixes live in [`motorcycles.txt`](https://github.com/app-torq/torq/blob/main/internal/catalog/catalogsync/motorcycles.txt). Corrections and additions are welcome as pull requests in the main repository.
 :::
 
@@ -54,6 +54,6 @@ Online catalog updates persist across container restarts until a newer torq rele
 
 The combined catalog is distributed under **ODbL 1.0**. Full attributions, retrieval dates, and transformations are documented in [`NOTICE.md`](https://github.com/app-torq/torq/blob/main/internal/catalog/data/NOTICE.md) and inside the app under **Settings → About & data sources**.
 
-:::note Why HSN/TSN doesn't fill kW and cm³
+:::note[Why HSN/TSN doesn't fill kW and cm³]
 The KBA's SV 4.2 directory (which maps HSN/TSN to power, displacement, and fuel) is published as "all rights reserved" and cannot be bundled. That is why HSN/TSN fills make and model only, while technical specs come from the engine/version picker or your own input.
 :::

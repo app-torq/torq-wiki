@@ -16,7 +16,7 @@ GEMINI_API_KEY=…        # https://aistudio.google.com/apikey (free tier)
 
 Without both keys, the button is disabled and shows which key is missing. Auto-fill populates fields shared by cars and motorcycles; motorcycle-specific fields (drivetrain, fork oil, valve clearance) must be entered manually.
 
-:::note What data leaves your server
+:::note[What data leaves your server]
 When you run an auto-fill lookup, the vehicle's make, model, chassis code, year, and engine are sent to **Tavily**, and those fields plus HSN/TSN and the search results are sent to **Google Gemini**. Nothing else leaves your server.
 :::
 
@@ -39,7 +39,7 @@ flowchart LR
 
 A value is kept **only** if its cited source is one of the search results **and** the exact value appears with its unit in that result's text (for example `6,5 Liter` for `6.5 L` or `110 Nm`). Tyre pressure ranges such as `2.2–2.4 bar` only count if written as a range in the source. Everything else stays blank.
 
-:::warning Verify before saving
+:::warning[Verify before saving]
 The verification check guarantees that a number appears in the cited page — not that the website is authoritative or that the model picked the right row of a spec table. Always click the source badge and verify each value before saving, especially tyre pressures (which vary by tyre size and load).
 :::
 

@@ -15,13 +15,13 @@ Everything torq stores lives in a single directory: `/data` inside the container
 | `/data/backups/` | Automatic database copies taken before each schema upgrade (newest `3` kept) |
 | `/data/secret.key` | Encryption key for 2FA authenticator secrets and SMTP passwords |
 
-:::danger Back up `secret.key` together with the database
+:::danger[Back up `secret.key` together with the database]
 Never back up `torq.db` alone without `secret.key` (or the entire `/data` volume). Without `secret.key`, authenticator app codes stop working (users must fall back to recovery codes) and stored SMTP passwords cannot be decrypted.
 :::
 
 ## Creating backups
 
-:::warning Don't copy a live SQLite file directly
+:::warning[Don't copy a live SQLite file directly]
 Copying `/data/torq.db` with `cp` or `tar` while torq is writing can produce an incomplete or corrupt database. Either use SQLite's online `.backup` command or stop the container first.
 :::
 

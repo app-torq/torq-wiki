@@ -20,7 +20,7 @@ All configuration in torq is done through optional environment variables.
 | `TZ` | `UTC` | Time zone used for reminder dates and notification digest schedules (e.g. `Europe/Berlin`) |
 | `TORQ_DEMO_MODE` | `false` | Set `true` for a public demo: account/webhook changes, uploads, and [shop name and logo](/docs/access-and-branding/shop-name-and-logo) edits are disabled |
 
-:::tip Units and date formats are set in the UI
+:::tip[Units and date formats are set in the UI]
 Units, date formats, and time formats are **not** environment variables. Each user chooses their own preferences in the app, and administrators set the defaults for new users under **Settings → Instance**. See [Units and formats](/docs/garage/units-and-formats).
 :::
 
@@ -57,7 +57,7 @@ Both `TAVILY_API_KEY` and `GEMINI_API_KEY` are required; without both, the featu
 | `GEMINI_API_KEY` | *(empty)* | Google Gemini API key, available at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
 | `GEMINI_MODEL` | `gemini-3.5-flash` | Gemini model name. Lookups time out after 3 minutes, so pick a fast model. Update this if Google retires a model for new keys |
 
-:::note Third-party data disclosure
+:::note[Third-party data disclosure]
 When you trigger a spec-sheet auto-fill, the vehicle's make, model, chassis code, year, and engine are sent to Tavily, and those fields plus HSN/TSN and the search results are sent to Google Gemini.
 :::
 
