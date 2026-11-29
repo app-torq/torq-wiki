@@ -146,7 +146,7 @@ const config: Config = {
             {label: 'Website', href: 'https://www.torq-app.tech'},
             {label: 'Live Demo', href: 'https://demo.torq-app.tech'},
             {label: 'torq Repository', href: 'https://github.com/app-torq/torq'},
-            {label: 'Contributor Guide (GitHub Wiki)', href: 'https://github.com/app-torq/torq/wiki/Development'},
+            {label: 'Contributor Guide', href: 'https://github.com/app-torq/torq/blob/main/CONTRIBUTING.md'},
           ],
         },
         {
