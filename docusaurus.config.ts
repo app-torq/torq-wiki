@@ -62,9 +62,11 @@ const config: Config = {
         },
         blog: {
           showReadingTime: true,
-          blogTitle: 'torq wiki blog',
-          blogDescription: 'Release notes and updates for the official torq documentation.',
+          blogTitle: 'torq blog',
+          blogDescription: 'New torq releases and project news.',
           feedOptions: {
+            title: 'torq blog',
+            description: 'New torq releases and project news.',
             type: ['rss', 'atom'],
             xslt: true,
           },
