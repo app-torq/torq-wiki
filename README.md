@@ -16,19 +16,28 @@ Built with Docusaurus · Deployed via Cloudflare Pages · Zero tracking
 [![torq Repo](https://img.shields.io/badge/repo-app--torq%2Ftorq-18181b?logo=github)](https://github.com/app-torq/torq)
 [![Live Demo](https://img.shields.io/badge/Demo-Available-green)](https://demo.torq-app.tech)
 
-[Live Wiki](https://docs.torq-app.tech) · [torq Repository](https://github.com/app-torq/torq) · [GitHub Wiki](https://github.com/app-torq/torq/wiki) · [Live Demo](https://demo.torq-app.tech) · [Website](https://www.torq-app.tech)
+[Live Wiki](https://docs.torq-app.tech) · [torq Repository](https://github.com/app-torq/torq) · [Live Demo](https://demo.torq-app.tech) · [Website](https://www.torq-app.tech)
 
 </div>
 
 > [!IMPORTANT]
-> **Maintenance & Source of Truth:** This documentation site is largely maintained by an LLM, sourced from the [torq GitHub Wiki](https://github.com/app-torq/torq/wiki) and operator guides in the main [torq repository](https://github.com/app-torq/torq). If you spot an inaccuracy or outdated instruction, please open an issue or pull request.
+> **Maintenance & Source of Truth:** This documentation site is largely maintained by an LLM, sourced from the main [torq repository](https://github.com/app-torq/torq) (it replaced the former GitHub Wiki, whose pages now point here). If you spot an inaccuracy or outdated instruction, please open an issue or pull request.
 
 ## Scope
 
 - **For people running torq:** Installation, configuration, reverse-proxy/Cloudflare Tunnel deployment, garage features, roles & permissions, 2FA/passkeys, webhooks/email, and backups.
-- **Developer & contributor docs** (building from source, running tests, codebase layout) remain exclusively in the [torq GitHub Wiki (`Development`)](https://github.com/app-torq/torq/wiki/Development).
+- **Developer & contributor docs** (building from source, running tests, codebase layout) live in the torq repository: [`CONTRIBUTING.md`](https://github.com/app-torq/torq/blob/main/CONTRIBUTING.md), [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md) and [`docs/deployment.md`](https://github.com/app-torq/torq/blob/main/docs/deployment.md).
 
-## Local development
+## Blog
+
+The blog announces torq releases, not changes to this site. Its feeds (`/blog/rss.xml`, `/blog/atom.xml`) are how self-hosters follow new versions.
+
+- **Feature releases** (`v1.x.0`) get a post, in the same pull request as the docs pages for the new features. Merge it right after the release is published, never before.
+- **Patch releases** get a post only when they fix a security issue.
+- A post is short: the highlights in a few sentences each, with links to their docs pages, upgrade notes if any, and a link to the full release notes on GitHub. It doesn't repeat the whole changelog.
+- File name `blog/YYYY-MM-DD-torq-vX-Y-Z.mdx`, title `torq vX.Y.Z: <headline>`, `authors: [marek]`, `tags: [release]` (plus `security` for security fixes), and a `{/* truncate */}` after the first paragraph.
+- The GitHub release notes link back to the post.
+$1
 
 Requires Node.js 22 (see `.nvmrc`).
 
