@@ -45,7 +45,7 @@ export default function Home(): React.JSX.Element {
               Quick Start
             </Link>
             <Link className="button button--outline button--secondary button--lg" to="/blog">
-              Wiki Release Notes
+              Release Notes
             </Link>
           </div>
         </div>

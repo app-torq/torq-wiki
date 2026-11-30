@@ -62,10 +62,13 @@ const config: Config = {
         },
         blog: {
           showReadingTime: true,
-          blogTitle: 'torq blog',
+          blogTitle: 'torq release notes',
           blogDescription: 'New torq releases and project news.',
+          blogSidebarTitle: 'Recent posts',
+          blogSidebarCount: 'ALL',
+          sortPosts: 'descending',
           feedOptions: {
-            title: 'torq blog',
+            title: 'torq release notes',
             description: 'New torq releases and project news.',
             type: ['rss', 'atom'],
             xslt: true,
@@ -111,7 +114,7 @@ const config: Config = {
         },
         {
           to: '/blog',
-          label: 'Blog',
+          label: 'Release Notes',
           position: 'left',
         },
         {
@@ -160,7 +163,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `© ${new Date().getFullYear()} app.torq · MIT License`,
+      copyright: `© ${new Date().getFullYear()} torq-app.tech · MIT License`,
     },
     prism: {
       theme: prismThemes.github,
