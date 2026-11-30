@@ -1,0 +1,49 @@
+---
+title: Vehicle History as PDF
+sidebar_label: History as PDF
+---
+
+*Available since `v1.20.0` · Found under Vehicle → **History** → **Export & print**.*
+
+torq creates a vehicle's service history as a PDF itself: the same document on every device, ready to hand to a buyer, attach to a warranty claim, or file in the glovebox folder. No print dialog is needed, so it also works in the mobile app.
+
+## Downloading the PDF
+
+1. Open a vehicle, switch to **History** and select **Export & print**.
+2. Choose whether to **Include costs** and **Include notes**.
+3. Click **Download PDF**.
+
+The PDF is an A4 document with:
+
+- your [shop name, logo and contact details](/docs/access-and-branding/shop-name-and-logo) at the top (or *torq* without a name),
+- the vehicle profile and key specifications,
+- the service history, completed repairs and accessories, newest first,
+- the names of attached files (photos and receipts themselves stay in torq, which keeps the file small),
+- the vehicle and *Page X of Y* at the bottom of every page.
+
+Labels, dates, numbers, currency and units follow **your** preferences, exactly as the app shows them; distances use the vehicle's own odometer unit (km or mi). The text can be searched and copied.
+
+:::note[What your role sees]
+The PDF never shows more than you see in the app. If your [role](/docs/access-and-branding/roles-and-permissions) hides costs, notes, attachments, VIN and license plate, or the service logbook or repairs, they are left out of the PDF too, whatever you tick.
+:::
+
+## Sending it to yourself by email
+
+With [email](/docs/notifications-and-apps/email-notifications) set up, **Send by email** mails the PDF to your own confirmed address, with the same options as the download. Forward it from your mailbox to a buyer or workshop.
+
+- The button needs a **confirmed** address: confirm it under **Settings → Email notifications**, or ask an administrator to enter it for you.
+- The email is sent right away; the page shows whether the mail server accepted it.
+- At most `5` history emails per user and hour.
+- **Settings → Email server** lists them as *Vehicle history*; the PDF itself is not stored.
+- The public demo doesn't send email.
+
+## From a public vehicle link
+
+Visitors of a [public vehicle link](/docs/projects-and-sharing/public-vehicle-links) can download the PDF from the page, in the language they chose there. It contains no more than the public page: costs, license plate, VIN and accessories only when the link includes them, and never notes, repairs or attachments. Upcoming reminders are not part of the history PDF.
+
+## Good to know
+
+- Fonts are built into torq: Latin (including Central European letters), Greek and Cyrillic. Characters from other scripts show as a placeholder box.
+- `SVG` logos aren't shown in the PDF; upload a `PNG` or `JPEG` logo for PDFs. Large logos are scaled down automatically.
+- The PDF is created when you download it and never stored on the server.
+- In the app and the API: `GET /api/v1/vehicles/{id}/history?format=pdf` (see [API and apps](/docs/operations/api-and-apps)).

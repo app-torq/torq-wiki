@@ -1,0 +1,27 @@
+---
+slug: torq-v1-20-0
+title: "torq v1.20.0: Your service history as a PDF"
+authors: [marek]
+tags: [release]
+---
+
+A well-kept service history is worth money when you sell a vehicle, and it settles warranty questions. torq v1.20.0 creates that history as a PDF itself: the same document in every browser and in the mobile app, without a print dialog.
+
+{/* truncate */}
+
+## Highlights
+
+- **Download PDF** on the vehicle history: shop name, logo and contact details, the vehicle profile, service history, completed repairs and accessories, in your language and units. Costs and notes are optional, and the PDF never shows more than your role sees in the app.
+- **Send by email**: with email set up, mail the PDF to your own confirmed address and forward it to a buyer or workshop from there.
+- **On public links**: visitors can download the PDF too, with no more data than the public page shows.
+- **Larger logos**: logos may now be up to 2 MB. PDFs show PNG and JPEG logos and scale large ones down.
+
+All details are in the [History as PDF guide](/docs/garage/history-pdf).
+
+## Upgrading
+
+This release has a database migration that runs on start: it adds the new kind of email to the email log. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+The mobile app keeps working with this release. API users find the new endpoints in the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#history-as-pdf-api-level-19).
+
+Full release notes: [torq v1.20.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.20.0).

@@ -25,6 +25,7 @@ const sidebars: SidebarsConfig = {
         'garage/hour-meters',
         'garage/reminders',
         'garage/accessories',
+        'garage/history-pdf',
       ],
     },
     {
