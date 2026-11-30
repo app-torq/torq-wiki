@@ -1,7 +1,61 @@
 ---
 title: Troubleshooting
 sidebar_label: Troubleshooting
+description: Troubleshoot common self-hosted torq issues including HTTPS passkeys and PWA install, reverse-proxy IP throttling, TOTP recovery, SMTP emails, upload limits, and rollbacks.
 ---
+
+import Head from '@docusaurus/Head';
+
+export const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Why are passkeys or PWA install unavailable in torq?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Passkeys require TORQ_BASE_URL to match the exact browser origin, and both passkeys and PWA Service Workers require HTTPS (or localhost). Put torq behind a reverse proxy or Cloudflare Tunnel with HTTPS and set TORQ_BASE_URL without a trailing slash.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why does login throttling block everyone behind a reverse proxy?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'When TORQ_TRUSTED_PROXIES is empty or omits your proxy subnet, torq ignores X-Forwarded-For and sees every client as the proxy IP. Set TORQ_TRUSTED_PROXIES to your reverse proxy CIDR (such as 127.0.0.1/32 or 172.16.0.0/12).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why are authenticator (TOTP) codes rejected or broken after restoring a backup?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Verify your phone clock uses automatic network time. After restoring a backup, TOTP fails if torq.db was restored without /data/secret.key; restore secret.key from the same backup or sign in using a recovery code.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why do large photo or PDF uploads fail with HTTP 413?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Either the file exceeds TORQ_MAX_UPLOAD_MB (default 25 MB) or your reverse proxy (for example Nginx client_max_body_size) is rejecting large request bodies before they reach torq.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why does rolling back torq fail with a database schema error?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Schema migrations only move forward. To roll back to an older container image, stop torq, restore the matching pre-upgrade database backup from /data/backups/, and then start the earlier image.',
+      },
+    },
+  ],
+};
+
+<Head>
+  <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+</Head>
 
 Common issues when self-hosting torq and how to resolve them.
 

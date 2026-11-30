@@ -9,6 +9,24 @@ const config: Config = {
 
   url: 'https://docs.torq-app.tech',
   baseUrl: '/',
+  trailingSlash: false,
+
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'apple-touch-icon',
+        href: '/img/apple-touch-icon.png',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'theme-color',
+        content: '#09090b',
+      },
+    },
+  ],
 
   organizationName: 'app-torq',
   projectName: 'torq-wiki',
@@ -78,6 +96,22 @@ const config: Config = {
           onInlineAuthors: 'throw',
           onUntruncatedBlogPosts: 'warn',
         },
+        sitemap: {
+          lastmod: 'date',
+          changefreq: 'weekly',
+          priority: 0.5,
+          ignorePatterns: [
+            '/search',
+            '/search/**',
+            '/blog/tags',
+            '/blog/tags/**',
+            '/blog/authors',
+            '/blog/authors/**',
+            '/blog/archive',
+            '/impressum',
+            '/datenschutz',
+          ],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -87,6 +121,16 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/og.png',
+    metadata: [
+      {property: 'og:site_name', content: 'torq docs'},
+      {property: 'og:type', content: 'website'},
+      {property: 'og:image:width', content: '1200'},
+      {property: 'og:image:height', content: '630'},
+      {
+        property: 'og:image:alt',
+        content: 'torq — self-hosted car and motorcycle maintenance logbook',
+      },
+    ],
     colorMode: {
       defaultMode: 'dark',
       disableSwitch: false,

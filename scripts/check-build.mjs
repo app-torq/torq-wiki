@@ -10,13 +10,13 @@ if (!fs.existsSync(buildDir)) {
 
 const requiredFiles = [
   'index.html',
-  'docs/intro/index.html',
-  'docs/getting-started/installation/index.html',
-  'docs/operations/data-and-backups/index.html',
-  'blog/index.html',
-  'blog/welcome-to-the-torq-wiki/index.html',
-  'impressum/index.html',
-  'datenschutz/index.html',
+  'docs/intro.html',
+  'docs/getting-started/installation.html',
+  'docs/operations/data-and-backups.html',
+  'blog.html',
+  'blog/welcome-to-the-torq-wiki.html',
+  'impressum.html',
+  'datenschutz.html',
   '_headers',
   'robots.txt',
   'sitemap.xml',
@@ -82,6 +82,14 @@ for (const file of htmlFiles) {
 if (errors.length > 0) {
   console.error('Build verification failed:\n' + errors.map((e) => `  - ${e}`).join('\n'));
   process.exit(1);
+}
+
+const sitemap = fs.readFileSync(path.join(buildDir, 'sitemap.xml'), 'utf8');
+for (const excluded of ['/search</loc>', '/impressum</loc>', '/datenschutz</loc>']) {
+  if (sitemap.includes(excluded)) {
+    console.error(`sitemap.xml should exclude ${excluded.replace('</loc>', '')}`);
+    process.exit(1);
+  }
 }
 
 console.log(`check-build passed (${htmlFiles.length} HTML pages verified).`);

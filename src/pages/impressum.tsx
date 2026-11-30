@@ -1,4 +1,5 @@
 import React from 'react';
+import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import ObfuscatedEmail from '@site/src/components/ObfuscatedEmail';
@@ -8,6 +9,9 @@ export default function Impressum(): React.JSX.Element {
     <Layout
       title="Impressum"
       description="Impressum für docs.torq-app.tech, die offizielle Dokumentation von torq.">
+      <Head>
+        <meta name="robots" content="noindex" />
+      </Head>
       <main className="torq-legal">
         <h1>Impressum</h1>
 

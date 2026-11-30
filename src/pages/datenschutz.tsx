@@ -1,4 +1,5 @@
 import React from 'react';
+import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import ObfuscatedEmail from '@site/src/components/ObfuscatedEmail';
 
@@ -7,6 +8,9 @@ export default function Datenschutz(): React.JSX.Element {
     <Layout
       title="Datenschutzerklärung"
       description="Datenschutzerklärung für docs.torq-app.tech, die offizielle Dokumentation von torq.">
+      <Head>
+        <meta name="robots" content="noindex" />
+      </Head>
       <main className="torq-legal">
         <h1>Datenschutzerklärung</h1>
 
