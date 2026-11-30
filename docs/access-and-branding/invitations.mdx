@@ -1,0 +1,81 @@
+---
+title: Invitations by Email
+sidebar_label: Invitations
+---
+
+*Available since `v1.19.0` · Requires [Email notifications](/docs/notifications-and-apps/email-notifications) and `TORQ_BASE_URL`.*
+
+Instead of making up a password for a new user and passing it on, administrators can invite them by email. torq sends a link, and the invited person chooses their own username, display name and password. You never see their password.
+
+```mermaid
+flowchart LR
+    A["Invite user\n(email, role, vehicles)"] --> B["Pending user\n+ email with link"]
+    B --> C["Choose username,\ndisplay name, password"]
+    C --> D["Sign in as usual\n(+ two-factor setup if required)"]
+    B -->|"Resend"| B
+    B -->|"Revoke"| E["Link stops working,\naccount deleted"]
+```
+
+## Inviting someone
+
+1. Open **Settings → Users** and click **Invite user**.
+2. Enter the email address and choose:
+   - the **role**,
+   - the **vehicles** they may see, for roles limited to *Assigned vehicles* (you can also assign them later),
+   - whether to **Require two-factor sign-in**,
+   - the **language** of their account and of the invitation email.
+3. Click **Send invitation**.
+
+The email names you and your garage and contains a link that works **once** and for **7 days**. **Add user** with a password is still available if you'd rather set up the account yourself.
+
+## Accepting an invitation
+
+1. Open the link in the email. The **Set up your account** page shows which garage and address the invitation is for.
+2. Choose a username (3–32 characters: letters, digits, dot, dash, underscore). The page tells you right away if it's taken.
+3. Enter your display name and password, then click **Set up account**.
+4. The sign-in page opens with your username filled in. Sign in with your new password.
+
+If the administrator required two-factor sign-in, torq asks you to [set it up](/docs/access-and-branding/two-factor-sign-in) right after your first sign-in. Your email address counts as confirmed once you accept, so [password reset](/docs/access-and-branding/password-reset) works for you right away.
+
+:::tip[Using the mobile app?]
+Set up your account in the browser first, then sign in to the app with the username and password you chose.
+:::
+
+## Managing pending invitations
+
+Pending invitations appear in the user list on **Settings → Users** with an **Invited** badge and when their link expires (or **Link expired**).
+
+| Action | What it does |
+|---|---|
+| **Resend** | Sends a fresh link valid for another 7 days. The previous link stops working. |
+| **Revoke** | Takes the invitation back: the link stops working and the prepared account is deleted. |
+| **Change the email address** | Sends the invitation to the new address. |
+| **Role, vehicles, two-factor requirement** | Can be changed like for any other user, before or after the invitation is accepted. |
+
+Setting a password, resetting two-factor sign-in and disabling don't apply to pending invitations. To change course, revoke the invitation and invite again.
+
+## Until the invitation is accepted
+
+- Nobody can sign in to the account.
+- It gets no password reset or reminder emails.
+- Members can't [share vehicles](/docs/access-and-branding/roles-and-permissions#users-sharing-their-own-vehicles) with it.
+- An invited **Administrator** doesn't count as an administrator until they've accepted.
+
+## Administrator setup & safeguards
+
+**Invite user** is available when:
+1. SMTP is configured and enabled under **Settings → Email server** (or via `TORQ_SMTP_*` environment variables).
+2. `TORQ_BASE_URL` is set, since the link in the email points there.
+
+Without them, the users page says what's missing.
+
+| Safeguard | Behavior |
+|---|---|
+| **Rate limit** | At most `5` emails per invitation and hour |
+| **Token storage** | Links are stored only as hashes and never appear in the recent email log; queued links live only in memory (if torq restarts before an invitation email went out, it isn't sent: use **Resend**) |
+| **Single use** | A link works once, expires after `7 days`, and stops working when a new one is sent or the invitation is revoked |
+| **Audit log** | **Settings → Email server** lists invitation deliveries with their status |
+
+:::note[Demo mode]
+Invitations are not available on the [public demo](https://demo.torq-app.tech).
+:::

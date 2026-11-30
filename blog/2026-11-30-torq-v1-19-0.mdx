@@ -1,0 +1,26 @@
+---
+slug: torq-v1-19-0
+title: "torq v1.19.0: Invitations by email"
+authors: [marek]
+tags: [release]
+---
+
+Adding someone to your garage used to mean making up a password and passing it on. With email set up, torq v1.19.0 lets you invite them instead: torq sends a link, and they choose their own username and password.
+
+{/* truncate */}
+
+## Highlights
+
+- **Invite user** on **Settings → Users**: enter the email address, choose the role, the vehicles they may see, whether two-factor sign-in is required and the language of their account. The link works once and for 7 days. **Add user** with a password is still there.
+- **The invited person sets up their own account**: they choose a username, display name and password, then sign in as usual. You never see their password, and their email address counts as confirmed, so password reset works for them right away.
+- **Pending invitations show in the user list** with an **Invited** badge. **Resend** sends a fresh link, **Revoke** takes the invitation back.
+
+Invitations need email switched on and `TORQ_BASE_URL` set. All details are in the [Invitations guide](/docs/access-and-branding/invitations).
+
+## Upgrading
+
+This release has a database migration that runs on start: it adds the invitation state to users and rebuilds the table of email links and the email log. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+The mobile app keeps working with this release. API users find the new endpoints in the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#invitations-by-email-api-level-18).
+
+Full release notes: [torq v1.19.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.19.0).
