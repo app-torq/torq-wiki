@@ -117,4 +117,5 @@ Key rules:
 - At least one active **Administrator** must always remain (the last administrator cannot be demoted, disabled, or deleted).
 - Deleting a role prompts you to migrate its users to another role.
 - Roles can also require [two-factor sign-in](/docs/access-and-branding/two-factor-sign-in) for all members of that role.
+- With [single sign-on](/docs/access-and-branding/single-sign-on), roles can follow the groups at your identity provider (`TORQ_OIDC_ROLE_MAPPING`): the role is set at every sign-in through the provider.
 - In `TORQ_DEMO_MODE=true`, roles, vehicle access, and sharing cannot be modified.
