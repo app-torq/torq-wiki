@@ -55,7 +55,7 @@ Sign-in with an OpenID Connect provider such as Authentik, Keycloak, Authelia or
 | `TORQ_OIDC_SCOPES` | *(empty)* | Extra scopes, separated by spaces or commas, e.g. `groups`. `openid profile email` are always requested |
 | `TORQ_OIDC_LABEL` | *(empty)* | Name on the sign-in button, e.g. `Authentik` (at most 40 characters); empty shows "single sign-on" |
 | `TORQ_OIDC_AUTO_CREATE` | `false` | `true` creates an account at the first sign-in of someone without one |
-| `TORQ_OIDC_DEFAULT_ROLE` | `member` | Role for created accounts without a matching group |
+| `TORQ_OIDC_DEFAULT_ROLE` | `member` | Role for created accounts without a matching group. `none` lets only members of a mapped group sign in through the provider (needs `TORQ_OIDC_ROLE_MAPPING`) |
 | `TORQ_OIDC_GROUPS_CLAIM` | `groups` | Claim that lists the user's groups |
 | `TORQ_OIDC_ROLE_MAPPING` | *(empty)* | `group=role` entries separated by `;` or new lines; applied at every sign-in through the provider |
 | `TORQ_LOCAL_SIGNIN` | `true` | `false` limits password and passkey sign-in to administrators; everyone else signs in through the provider |

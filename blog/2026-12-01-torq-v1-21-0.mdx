@@ -15,7 +15,7 @@ Many self-hosters already run an identity provider for their other services. Wit
 
 - **Sign in with Authentik, Keycloak, Authelia, Pocket ID** or any other OpenID Connect provider. Set a few environment variables and the sign-in page gets a button for it.
 - **Link existing accounts** under **Settings → Sign-in & security**. Accounts are never matched by email or username, so nobody can take over an account by picking a matching name at the provider.
-- **Accounts on first sign-in** if you want them, with roles taken from the provider's groups at every sign-in.
+- **Accounts on first sign-in** if you want them, with roles taken from the provider's groups at every sign-in. You can also let only members of those groups in.
 - **Password sign-in for administrators only**: everyone else goes through the provider, while administrators keep a way in when the provider is down.
 - **Invitations** can be accepted through the provider instead of choosing a password.
 

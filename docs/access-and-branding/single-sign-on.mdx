@@ -112,7 +112,7 @@ With `TORQ_OIDC_AUTO_CREATE=true`, a person without a torq account gets one when
 - the **username** from `preferred_username` (or the email address), adding `-2`, `-3`, … when it is taken,
 - the **display name** from the name the provider sends,
 - the **email address** only when the provider marks it as verified and no other account uses it,
-- the **role** from the [group mapping](#groups-and-roles), else `TORQ_OIDC_DEFAULT_ROLE` (default *Member*).
+- the **role** from the [group mapping](#groups-and-roles), else `TORQ_OIDC_DEFAULT_ROLE` (default *Member*; with `none`, only people in a mapped group get an account).
 
 A role limited to assigned vehicles sees no vehicles until an administrator assigns some. Accounts created this way have no password.
 
@@ -127,6 +127,17 @@ TORQ_OIDC_ROLE_MAPPING=torq-admins=admin;torq-mechanics=Mechanic;family=Viewer
 ```
 
 The first entry whose group the person is in wins. The role is set at **every** sign-in through the provider, so removing someone from `torq-admins` at the provider removes their Administrator role the next time they sign in. Without a matching group the role stays as it is. torq never removes the role of the last administrator this way; that sign-in keeps the role and the log shows a warning.
+
+### Only mapped groups may sign in
+
+Set `TORQ_OIDC_DEFAULT_ROLE=none` to let only members of a mapped group use the provider. Everyone else is refused with a message to ask an administrator: they get no account, can't link one, can't accept an invitation through the provider, and can no longer sign in with an existing link. Removing someone from all mapped groups at the provider ends their single sign-on at their next sign-in; sessions they already have stay until they sign out or an administrator [removes the link](#managing-links). A password, if the account has one, keeps working as usual.
+
+```ini
+TORQ_OIDC_DEFAULT_ROLE=none
+TORQ_OIDC_ROLE_MAPPING=torq-admins=admin;torq-members=member
+```
+
+`none` needs a role mapping, or torq refuses to start.
 
 ## Password sign-in for administrators only
 
