@@ -1,0 +1,164 @@
+---
+title: Single Sign-On (OpenID Connect)
+sidebar_label: Single sign-on
+description: "Sign in to torq with the identity provider you already run, such as Authentik, Keycloak, Authelia or Pocket ID: link accounts, create them on first sign-in, map groups to roles, and limit password sign-in to administrators."
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+*Available since `v1.21.0` · Configured with environment variables · Requires `TORQ_BASE_URL`.*
+
+If your household, club or shop already runs an identity provider for its other self-hosted services, people can sign in to torq with it too. When someone leaves, you remove them in one place.
+
+torq works with any provider that speaks **OpenID Connect**, such as Authentik, Keycloak, Authelia, Pocket ID, Zitadel or Kanidm. You connect one provider per torq instance.
+
+```mermaid
+flowchart LR
+    L["torq sign-in page"] -->|"Sign in with …"| P["Your provider"]
+    P -->|"signs in, second factor"| C["Back to torq"]
+    C --> K{"Account linked?"}
+    K -->|"Yes"| G["Garage"]
+    K -->|"No, account creation on"| N["New account"] --> G
+    K -->|"No"| X["Sign in with your password and link it"]
+```
+
+## 1. Register torq at your provider
+
+Create a client (also called application or relying party) at your provider:
+
+- **Type:** confidential client with a client secret, authorization code flow.
+- **Redirect URI:** `<TORQ_BASE_URL>/api/v1/auth/oidc/callback`, for example `https://torq.example.com/api/v1/auth/oidc/callback`. It must match exactly.
+- **Scopes:** `openid`, `profile` and `email`. torq always asks for these. Add `groups` if you want to [map groups to roles](#groups-and-roles) and your provider only sends groups for that scope.
+
+<Tabs>
+  <TabItem value="authentik" label="Authentik" default>
+
+Create an **OAuth2/OpenID Provider** (client type *Confidential*) and an **Application** using it. Enter the redirect URI as a *strict* match.
+
+The issuer is the provider's **OpenID Configuration Issuer**, for example `https://auth.example.com/application/o/torq/`, including the trailing slash. Groups are part of the default `profile` scope.
+
+  </TabItem>
+  <TabItem value="keycloak" label="Keycloak">
+
+In your realm, create an **OpenID Connect** client with *Client authentication* on and *Standard flow* enabled, and add the redirect URI as a *Valid redirect URI*.
+
+The issuer is `https://keycloak.example.com/realms/<realm>`. For groups, add a **Group Membership** mapper to the client's dedicated scope with the token claim name `groups`. Turn off *Full group path* so groups arrive as `torq-admins` instead of `/torq-admins`, or use the full path in the role mapping.
+
+  </TabItem>
+  <TabItem value="authelia" label="Authelia">
+
+Add a client under `identity_providers.oidc.clients` in Authelia's configuration:
+
+```yaml
+- client_id: torq
+  client_name: torq
+  client_secret: '$pbkdf2-sha512$...'   # the hashed secret
+  public: false
+  redirect_uris:
+    - https://torq.example.com/api/v1/auth/oidc/callback
+  scopes: [openid, profile, email, groups]
+  token_endpoint_auth_method: client_secret_basic
+```
+
+The issuer is Authelia's address, for example `https://auth.example.com`. Set `TORQ_OIDC_SCOPES=groups` to receive groups. torq reads claims Authelia only puts in the UserInfo response from there.
+
+  </TabItem>
+  <TabItem value="pocket-id" label="Pocket ID">
+
+Add an **OIDC client** with the redirect URI as callback URL. Leave *Public client* off and copy the client secret.
+
+The issuer is Pocket ID's address, for example `https://id.example.com`. Set `TORQ_OIDC_SCOPES=groups` to receive user groups.
+
+  </TabItem>
+</Tabs>
+
+## 2. Configure torq
+
+Set these variables and restart torq. Without `TORQ_OIDC_ISSUER` and `TORQ_OIDC_CLIENT_ID`, single sign-on is off and torq behaves as before.
+
+```ini title="torq.env"
+TORQ_BASE_URL=https://torq.example.com
+TORQ_OIDC_ISSUER=https://auth.example.com/application/o/torq/
+TORQ_OIDC_CLIENT_ID=torq
+TORQ_OIDC_CLIENT_SECRET=change-me
+TORQ_OIDC_LABEL=Authentik
+```
+
+All variables are listed under [Configuration](/docs/getting-started/configuration#single-sign-on-optional). torq checks them at startup and refuses to start with a message naming the variable when one is wrong, for example a role in the mapping that doesn't exist. It doesn't need the provider to be running at startup: it contacts the provider the first time someone uses the button.
+
+:::tip[`TORQ_BASE_URL` must be the address people use]
+The provider sends the browser back to `TORQ_BASE_URL`. If people open torq under another address (an IP address, another domain), the sign-in fails because the browser's cookies belong to the other address.
+:::
+
+## Linking an existing account
+
+Accounts are never matched by email address or username, so nobody can take over an account by choosing a matching name at the provider. Instead, each person links their account once:
+
+1. Sign in to torq with your password.
+2. Open **Settings → Sign-in & security** and click **Link** under *Single sign-on*.
+3. Sign in at the provider. You come back to torq, which shows the account you linked.
+
+From then on, **Sign in with …** on the sign-in page signs you in. The provider handles the second factor, so torq doesn't ask for its own [two-factor step](/docs/access-and-branding/two-factor-sign-in) after a provider sign-in, even when your role requires one.
+
+**Unlink** removes the link and signs out the devices you signed in with it. It is refused when the link is your only way to sign in.
+
+An [invitation](/docs/access-and-branding/invitations) can also be accepted through the provider: the invited person chooses a username and display name and clicks **Continue with …** instead of choosing a password.
+
+## Creating accounts on first sign-in
+
+With `TORQ_OIDC_AUTO_CREATE=true`, a person without a torq account gets one when they first sign in through the provider. torq takes:
+
+- the **username** from `preferred_username` (or the email address), adding `-2`, `-3`, … when it is taken,
+- the **display name** from the name the provider sends,
+- the **email address** only when the provider marks it as verified and no other account uses it,
+- the **role** from the [group mapping](#groups-and-roles), else `TORQ_OIDC_DEFAULT_ROLE` (default *Member*; with `none`, only people in a mapped group get an account).
+
+A role limited to assigned vehicles sees no vehicles until an administrator assigns some. Accounts created this way have no password.
+
+Without `TORQ_OIDC_AUTO_CREATE`, unknown identities are refused with a message to sign in with a password and link the account, or to ask an administrator.
+
+## Groups and roles
+
+`TORQ_OIDC_ROLE_MAPPING` assigns torq roles from the provider's groups, read from the `groups` claim (change it with `TORQ_OIDC_GROUPS_CLAIM`). Entries are `group=role`, separated by `;` or new lines. Roles are named by their name in torq (built-in roles also as `admin`, `member` or `viewer`):
+
+```ini
+TORQ_OIDC_ROLE_MAPPING=torq-admins=admin;torq-mechanics=Mechanic;family=Viewer
+```
+
+The first entry whose group the person is in wins. The role is set at **every** sign-in through the provider, so removing someone from `torq-admins` at the provider removes their Administrator role the next time they sign in. Without a matching group the role stays as it is. torq never removes the role of the last administrator this way; that sign-in keeps the role and the log shows a warning.
+
+### Only mapped groups may sign in
+
+Set `TORQ_OIDC_DEFAULT_ROLE=none` to let only members of a mapped group use the provider. Everyone else is refused with a message to ask an administrator: they get no account, can't link one, can't accept an invitation through the provider, and can no longer sign in with an existing link. Removing someone from all mapped groups at the provider ends their single sign-on at their next sign-in; sessions they already have stay until they sign out or an administrator [removes the link](#managing-links). A password, if the account has one, keeps working as usual.
+
+```ini
+TORQ_OIDC_DEFAULT_ROLE=none
+TORQ_OIDC_ROLE_MAPPING=torq-admins=admin;torq-members=member
+```
+
+`none` needs a role mapping, or torq refuses to start.
+
+## Password sign-in for administrators only
+
+With `TORQ_LOCAL_SIGNIN=false`, everyone except administrators signs in through the provider:
+
+- The sign-in page leads with the provider button. The password form is behind **Administrator sign-in**.
+- Passwords and passkeys of other users no longer work. A correct password gets the same answer as a wrong one, so nobody can test passwords this way.
+- Password reset by email, changing the password and adding passkeys are only available to administrators.
+- Invitations are accepted through the provider.
+
+Administrators keep their password and second factor, so they can still get in when the provider is down or misconfigured.
+
+## Managing links
+
+Under **Settings → Users**, accounts linked to the provider show an **SSO** badge; hovering it shows the provider account. **Remove single sign-on** removes the link and signs out the sessions started with it, for example when someone's provider account was recreated. torq warns when the user has no password and couldn't sign in afterwards.
+
+**Settings → Devices** marks sessions started through the provider.
+
+## Good to know
+
+- **The torq app** doesn't support single sign-on yet; people sign in there with their password. With password sign-in limited to administrators, others use torq in the browser or [on the home screen](/docs/notifications-and-apps/phone-app).
+- **Signing out** of torq doesn't sign you out at the provider.
+- **Changing the issuer** (moving to another provider) makes existing links stop working. People link again after signing in with their password, or administrators remove the old links.
+- **The demo** has no single sign-on.

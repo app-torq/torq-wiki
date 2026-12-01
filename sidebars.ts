@@ -44,6 +44,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'access-and-branding/roles-and-permissions',
         'access-and-branding/two-factor-sign-in',
+        'access-and-branding/single-sign-on',
         'access-and-branding/password-reset',
         'access-and-branding/invitations',
         'access-and-branding/shop-name-and-logo',

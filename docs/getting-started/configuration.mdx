@@ -12,7 +12,7 @@ All configuration in torq is done through optional environment variables.
 |---|---|---|
 | `TORQ_DATA_DIR` | `/data` | Directory for the SQLite database, uploaded attachments, `secret.key`, and automatic backups |
 | `TORQ_LISTEN_ADDR` | `:8080` | HTTP listen address inside the container |
-| `TORQ_BASE_URL` | *(empty)* | Public URL without trailing slash, e.g. `https://torq.example.com`. Enables links in notifications, [passkeys](/docs/access-and-branding/two-factor-sign-in), [password reset](/docs/access-and-branding/password-reset), [invitations](/docs/access-and-branding/invitations), and, when HTTPS, the `Secure` cookie flag |
+| `TORQ_BASE_URL` | *(empty)* | Public URL without trailing slash, e.g. `https://torq.example.com`. Enables links in notifications, [passkeys](/docs/access-and-branding/two-factor-sign-in), [single sign-on](/docs/access-and-branding/single-sign-on), [password reset](/docs/access-and-branding/password-reset), [invitations](/docs/access-and-branding/invitations), and, when HTTPS, the `Secure` cookie flag |
 | `TORQ_COOKIE_SECURE` | `auto` | `true` or `false` to force the `Secure` cookie flag; `auto` follows `TORQ_BASE_URL` (and any request arriving over HTTPS) |
 | `TORQ_TRUSTED_PROXIES` | *(empty)* | Comma-separated CIDRs whose `X-Forwarded-For` header is trusted, so login throttling sees real client IPs behind a reverse proxy |
 | `TORQ_MAX_UPLOAD_MB` | `25` | Per-file upload limit in MB for photos and documents (`JPEG`, `PNG`, `WebP`, `HEIC`, `PDF`) |
@@ -41,6 +41,24 @@ You can configure the mail server for [email notifications](/docs/notifications-
 | `TORQ_SMTP_FROM_NAME` | *(empty)* | Sender display name |
 
 See [Email notifications](/docs/notifications-and-apps/email-notifications) for details on precedence and testing.
+
+## Single sign-on (optional)
+
+Sign-in with an OpenID Connect provider such as Authentik, Keycloak, Authelia or Pocket ID. Off unless `TORQ_OIDC_ISSUER` and `TORQ_OIDC_CLIENT_ID` are set; needs `TORQ_BASE_URL`. See [Single sign-on](/docs/access-and-branding/single-sign-on).
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `TORQ_OIDC_ISSUER` | *(empty)* | The provider's issuer URL, exactly as the provider states it (https; http only for `localhost`) |
+| `TORQ_OIDC_CLIENT_ID` | *(empty)* | Client ID registered at the provider |
+| `TORQ_OIDC_CLIENT_SECRET` | *(empty)* | Client secret |
+| `TORQ_OIDC_CLIENT_SECRET_FILE` | *(empty)* | Path to a file containing the client secret (useful with Docker secrets); set this or `TORQ_OIDC_CLIENT_SECRET` |
+| `TORQ_OIDC_SCOPES` | *(empty)* | Extra scopes, separated by spaces or commas, e.g. `groups`. `openid profile email` are always requested |
+| `TORQ_OIDC_LABEL` | *(empty)* | Name on the sign-in button, e.g. `Authentik` (at most 40 characters); empty shows "single sign-on" |
+| `TORQ_OIDC_AUTO_CREATE` | `false` | `true` creates an account at the first sign-in of someone without one |
+| `TORQ_OIDC_DEFAULT_ROLE` | `member` | Role for created accounts without a matching group. `none` lets only members of a mapped group sign in through the provider (needs `TORQ_OIDC_ROLE_MAPPING`) |
+| `TORQ_OIDC_GROUPS_CLAIM` | `groups` | Claim that lists the user's groups |
+| `TORQ_OIDC_ROLE_MAPPING` | *(empty)* | `group=role` entries separated by `;` or new lines; applied at every sign-in through the provider |
+| `TORQ_LOCAL_SIGNIN` | `true` | `false` limits password and passkey sign-in to administrators; everyone else signs in through the provider |
 
 ## Vehicle catalog
 

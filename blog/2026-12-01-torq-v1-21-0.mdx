@@ -1,0 +1,30 @@
+---
+slug: torq-v1-21-0
+title: "torq v1.21.0: Single sign-on with your identity provider"
+date: 2026-12-01T12:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.21.0 adds single sign-on with OpenID Connect providers such as Authentik, Keycloak, Authelia and Pocket ID: linked accounts, accounts created on first sign-in, roles from groups, and password sign-in limited to administrators."
+---
+
+Many self-hosters already run an identity provider for their other services. With torq v1.21.0, the people in your household, club or shop sign in to the garage with it too, and you remove access in one place when someone leaves.
+
+{/* truncate */}
+
+## Highlights
+
+- **Sign in with Authentik, Keycloak, Authelia, Pocket ID** or any other OpenID Connect provider. Set a few environment variables and the sign-in page gets a button for it.
+- **Link existing accounts** under **Settings → Sign-in & security**. Accounts are never matched by email or username, so nobody can take over an account by picking a matching name at the provider.
+- **Accounts on first sign-in** if you want them, with roles taken from the provider's groups at every sign-in. You can also let only members of those groups in.
+- **Password sign-in for administrators only**: everyone else goes through the provider, while administrators keep a way in when the provider is down.
+- **Invitations** can be accepted through the provider instead of choosing a password.
+
+All details are in the [Single sign-on guide](/docs/access-and-branding/single-sign-on).
+
+## Upgrading
+
+Nothing changes until you configure a provider. This release has a database migration that runs on start: it rebuilds the table of sign-in identities and lets sessions remember how they were started. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+The mobile app keeps working with this release; it doesn't offer single sign-on yet. API users find the changes in the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#single-sign-on-api-level-20).
+
+Full release notes: [torq v1.21.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.21.0).
