@@ -252,8 +252,15 @@ div[class*='expandButton']:hover {
   margin-bottom: 1rem;
 }
 
-/* Screenshots in docs */
+/* Screenshots & images in docs */
+.markdown img {
+  height: auto;
+}
+
 .torq-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 0.5rem;
   border: 1px solid var(--torq-border-color);
 }
