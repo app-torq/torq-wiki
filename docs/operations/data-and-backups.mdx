@@ -16,6 +16,8 @@ Everything torq stores lives in a single directory: `/data` inside the container
 | `/data/backups/` | Automatic database copies taken before each schema upgrade (newest `3` kept) |
 | `/data/secret.key` | Encryption key for 2FA authenticator secrets and SMTP passwords |
 
+Since `v1.21.1`, torq keeps `/data` readable by its own user only (`0700`, database files `0600`) and tightens older installs at start. Back up as root or as the same user.
+
 :::danger[Back up `secret.key` together with the database]
 Never back up `torq.db` alone without `secret.key` (or the entire `/data` volume). Without `secret.key`, authenticator app codes stop working (users must fall back to recovery codes) and stored SMTP passwords cannot be decrypted.
 :::

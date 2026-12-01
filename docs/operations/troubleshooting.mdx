@@ -71,6 +71,12 @@ Common issues when self-hosting torq and how to resolve them.
 - **Cause:** `TORQ_TRUSTED_PROXIES` is empty or does not include your proxy's IP/subnet, so torq ignores `X-Forwarded-For`.
 - **Fix:** Set `TORQ_TRUSTED_PROXIES` to the CIDR of your reverse proxy (e.g. `127.0.0.1/32` for host-networked Caddy/Nginx, or your Docker bridge subnet `172.16.0.0/12`). Ensure your proxy forwards `X-Forwarded-For` and `X-Forwarded-Proto`.
 
+## "Too many attempts" when resetting a password, accepting an invitation, or using a passkey
+
+- **Symptom:** The page says to wait and try again.
+- **Cause:** Since `v1.21.1`, each client address may run only a few password checks at once (also when completing a reset or invitation), start 30 passkey sign-ins in ten minutes, and send five test emails per hour.
+- **Fix:** Wait the time shown. If many people share one address, check that `TORQ_TRUSTED_PROXIES` is set (see above) so torq sees their real addresses.
+
 ## Authenticator (TOTP) codes are rejected or stopped working
 
 - **Code rejected immediately after setup:** Check that your phone's clock is set to automatic network time (`NTP`). TOTP codes depend on accurate UTC time.
