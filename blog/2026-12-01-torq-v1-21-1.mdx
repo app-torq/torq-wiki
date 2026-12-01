@@ -1,0 +1,28 @@
+---
+slug: torq-v1-21-1
+title: "torq v1.21.1: Security fixes for sign-in, public links and notifications"
+date: 2026-12-01T18:00:00+01:00
+authors: [marek]
+tags: [release, security]
+description: "torq v1.21.1 fixes a weakened limit on second-factor attempts, two ways to slow down sign-in, a public PDF that showed more than its page, and notifications that outlived a user's access. Please update."
+---
+
+torq v1.21.1 is a security release. It closes gaps found in a review of the sign-in, sharing and notification code. **Please update**, especially if your torq is reachable from the internet.
+
+{/* truncate */}
+
+## What's fixed
+
+- **Second-factor attempts:** someone who already knew a password could keep guessing second-factor codes past the account-wide limit by signing in again every few tries. ([GHSA-f93g-33mq-fg2w](https://github.com/app-torq/torq/security/advisories/GHSA-f93g-33mq-fg2w))
+- **Slowing down sign-in:** made-up password-reset and invitation links, and unlimited passkey sign-in starts, could occupy the server and slow down sign-in for everyone. ([GHSA-qrh2-rfc7-x44x](https://github.com/app-torq/torq/security/advisories/GHSA-qrh2-rfc7-x44x), [GHSA-c5jh-g8gq-9r44](https://github.com/app-torq/torq/security/advisories/GHSA-c5jh-g8gq-9r44))
+- **Public link PDF:** the PDF of a [public vehicle link](/docs/projects-and-sharing/public-vehicle-links) printed accessory dealers and costs and your contact details, which the page hides. ([GHSA-6cwc-gvr4-w3p5](https://github.com/app-torq/torq/security/advisories/GHSA-6cwc-gvr4-w3p5))
+- **Notifications:** queued [reminder emails](/docs/notifications-and-apps/email-notifications) are checked against the recipient when sent, and [webhooks](/docs/notifications-and-apps/notifications-and-webhooks) that are turned off get no more queued deliveries.
+- **Roles:** the cost report adds up only the areas a role can see.
+
+There's also a new [security policy](https://github.com/app-torq/torq/blob/main/SECURITY.md): please report vulnerabilities privately through GitHub.
+
+## Upgrading
+
+No database migration: pull the new image and restart. torq now keeps its [data directory](/docs/operations/data-and-backups) readable by its own user only. The mobile app keeps working; the API level stays 20.
+
+Full release notes: [torq v1.21.1 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.21.1).

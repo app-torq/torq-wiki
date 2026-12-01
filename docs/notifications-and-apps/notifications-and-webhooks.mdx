@@ -77,7 +77,7 @@ Click **Send test** after saving an endpoint. Every delivery attempt (including 
 
 ## Delivery and retries
 
-Failed deliveries are automatically retried after `30 seconds`, `2 minutes`, and `10 minutes`. Every attempt appears in the endpoint's delivery log.
+Failed deliveries are automatically retried after `30 seconds`, `2 minutes`, and `10 minutes`. Every attempt appears in the endpoint's delivery log. Turning an endpoint off also stops its queued deliveries and retries (since `v1.21.1`, shown as *Webhook turned off*); **Send test** still works.
 
 ## Generic JSON payload (`torq.notification/v1`)
 

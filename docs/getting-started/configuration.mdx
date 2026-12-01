@@ -19,7 +19,7 @@ All configuration in torq is done through optional environment variables.
 | `TORQ_LOG_LEVEL` | `info` | Log verbosity: `debug`, `info`, `warn`, or `error` |
 | `TORQ_LOG_FORMAT` | `json` | Log format: `json` or `text` |
 | `TZ` | `UTC` | Time zone used for reminder dates and notification digest schedules (e.g. `Europe/Berlin`) |
-| `TORQ_DEMO_MODE` | `false` | Set `true` for a public demo: account/webhook changes, uploads, and [shop name and logo](/docs/access-and-branding/shop-name-and-logo) edits are disabled |
+| `TORQ_DEMO_MODE` | `false` | Set `true` for a public demo: account/webhook changes, uploads, [shop name and logo](/docs/access-and-branding/shop-name-and-logo) edits and public-link switches are disabled, and the online catalog update and spec-sheet auto-fill are off |
 
 :::tip[Units and date formats are set in the UI]
 Units, date formats, and time formats are **not** environment variables. Each user chooses their own preferences in the app, and administrators set the defaults for new users under **Settings → Instance**. See [Units and formats](/docs/garage/units-and-formats).
