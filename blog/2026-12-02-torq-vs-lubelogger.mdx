@@ -1,0 +1,66 @@
+---
+slug: torq-vs-lubelogger
+title: "torq and LubeLogger compared: which self-hosted vehicle tracker fits you?"
+date: 2026-12-02T19:00:00+01:00
+authors: [marek]
+tags: [comparison]
+description: "An honest comparison of torq and LubeLogger, two MIT-licensed, self-hosted vehicle maintenance trackers: fuel economy and taxes vs. DIY repair projects, motorcycles, hour meters and push reminders."
+---
+
+[LubeLogger](https://github.com/hargata/lubelog) is the best-known self-hosted vehicle maintenance tracker, and people ask how torq differs from it. Both are free, MIT-licensed and run in Docker, but they focus on different things. This post sets out where each one is the better fit, based on both projects' own documentation as of 2 December 2026 (LubeLogger v1.7.5, torq v1.22.0).
+
+{/* truncate */}
+
+## The short answer
+
+- **Pick LubeLogger** if fuel economy matters to you (MPG, L/100 km, EV kWh), if you want to track taxes, supplies and a planner, if you want to import existing records from CSV, or if you'd rather run a Windows or Linux executable than a container.
+- **Pick torq** if you do your own repairs and want to document them (OBD2 fault codes, root cause, torque specs, parts), if you look after motorcycles, tractors or machines with an hour meter, or if you want reminders pushed to ntfy, Gotify, Home Assistant or Discord without writing a script.
+
+## Side by side
+
+| | torq | LubeLogger |
+|---|---|---|
+| **Licence** | MIT | MIT |
+| **Runs as** | One Docker container, `linux/amd64` and `linux/arm64` | Docker image, plus Windows and Linux executables |
+| **Database** | SQLite inside the `/data` volume | LiteDB, with a PostgreSQL option |
+| **Fuel economy** | Not tracked | Yes: MPG, L/100 km, UK MPG, EV consumption |
+| **Service records** | Yes, with brand, spec, quantity, part numbers and cost | Yes, plus repair and upgrade records |
+| **DIY repair projects** | A board from *Planned* to *Completed* with OBD2 codes, root cause, procedure notes, torque specs, parts and photos | Repair records |
+| **Reminders** | By distance, operating hours or time, whichever comes first | By date or odometer, whichever comes first |
+| **Reminder delivery** | Built-in presets for Discord, ntfy, Gotify and Home Assistant, any JSON endpoint, and email; weekly and monthly digests | Email via a scheduled task calling an API endpoint; one webhook subscriber that receives record changes, with Discord support; WebSocket events |
+| **Motorcycles** | Own catalog, spec sheet (final drive, chain, fork oil, valve clearance) and service categories | General vehicle records |
+| **Hour meters** | Yes, for tractors, machinery or a motorhome's generator, with cost per hour | Not covered in its reminder docs |
+| **Sharing** | Roles per vehicle, including which fields a user may see; invitations by email | Collaborators with full access per vehicle, and household members as viewer, editor or manager |
+| **Single sign-on** | OpenID Connect | OpenID Connect |
+| **Sign-in security** | Authenticator apps with recovery codes, passkeys, admins can require a second factor | See LubeLogger's docs |
+| **Extras** | Offline vehicle catalog with German HSN/TSN lookup, service history as PDF, QR code labels and read-only public links | Taxes, supplies, planner, inspections, notes, kiosk mode, CSV import |
+| **Demo** | [demo.torq-app.tech](https://demo.torq-app.tech) | [demo.lubelogger.com](https://demo.lubelogger.com) |
+
+LubeLogger has been around longer and has a much larger community, with around 3,000 stars on GitHub and plenty of third-party guides. torq is a younger, private, non-commercial project.
+
+## Where torq is different
+
+### Repairs you do yourself
+
+torq was built for people who work on their own cars. A repair is a project that moves across a board from *Planned* to *Completed*. It holds the fault codes you read out, what the cause turned out to be, the steps you took, the torque values you used, the parts and the photos. The next time the same fault shows up, the notes are there. See the [screenshots on torq-app.tech](https://www.torq-app.tech/#screenshots).
+
+### More than cars
+
+Every vehicle is either a car or a [motorcycle](/docs/garage/motorcycles). Motorcycles get their own spec sheet and service categories, such as chain care every `1,000 km` and valve clearance checks. Tractors, machinery or a generator can count [operating hours](/docs/garage/hour-meters) next to the odometer or instead of it, and reminders can fire on hours, for example engine oil every `250 h` or `12 months`.
+
+### Reminders that reach you
+
+Reminders fire once when they become *due soon* and once when they become *overdue*. torq ships [presets](/docs/notifications-and-apps/notifications-and-webhooks) for Discord, ntfy, Gotify and Home Assistant, a documented JSON payload for anything else, and [email](/docs/notifications-and-apps/email-notifications) through your own mail server. There's no cron job to set up. A step-by-step example is in [Maintenance reminders in Home Assistant and ntfy](/blog/maintenance-reminders-home-assistant-ntfy).
+
+## Where LubeLogger is ahead
+
+- **Fuel economy.** torq doesn't track fill-ups at all. If you log every tank, LubeLogger is the better tool.
+- **Taxes, supplies, planner and inspections** are record types in LubeLogger. torq covers costs through service entries, projects and [accessories](/docs/garage/accessories), but has no tax or supplies tracking.
+- **Import.** LubeLogger can import records from CSV. torq exports JSON and CSV but doesn't import them yet.
+- **Executables.** If you don't run Docker, LubeLogger's Windows and Linux builds are an option. torq needs a container.
+
+## Try both
+
+Both have public demos, so the quickest way to decide is to enter one of your own vehicles in each. torq's demo is at [demo.torq-app.tech](https://demo.torq-app.tech) (username `demo`, password `password123`, reset every night). To run your own, follow the [installation guide](/docs/getting-started/installation).
+
+If something in this comparison is out of date, please [open an issue](https://github.com/app-torq/torq-wiki/issues) and I'll correct it.

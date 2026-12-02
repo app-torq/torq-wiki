@@ -1,0 +1,101 @@
+---
+slug: maintenance-reminders-home-assistant-ntfy
+title: "Maintenance reminders in Home Assistant and ntfy"
+date: 2026-12-02T19:30:00+01:00
+authors: [marek]
+tags: [guide]
+description: "Send torq's vehicle maintenance reminders to your phone with ntfy, or into Home Assistant with a webhook automation: setup, payload fields and a ready-to-use automation."
+---
+
+torq can tell you when the oil change or the chain service is due, wherever you already get notifications. This guide sets up two common targets: an **ntfy** topic for a push message on your phone, and a **Home Assistant** automation that can do anything Home Assistant can.
+
+{/* truncate */}
+
+## How reminders turn into messages
+
+A [reminder](/docs/garage/reminders) is due by distance, operating hours or time, whichever comes first. torq sends a message once when a reminder becomes **due soon** and once when it becomes **overdue**, plus optional weekly or monthly digests. Every webhook endpoint picks which of these events it receives.
+
+```mermaid
+flowchart LR
+    R["Odometer, hours or date\nreach a reminder's window"] --> T["torq\nreminder_due_soon /\nreminder_overdue"]
+    T --> N["ntfy topic\n→ phone"]
+    T --> H["Home Assistant\nwebhook trigger"]
+```
+
+Webhooks are set up by an administrator under **Settings → Webhooks**. Messages use the language and units of the user who created the endpoint.
+
+## ntfy: a push message on your phone
+
+1. In the ntfy app, subscribe to a topic, for example `torq` on your own server.
+2. In torq, open **Settings → Webhooks**, add an endpoint and choose the **ntfy** preset.
+3. Enter the topic URL, for example `https://ntfy.example/torq`.
+4. If the topic is protected, add a custom header `Authorization` with the value `Bearer <your token>`. Header values are write-only: torq never shows them again after saving.
+5. Select the events, for example **Due soon** and **Overdue**, save, and click **Send test**.
+
+The test message should arrive within seconds. If it doesn't, the endpoint's delivery log shows the HTTP status and the response from ntfy. Failed deliveries are retried after 30 seconds, 2 minutes and 10 minutes.
+
+## Home Assistant: an automation
+
+Home Assistant receives torq's messages through a webhook trigger. From there you can send a notification to the companion app, flash a light in the garage or add an item to a to-do list.
+
+### 1. Create the automation
+
+In Home Assistant, create an automation in YAML mode:
+
+```yaml title="torq-maintenance.yaml"
+alias: torq maintenance reminder
+description: Show torq reminders as a notification
+triggers:
+  - trigger: webhook
+    webhook_id: torq-maintenance-1f7c3a  # pick your own random id
+    allowed_methods: [POST]
+    local_only: true
+conditions:
+  - condition: template
+    value_template: "{{ trigger.json.event in ['reminder_due_soon', 'reminder_overdue'] }}"
+actions:
+  - action: persistent_notification.create
+    data:
+      title: "{{ trigger.json.title }}"
+      message: >-
+        {{ trigger.json.vehicle.name }}: {{ trigger.json.reminder.name }}
+        ({{ trigger.json.message }})
+mode: queued
+```
+
+`local_only: true` only accepts requests from your local network, which is right when torq and Home Assistant run at home. If torq runs elsewhere, set it to `false` and keep the webhook id long and random, since it works like a password.
+
+To get a push message on your phone instead, replace the action with your companion app's notify action, for example `notify.mobile_app_<your_phone>`.
+
+### 2. Point torq at it
+
+1. In torq, add an endpoint under **Settings → Webhooks** with the **Home Assistant** preset.
+2. Enter the webhook URL: `https://ha.example/api/webhook/torq-maintenance-1f7c3a`.
+3. Select **Due soon** and **Overdue**, save, and click **Send test**.
+
+The test event is called `test`, so the condition above filters it out. To see it arrive, check the automation's trace in Home Assistant.
+
+### Fields you can use
+
+torq sends its `torq.notification/v1` JSON. The most useful fields in a template:
+
+| Template | Example |
+|---|---|
+| `{{ trigger.json.event }}` | `reminder_overdue` |
+| `{{ trigger.json.severity }}` | `critical` |
+| `{{ trigger.json.title }}` | `Overdue: Engine Oil & Filter — Mercedes-Benz C 220 CDI` |
+| `{{ trigger.json.message }}` | `-350 km` |
+| `{{ trigger.json.reminder.name }}` | `Engine Oil & Filter` |
+| `{{ trigger.json.reminder.trigger }}` | `km`, `time` or `hours` |
+| `{{ trigger.json.vehicle.name }}` | `Mercedes-Benz C 220 CDI` |
+| `{{ trigger.json.url }}` | Link into torq, if `TORQ_BASE_URL` is set |
+
+The full payload, including weekly and monthly digests, is documented in [Notifications and webhooks](/docs/notifications-and-apps/notifications-and-webhooks#generic-json-payload-torqnotificationv1).
+
+## Hour meters work the same way
+
+For tractors, machinery or a generator with an [hour meter](/docs/garage/hour-meters), reminders can fire on operating hours. The payload then has `reminder.trigger` set to `hours` and fills in `remaining_hours`, so the same automation works without changes.
+
+## Prefer email?
+
+torq can also send reminders and digests by [email](/docs/notifications-and-apps/email-notifications) through your own mail server, with no webhook needed.
