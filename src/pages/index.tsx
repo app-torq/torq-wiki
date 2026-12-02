@@ -6,6 +6,9 @@ import {useColorMode} from '@docusaurus/theme-common';
 import HomeCards from '@site/src/components/HomeCards';
 import styles from './index.module.css';
 
+// Same entities as www.torq-app.tech, so search engines see one project with one maintainer.
+const MAINTAINER_ID = 'https://www.torq-app.tech/#maintainer';
+
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -15,17 +18,27 @@ const JSON_LD = {
       url: 'https://docs.torq-app.tech',
       name: 'torq docs',
       description:
-        'Official user and operator documentation for torq — the self-hosted maintenance logbook and DIY repair tracker for cars and motorcycles.',
+        'Official user and operator documentation for torq, the self-hosted maintenance logbook and DIY repair tracker for cars, motorcycles and machines.',
       inLanguage: 'en',
-      publisher: {'@id': 'https://docs.torq-app.tech/#organization'},
+      publisher: {'@id': MAINTAINER_ID},
+      about: {'@id': 'https://www.torq-app.tech/#software'},
     },
     {
-      '@type': 'Organization',
-      '@id': 'https://docs.torq-app.tech/#organization',
+      '@type': 'Person',
+      '@id': MAINTAINER_ID,
+      name: 'Marek Beckmann',
+      sameAs: ['https://github.com/marekbeckmann'],
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://www.torq-app.tech/#software',
       name: 'torq',
-      url: 'https://www.torq-app.tech',
-      logo: 'https://docs.torq-app.tech/img/torq-logo.svg',
-      sameAs: ['https://www.torq-app.tech', 'https://github.com/app-torq/torq'],
+      url: 'https://www.torq-app.tech/',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Docker, Linux, Web',
+      softwareHelp: 'https://docs.torq-app.tech',
+      sameAs: ['https://github.com/app-torq/torq'],
+      publisher: {'@id': MAINTAINER_ID},
     },
   ],
 };
@@ -51,7 +64,7 @@ export default function Home(): React.JSX.Element {
   return (
     <Layout
       title="Self-Hosted Car & Motorcycle Maintenance Logbook"
-      description="Official user and operator documentation for torq — install with Docker, configure reverse proxies, manage roles, backups, webhooks, and track vehicle maintenance.">
+      description="Documentation for torq, the self-hosted maintenance logbook for cars, motorcycles and machines: install with Docker, reminders, roles, backups, API.">
       <Head>
         <script type="application/ld+json">{JSON.stringify(JSON_LD)}</script>
       </Head>
@@ -59,11 +72,11 @@ export default function Home(): React.JSX.Element {
         <div className="container">
           <HeroLogo />
           <h1 className="hero__title" style={{fontSize: '2rem', marginBottom: '0.75rem'}}>
-            Official User &amp; Operator Wiki
+            torq documentation
           </h1>
           <p className={styles.subtitle}>
             Install, configure, back up, and run <strong>torq</strong> — the self-hosted maintenance
-            logbook and DIY repair tracker for cars and motorcycles.
+            logbook and DIY repair tracker for cars, motorcycles and machines.
           </p>
           <div className={styles.actions}>
             <Link className="button button--primary button--lg" to="/docs/intro">
@@ -75,7 +88,7 @@ export default function Home(): React.JSX.Element {
               Quick Start
             </Link>
             <Link className="button button--outline button--secondary button--lg" to="/blog">
-              Release Notes
+              Blog
             </Link>
           </div>
         </div>

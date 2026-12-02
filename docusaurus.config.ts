@@ -80,14 +80,14 @@ const config: Config = {
         },
         blog: {
           showReadingTime: true,
-          blogTitle: 'torq release notes',
-          blogDescription: 'New torq releases and project news.',
+          blogTitle: 'torq blog',
+          blogDescription: 'torq release notes, guides and comparisons for the self-hosted maintenance logbook and repair tracker for cars, motorcycles and machines.',
           blogSidebarTitle: 'Recent posts',
           blogSidebarCount: 'ALL',
           sortPosts: 'descending',
           feedOptions: {
-            title: 'torq release notes',
-            description: 'New torq releases and project news.',
+            title: 'torq blog',
+            description: 'torq release notes, guides and comparisons.',
             type: ['rss', 'atom'],
             xslt: true,
           },
@@ -158,7 +158,7 @@ const config: Config = {
         },
         {
           to: '/blog',
-          label: 'Release Notes',
+          label: 'Blog',
           position: 'left',
         },
         {

@@ -32,6 +32,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Projects & Sharing',
+      collapsed: false,
       items: [
         'projects-and-sharing/project-priorities',
         'projects-and-sharing/project-tags',
@@ -42,6 +43,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Access & Branding',
+      collapsed: false,
       items: [
         'access-and-branding/roles-and-permissions',
         'access-and-branding/two-factor-sign-in',
@@ -55,6 +57,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Notifications & Apps',
+      collapsed: false,
       items: [
         'notifications-and-apps/notifications-and-webhooks',
         'notifications-and-apps/email-notifications',
@@ -64,6 +67,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Operations',
+      collapsed: false,
       items: [
         'operations/data-and-backups',
         'operations/privacy-notes-for-operators',
