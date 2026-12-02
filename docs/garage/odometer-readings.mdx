@@ -1,0 +1,49 @@
+---
+title: Odometer Readings
+sidebar_label: Odometer readings
+description: "Update a vehicle's odometer in torq, read its reading history, and correct or delete wrong readings, with an optional trail of corrections for administrators."
+---
+
+*Correcting and deleting readings since `v1.22.0` · Found on the vehicle’s **Overview**.*
+
+Every vehicle keeps a **reading history**: the initial odometer, your manual updates, and the readings that come with service entries, completed projects and reminders marked as done. The current odometer, distance-based reminders and the cost per distance in the cost report all build on it.
+
+## Updating the odometer
+
+Enter the new value under **Odometer** on the vehicle's overview, on the dashboard, or in quick actions. torq asks for confirmation before saving a lower value (for example after replacing the instrument cluster) or an unusually large jump. When the value goes down, the confirmation offers an optional **note**, such as "Replaced the instrument cluster".
+
+## Correcting or deleting a reading
+
+A typo in a manual update can be fixed from the reading history. Each row shows where the reading came from:
+
+| Source | What you can do |
+|---|---|
+| **Initial**, **Manual update**, **Check done** (reminder) | **Correct** the value or date, or **Delete** it, with the buttons on the row |
+| **Service entry**, **Repair completed** | Follow the link to the service entry or project and change the odometer there, so the record and its reading always match |
+
+After a change, the current odometer is worked out again from the readings that are left: the newest manual update or initial value, or a higher reading recorded after it. If that lowers the current odometer, torq asks first. The last remaining reading can't be deleted; correct it instead.
+
+If a corrected value is **lower than the reading before it**, torq asks first and names that reading. A lower value can be right, for example after replacing the instrument cluster or the engine; then add a note in the same dialog so the history explains it.
+
+Deleted readings no longer count anywhere: not for the current odometer, reminders, or the distance in the cost report.
+
+## Notes on readings
+
+A reading can carry a short note (up to 200 characters). It shows on its own line under the reading in the history. Add or change it in the **Correct** dialog; changing only the note doesn't count as a correction. Notes follow the role's notes visibility: without it, notes are neither shown nor changed.
+
+Correcting and deleting needs permission to edit the vehicle (`vehicles.edit`), the same as a manual update. Archived vehicles show no buttons.
+
+Hour meter readings work the same way; see [Hour meters](/docs/garage/hour-meters).
+
+## Showing corrections (administrators)
+
+Under **Settings → Instance → Reading corrections**, administrators can turn on **Mark corrected and deleted readings**. It's off by default.
+
+- **On:** corrected readings show a **Corrected** badge; click it to see the original value and date and when it was corrected. Deleted readings stay in the list, struck through and labeled **Deleted**.
+- **Off:** corrections look like any other reading, and deleted readings are hidden.
+
+torq always keeps the first original value of a corrected reading and every deleted reading, so turning the setting on later also shows corrections made before. Use it when the reading history needs to be trustworthy, for example for a club or before selling a vehicle.
+
+## For API users
+
+API level 21 adds `PATCH` and `DELETE` on `/vehicles/{id}/odometer-readings/{reading_id}` and `/hour-meters/{id}/readings/{reading_id}`, and a `note` on readings. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#corrected-readings-api-level-21).

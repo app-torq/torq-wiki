@@ -4,7 +4,7 @@ sidebar_label: Accessories
 description: "Log aftermarket vehicle accessories in torq with purchase and installation dates, warranty tracking, invoices, photos, cost reports, and optional public vehicle link visibility."
 ---
 
-*Available since `v1.16.0` · Found under Vehicle → **Accessories** tab.*
+*Available since `v1.16.0` · In the vehicle history and with removal details since `v1.22.0` · Found under Vehicle → **Accessories** tab.*
 
 Track aftermarket parts and equipment fitted after purchase: tow bars, auxiliary lights, roof racks, radios, winches, retrofitted electronics, wheels, or suspension upgrades. Accessories sit in their own tab rather than cluttering routine service or repair projects, keeping everything organized for insurance or resale.
 
@@ -22,6 +22,8 @@ Open a vehicle, switch to **Accessories**, and select **Add accessory**:
 | **Odometer / hours when fitted** | Optional; records the reading with the accessory without altering the vehicle's odometer |
 | **Warranty until** | Optional (may be in the future) |
 | **Removed on** | Optional; moves the item to the **Removed** section |
+| **Odometer / hours when removed** | Optional, once a removal date is set |
+| **Amount received back** | Optional, once a removal date is set: what you got back if you sold or returned it |
 | **Part cost, installation cost** | Optional |
 | **Notes** | Optional |
 
@@ -37,9 +39,18 @@ After saving, open the accessory to attach **documents and photos** (invoices, A
 If you sell a set of wheels or remove a tow bar, set a **Removed on** date rather than deleting it so the history and costs remain intact. **Delete** permanently removes the accessory and all its attachments.
 :::
 
+## In the vehicle history
+
+The vehicle's **History** tab lists accessories next to service entries and projects:
+
+- **Accessory fitted** on the installation date, with the part and installation cost and the reading.
+- **Accessory removed** on the removal date, with the reading at removal and the amount received back.
+
+Both entries open the accessory. People whose role doesn't show accessories don't see these entries, and amounts follow cost visibility as everywhere else.
+
 ## Integration across torq
 
-- **Cost report:** Accessories appear as their own share alongside routine service and self-repair projects (dated by purchase date, or installation date if omitted). Part cost counts toward parts; installation cost counts toward other.
-- **Printable history & exports:** Included in JSON and CSV exports (respecting your options and role visibility).
-- **[Public vehicle links](/docs/projects-and-sharing/public-vehicle-links):** Enable **Accessories** under *Also show* to display fitted accessories without costs, dealer, notes, or files.
+- **Cost report:** Accessories appear as their own share alongside routine service and self-repair projects (dated by purchase date, or installation date if omitted). Part cost counts toward parts; installation cost counts toward other. An **amount received back** is subtracted in the period of the removal date, so an accessory you got the full price back for adds up to zero; a period with only a removal can show a negative amount.
+- **Printable history & exports:** Included in the printable history, PDF, JSON and CSV exports (respecting your options and role visibility), with the removal and the amount received back.
+- **[Public vehicle links](/docs/projects-and-sharing/public-vehicle-links):** Enable **Accessories** under *Also show* to display fitted accessories without costs, dealer, notes, or files. The amount received back is never shown.
 - **[Roles and permissions](/docs/access-and-branding/roles-and-permissions):** Controlled by `accessories.view`, `accessories.write`, and `accessories.delete` (plus `*.view` visibility permissions for costs, notes, and attachments).
