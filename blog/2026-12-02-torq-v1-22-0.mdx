@@ -1,0 +1,27 @@
+---
+slug: torq-v1-22-0
+title: "torq v1.22.0: Correct odometer readings, accessories in the history"
+date: 2026-12-02T18:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.22.0 lets you correct or delete wrong odometer and hour meter readings, with an optional trail for administrators, and shows fitting and removing accessories in the vehicle history, including what you got back for them."
+---
+
+A typo in an odometer update no longer stays in the history for good, and the accessories you fit and take off now show up in the vehicle's history. Both came from requests on GitHub.
+
+{/* truncate */}
+
+## Highlights
+
+- **Correct or delete readings** in a vehicle's reading history: manual updates, the initial reading and readings from completed reminders. Readings from a service entry or project link to that record instead. The same works for hour meters. See [Odometer readings](/docs/garage/odometer-readings).
+- **A trail if you want one:** administrators can turn on **Mark corrected and deleted readings**, so corrected readings show their original value and deleted ones stay listed, struck through.
+- **Accessories in the history:** fitting and removing an accessory appear on the vehicle's **History** tab next to services and projects. See [Accessories](/docs/garage/accessories#in-the-vehicle-history).
+- **Money back on removal:** when you take an accessory off, you can note the reading and what you got back for it. The cost report subtracts that amount, so a full refund adds up to zero.
+
+## Upgrading
+
+This release has two small database migrations that run on start. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+The mobile app keeps working with this release. API users find the changes in the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#corrected-readings-api-level-21).
+
+Full release notes: [torq v1.22.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.22.0).
