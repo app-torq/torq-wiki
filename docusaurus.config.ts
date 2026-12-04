@@ -248,7 +248,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `© ${new Date().getFullYear()} torq-app.tech · MIT License`,
+      copyright: `© ${new Date().getFullYear()} Marek Beckmann · MIT License`,
     },
     prism: {
       theme: prismThemes.github,
