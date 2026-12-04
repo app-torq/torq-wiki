@@ -1,0 +1,59 @@
+---
+title: "Service Plan"
+sidebar_label: Service plan
+description: "Enter the maintenance schedule from your vehicle's owner's manual once in torq, then create every reminder from it in one step."
+---
+
+*Available since `v1.23.0`.*
+
+Generic intervals are a starting point, but every owner's manual differs. The **service plan** holds your manual's schedule for one vehicle: per service category, a distance, a number of months, operating hours, or a combination, plus a short note. It works for cars and motorcycles alike.
+
+Open it from the vehicle's **Reminders** tab: the **Service plan** card shows how many items the plan has and links to it.
+
+## Filling in the plan
+
+1. Pick a category under **Category to add** and click **Add category**. The list offers the built-in categories for the vehicle's type and all custom categories, each once.
+2. Fill in **Every (distance)**, **Every (months)** and, for vehicles with an [hour meter](/docs/garage/hour-meters), **Every (hours)**. Leave the ones your manual doesn't give empty. Distances use the vehicle's odometer unit.
+3. Add a note if it helps, e.g. `check, adjust if needed`.
+4. Reorder items with the arrows, then click **Save plan**.
+
+When two people edit the same plan, the last save wins.
+
+## Creating reminders from the plan
+
+Click **Create reminders** to add a reminder for every plan item that has none yet. torq tells you how many it created and which items it skipped, and why:
+
+| Skipped because | What it means |
+|---|---|
+| **already has a reminder** | The vehicle has a reminder for that category, paused ones included. It stays as it is. |
+| **the category is archived** | Archived categories can't get new reminders. |
+| **the vehicle has no odometer** / **no hour meter** | None of the item's intervals can be tracked on this vehicle. |
+
+New reminders count from the most recent service entry in their category, or from today and the current reading when there is none, just like a reminder you add by hand. Running **Create reminders** again never creates a second reminder for a category.
+
+## Plan and reminders
+
+Each plan item shows whether the vehicle has a reminder for its category:
+
+- **Reminder matches the plan:** same intervals.
+- **Reminder: every …** in amber: the reminder uses other intervals. Click **Apply to reminder** to give it the plan's intervals. A reminder counted in days changes to months.
+
+Changing the plan never changes a reminder on its own. When you add a reminder for a category in the plan by hand, its intervals are filled in from the plan instead of the category's default, and you can still change them.
+
+## Suggested intervals
+
+With [spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill) set up, **Look up intervals** searches the web for the vehicle's maintenance schedule. Each suggestion shows its source and your plan's current interval. Nothing is ticked: tick the ones that match your manual and click **Use … suggestions**. They go into the form; nothing is saved until you click **Save plan**.
+
+Distances given in miles and times in years are converted to `km` and months. Intervals like "every other oil change" are left out.
+
+## Categories that change
+
+- An **archived** category stays in the plan, marked **Archived category**, and its reminders keep working. It's no longer offered for new items.
+- After the vehicle's type changes, items for the other type stay and are marked **Not for this vehicle type**.
+- A custom category used in a plan can't be deleted; archive it instead.
+
+## Viewing only
+
+Users who may see a vehicle's reminders but not change them can read the plan, without edit controls and without **Create reminders**. See [Roles and permissions](/docs/access-and-branding/roles-and-permissions).
+
+The plan is part of the [printable history and PDF](/docs/garage/history-pdf) and of the JSON and CSV exports. Public vehicle links don't show it.

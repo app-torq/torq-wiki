@@ -27,7 +27,7 @@ A vehicle can also display its displacement and power in its own units, regardle
 ## Hours and motorcycle values
 
 - **Operating hours** are never converted; see [Hour meters](/docs/garage/hour-meters).
-- A motorcycle's **fork oil** follows your fluid unit; **valve clearance** is always shown in `mm` for everyone. See [Motorcycles](/docs/garage/motorcycles).
+- A motorcycle's **fork oil** follows your fluid unit. **Valve clearance**, **spark plug gap** and **sag** follow your small-length unit. See [Motorcycles](/docs/garage/motorcycles).
 
 ## Your personal units
 
@@ -41,8 +41,9 @@ Under **Settings → Preferences**, each user chooses:
 | **Tyre pressure** | `bar`, `psi`, `kPa` |
 | **Displacement** | `cm³`, `L`, `ci` |
 | **Power** | `kW`, `PS`, `hp` (the equivalent unit is shown in brackets) |
+| **Small lengths** (valve clearance, spark plug gap, sag; since `v1.23.0`) | `mm`, `in` |
 
-The **Metric**, **US**, and **UK** presets set all quantities at once (UK: `mi`, `L`, `Nm`, `psi`, `cm³`, `hp`). The same page configures date format (`YYYY-MM-DD`, `DD.MM.YYYY`, `MM/DD/YYYY`), 24- or 12-hour clock, number format, and currency. Date fields in forms use the date format too: type `15.10.2026` with `DD.MM.YYYY`, or pick the date with the calendar button. `YYYY-MM-DD` is always accepted.
+The **Metric**, **US**, and **UK** presets set all quantities at once (UK: `mi`, `L`, `Nm`, `psi`, `cm³`, `hp`, `mm`; US uses inches for small lengths). Existing users keep `mm` until they change it. The same page configures date format (`YYYY-MM-DD`, `DD.MM.YYYY`, `MM/DD/YYYY`), 24- or 12-hour clock, number format, and currency. Date fields in forms use the date format too: type `15.10.2026` with `DD.MM.YYYY`, or pick the date with the calendar button. `YYYY-MM-DD` is always accepted.
 
 Service entries remember the unit an amount was typed in, so `5 qt` displays as `5 qt` to everyone.
 
