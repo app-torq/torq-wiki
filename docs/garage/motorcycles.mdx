@@ -1,10 +1,10 @@
 ---
 title: "Motorcycle Maintenance"
 sidebar_label: Motorcycles
-description: "Track motorcycle maintenance in torq: a motorcycle catalog, chain, belt or shaft drive, fork oil and valve clearance specs, and service intervals."
+description: "Track motorcycle maintenance in torq: a motorcycle catalog, chain, belt or shaft drive, fork oil, valve clearance, suspension and tyre specs, and service intervals from your manual."
 ---
 
-*Available since `v1.8.0`.*
+*Available since `v1.8.0`; tyre sizes, suspension and the service plan since `v1.23.0`.*
 
 Every vehicle in torq is either a **Car** or a **Motorcycle**. Motorcycles get their own catalog, spec sheet fields, and service categories.
 
@@ -26,11 +26,14 @@ Alongside engine oil, brake fluid, coolant, and tyre pressure, a motorcycle's sp
 |---|---|
 | **Drivetrain** | Final drive (`chain`, `belt`, or `shaft`); front and rear sprocket teeth, chain size (e.g. `525 X-ring`), and link count for chain drive |
 | **Fork oil** | Oil type and quantity **per fork leg** (in your volume unit) |
-| **Valve clearance** | Intake and exhaust ranges in `mm` (e.g. `0.10–0.15 mm`) |
+| **Valve clearance** | Intake and exhaust ranges (e.g. `0.10–0.15 mm`) |
+| **Suspension** | Front and rear: spring preload (free text, e.g. `5 turns in` or `position 4`), compression and rebound damping in clicks out from fully closed, and rider sag |
 
-Shaft-driven motorcycles show **final drive oil** instead of chain data, and wheel lug nut torque is omitted. [Spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill) populates the shared fields only; enter motorcycle-specific values manually.
+Like every vehicle, a motorcycle also has **tyre sizes** (front and rear, as free text such as `120/70 ZR17 58W`), **spark plugs** (type, electrode gap as a single value or a range, number of plugs) and the **oil filter** part number. Spark plug fields are hidden for diesel and electric vehicles; values entered earlier are kept.
 
-Printable histories and exports include all motorcycle spec fields. Valve clearance is always shown in `mm`.
+Shaft-driven motorcycles show **final drive oil** instead of chain data, and wheel lug nut torque is omitted. [Spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill) also suggests the drivetrain, fork oil, valve clearance, tyre size, spark plug and oil filter values. The suspension setup is yours to enter: it depends on you and your bike, not on the manufacturer.
+
+Valve clearance, spark plug gap and sag are shown in `mm` or inches, depending on your **Small lengths** setting in [Units and formats](/docs/garage/units-and-formats). Printable histories and exports include all motorcycle spec fields.
 
 ## Motorcycle service categories
 
@@ -44,9 +47,13 @@ Motorcycles include built-in service categories with default intervals you can a
 | **Fork oil** | `24 months` |
 | **Final drive oil** | `24 months` |
 | **Drive belt** | *(none)* |
+| **Fork service** (seals, full service; fork oil stays its own category) | `30,000 km` |
+| **Rear shock service** | `30,000 km` |
+
+The **Tires** category (`72 months`, the common age limit for tyres) applies to cars and motorcycles.
 
 Service entries and reminders only offer categories relevant to the vehicle type (shared categories like engine oil, brake fluid, and spark plugs, plus type-specific and custom categories). Car-only categories such as cabin filter and differential are hidden on motorcycles. Under **Settings → Service categories**, you can see which built-in categories belong to each type. Changing a vehicle's type later preserves existing entries.
 
-:::note[Planned additions]
-Tyre sizes and model-specific service intervals are tracked in [issue #28](https://github.com/app-torq/torq/issues/28).
-:::
+## Intervals from your owner's manual
+
+No maintenance interval database is freely licensed, so torq doesn't ship model-specific intervals. Enter your manual's schedule once in the vehicle's [service plan](/docs/garage/service-plan) instead: reminders then start from it, and **Create reminders** adds all of them in one step.

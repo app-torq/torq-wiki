@@ -44,7 +44,7 @@ torq never phones home, checks for updates, or reports telemetry. Outbound reque
 | **[Webhooks](/docs/notifications-and-apps/notifications-and-webhooks)** | Sends reminder/digest messages (vehicle name, maintenance item, instance name) to administrator-configured endpoints (Discord, ntfy, Gotify, Home Assistant, or custom URL). |
 | **[Email](/docs/notifications-and-apps/email-notifications)** | Sends reminders, summaries, reset links, and invitations via your configured SMTP server (contains recipient email, vehicle name, license plate if role allows, maintenance item, instance name). |
 | **[Catalog update](/docs/garage/vehicle-catalog)** | When triggered by an admin, downloads public vehicle data from KBA, GitHub, and RDW. No user or vehicle data is sent. |
-| **[Spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill)** | Only when `TAVILY_API_KEY` and `GEMINI_API_KEY` are set and a user clicks the button: sends make, model, chassis code, year, engine, and HSN/TSN to Tavily and Google Gemini. No personal data. |
+| **[Spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill)** | Only when `TAVILY_API_KEY` and `GEMINI_API_KEY` are set and a user clicks the button: sends make, model, chassis code, year, engine, and HSN/TSN to Tavily and Google Gemini; looking up service plan intervals also sends the names of the vehicle's service categories. No personal data. |
 
 ## User rights & deletion
 

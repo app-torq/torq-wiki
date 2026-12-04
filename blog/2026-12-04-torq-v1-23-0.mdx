@@ -1,0 +1,29 @@
+---
+slug: torq-v1-23-0
+title: "torq v1.23.0: Service plans, tyre sizes and suspension"
+date: 2026-12-04T12:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.23.0 adds a service plan per vehicle for the intervals from your owner's manual, tyre sizes, spark plugs and the oil filter on every spec sheet, and suspension setup and service for motorcycles."
+---
+
+Enter your owner's manual's service schedule once, and torq creates the reminders from it. This release also completes what motorcycle riders asked for on GitHub: tyre sizes, suspension service and setup, spark plugs and the oil filter.
+
+{/* truncate */}
+
+## Highlights
+
+- **Service plan:** each vehicle gets a plan with the intervals from its owner's manual: per service category a distance, months, operating hours or a combination, and a note. **Create reminders** adds every missing reminder in one step and never duplicates one. New reminders start from the plan, and the plan shows where an existing reminder differs, with a button to apply the plan's interval. See [Service plan](/docs/garage/service-plan).
+- **Tyre sizes, spark plugs and oil filter** on every spec sheet, for cars and motorcycles: front and rear tyre size, spark plug type, gap and number (hidden for diesel and electric vehicles), and the oil filter part number.
+- **Suspension for motorcycles:** note spring preload, compression and rebound clicks and sag for front and rear, and log **Fork service** and **Rear shock service** with their new built-in categories. See [Motorcycles](/docs/garage/motorcycles).
+- **Tires** is a new built-in category for every vehicle, with a 6-year default.
+- **Small lengths in inches:** valve clearance, spark plug gap and sag follow a new **Small lengths** setting (`mm` or `in`). The US preset picks inches. See [Units and formats](/docs/garage/units-and-formats).
+- **More auto-fill:** where an administrator set up [spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill), it now also suggests tyre sizes, spark plugs, the oil filter and, for motorcycles, chain, sprockets, fork oil and valve clearances. On the service plan, **Look up intervals** suggests the manufacturer's intervals, with sources, for you to pick.
+
+## Upgrading
+
+This release has one database migration that runs on start. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+The mobile app keeps working with this release and doesn't clear the new spec values when it saves a spec sheet. API users find the changes in the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#service-plan-parts-and-suspension-api-level-22).
+
+Full release notes: [torq v1.23.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.23.0).

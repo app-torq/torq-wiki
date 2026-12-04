@@ -1,10 +1,10 @@
 ---
 title: Spec Sheet Auto-Fill
 sidebar_label: Spec sheet auto-fill
-description: "Optional spec-sheet auto-fill in torq: look up oil capacities, fluid specs, lug torque and tyre pressures with Tavily and Google Gemini, with source links."
+description: "Optional spec-sheet auto-fill in torq: look up oil capacities, fluid specs, tyre sizes and pressures, spark plugs, motorcycle data and service intervals with Tavily and Google Gemini, with source links."
 ---
 
-In a vehicle's **Spec sheet → Edit specs**, clicking **Look up data automatically** searches the web for engine oil, gearbox and differential oil, brake fluid, coolant, wheel bolt torque, and tyre pressure.
+In a vehicle's **Spec sheet → Edit specs**, clicking **Look up data automatically** searches the web for engine oil, gearbox and differential oil, brake fluid, coolant, wheel bolt torque, tyre pressure, tyre sizes, spark plugs (type, gap and number) and the oil filter part number. For motorcycles it also looks for the final drive, sprocket teeth, chain size and links, fork oil and valve clearances (since `v1.23.0`). The same lookup suggests intervals for a vehicle's [service plan](/docs/garage/service-plan).
 
 ## Setup
 
@@ -15,10 +15,10 @@ TAVILY_API_KEY=tvly-…   # https://app.tavily.com (free tier: 1,000 credits/mon
 GEMINI_API_KEY=…        # https://aistudio.google.com/apikey (free tier)
 ```
 
-Without both keys, the button is disabled and shows which key is missing. Auto-fill populates fields shared by cars and motorcycles; motorcycle-specific fields (drivetrain, fork oil, valve clearance) must be entered manually.
+Without both keys, the button is disabled and shows which key is missing. Motorcycle fields are only looked up for motorcycles. The suspension setup is never looked up: it depends on you and your bike.
 
 :::note[What data leaves your server]
-When you run an auto-fill lookup, the vehicle's make, model, chassis code, year, and engine are sent to **Tavily**, and those fields plus HSN/TSN and the search results are sent to **Google Gemini**. Nothing else leaves your server.
+When you run an auto-fill lookup, the vehicle's make, model, chassis code, year, and engine are sent to **Tavily**, and those fields plus HSN/TSN and the search results are sent to **Google Gemini**. For service plan intervals, Gemini also gets the names of the service categories that apply to the vehicle (in English, custom categories as you named them). Nothing else leaves your server.
 :::
 
 ## How it works
@@ -32,7 +32,7 @@ flowchart LR
 ```
 
 1. **Trade names:** Gemini identifies common trade names for the engine (for example `C 220 CDI` for an `OM646` in a `W203`). These are used solely as search terms.
-2. **Web search:** torq runs four Tavily searches (engine oil, gearbox/differential, coolant/brakes, wheels/tyres). One lookup uses `8` credits (~125 lookups/month on Tavily's free plan).
+2. **Web search:** torq runs four Tavily searches (for cars: engine oil, gearbox/differential, coolant/brakes, wheels/tyres; for motorcycles: oil and spark plugs, chain and sprockets, valves and fork oil, tyres). One lookup uses `8` credits (~125 lookups/month on Tavily's free plan).
 3. **Extraction:** Gemini extracts candidate values and cites the exact search result URL.
 4. **Verification:** torq validates every value against the raw source text before pre-filling the form.
 
@@ -43,6 +43,10 @@ A value is kept **only** if its cited source is one of the search results **and*
 :::warning[Verify before saving]
 The verification check guarantees that a number appears in the cited page — not that the website is authoritative or that the model picked the right row of a spec table. Always click the source badge and verify each value before saving, especially tyre pressures (which vary by tyre size and load).
 :::
+
+## Service plan intervals
+
+On a vehicle's [service plan](/docs/garage/service-plan), **Look up intervals** runs two Tavily searches (`4` credits) for the vehicle's maintenance schedule and one Gemini extraction. An interval is kept only if its number appears with its unit in the cited source. Miles are converted to `km` (rounded to `100 km`) and years to months; ranges and relative intervals ("every other oil change") are left out. Suggestions are never ticked for you, and nothing is saved until you save the plan.
 
 ## Reviewing results in the dialog
 
