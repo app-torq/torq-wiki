@@ -1,0 +1,28 @@
+---
+slug: torq-v1-24-0
+title: "torq v1.24.0: Work log for repair projects"
+date: 2026-12-05T22:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.24.0 adds a chronological work log to repair projects with per-session notes, time spent in hours and minutes, linked photos that stay on the project, and total time on board cards, list rows and history exports."
+---
+
+Multi-weekend repairs happen in stages. torq v1.24.0 adds a **Work log** right next to a project's procedure notes so you can jot down each session as you go — date, what you did, time spent, and photos from that stage — while keeping procedure notes for the clean write-up.
+
+{/* truncate */}
+
+## Highlights
+
+- **Chronological work log on every repair project:** entries appear oldest first with a quick-add form at the end, available in every status from *Planned* through *Completed*. Edit or delete entries any time. See [Work log](/docs/projects-and-sharing/work-log).
+- **Time tracking per session and per project:** log optional hours and minutes (up to 24 hours per entry). torq shows the project's summed **Time logged** on the project page, on board cards, and in the list view.
+- **Stage photos that stay safe:** attach photos while logging an entry or add them to an existing entry later. Photos appear both under their entry and in the project's main gallery — and deleting a work log entry always keeps its photos on the project.
+- **History exports and PDF:** completed projects include their work log and total logged time in the JSON export, the [vehicle history PDF](/docs/garage/history-pdf), and the printable view, respecting **Include notes** and [role visibility](/docs/access-and-branding/roles-and-permissions). Public links continue to leave repairs out.
+- **Role visibility:** roles that hide notes still see entry dates, durations, and total time without seeing or overwriting notes; roles that hide attachments see entries without photos.
+
+## Upgrading
+
+This release includes one forward-only database migration that adds the `repair_work_log` table and links attachments to work log entries. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+Existing mobile app versions keep working without changes. API users find the additive level 23 additions in the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#work-log-for-repair-projects-api-level-23).
+
+Full release notes: [torq v1.24.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.24.0).

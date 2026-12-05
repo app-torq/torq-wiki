@@ -1,0 +1,51 @@
+---
+title: Repair Project Work Log
+sidebar_label: Work log
+description: "Keep a dated diary on every torq self-repair project with session notes, time spent in hours and minutes, per-step photos, total time on board and list cards, and history exports."
+---
+
+*Available since `v1.24.0` · Found on every repair project under **Work log**.*
+
+Longer DIY jobs — a head gasket over three weekends, rust repair, or a clutch swap — happen in stages. While **Procedure** stays the clean write-up of how the repair is done, the **Work log** sits right below it as the chronological diary of how the work actually went: what you did on each day, how long it took, and photos from that stage.
+
+## Adding and editing entries
+
+Scroll to **Work log** on any repair project page. Entries appear oldest first, with a quick-add form at the bottom of the card:
+
+- **Date** — defaults to today; follows the same calendar rules as project dates (cannot be in the future).
+- **What was done** — required note describing the session (multiline text, up to 10,000 characters).
+- **Time spent** — optional hours and minutes, up to 24 hours per entry. Leave both blank if you don't want to record a duration.
+- **Photos** — optional photos or files attached directly while saving the entry (or added later to any existing entry via **Add photos**).
+
+Entries can be added, edited, and deleted in every project status — including **Planned** (research, inspecting parts) and **Completed** (post-repair checks or torque re-checks).
+
+## Photos stay with the project
+
+Photos linked to a work log entry are shown both inside that entry and in the project's main **Photos, manuals & invoices** gallery. Deleting a work log entry never deletes its photos: the link to the deleted entry is cleared and the photos stay on the project. Deleting the entire project removes its work log entries and attachments together.
+
+## Total time
+
+torq sums the durations of all work log entries on a project and shows the total:
+
+- in the project's metadata card and the **Work log** section header,
+- on the project's card in the **Board** view, and
+- in the **Time logged** column of the **List** view.
+
+Projects without timed entries leave the total uncluttered on board cards and list rows.
+
+## Roles and visibility
+
+Work log permissions follow the project's parts list (see [Roles and permissions](/docs/access-and-branding/roles-and-permissions)):
+
+- Anyone who may view the project sees its work log and total time.
+- Anyone who may edit the project may add, edit, and delete entries.
+- A role without **See notes** still sees each entry's date, duration, and the project's total time, while entry notes are hidden and preserved untouched on edit (adding a new entry requires **See notes**).
+- A role without **See attachments** sees entries without linked photos and cannot upload files.
+
+## Exports and history PDF
+
+For completed repair projects, the work log and total logged time appear in the JSON history export, the [vehicle history PDF](/docs/garage/history-pdf), and the printable history view — following the **Include notes** option and the caller's role visibility. [Public vehicle links](/docs/projects-and-sharing/public-vehicle-links) continue to exclude repair projects and their work logs.
+
+## API
+
+API level 23 adds `work_log` and `total_minutes` to repair projects, `POST /repairs/{id}/work-log`, `PATCH /repair-work-log/{id}`, `DELETE /repair-work-log/{id}`, and an optional `work_log_entry_id` field on `POST /repairs/{id}/attachments`. See [API and apps](/docs/operations/api-and-apps).

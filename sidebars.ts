@@ -35,6 +35,7 @@ const sidebars: SidebarsConfig = {
       label: 'Projects & Sharing',
       collapsed: false,
       items: [
+        'projects-and-sharing/work-log',
         'projects-and-sharing/project-priorities',
         'projects-and-sharing/project-tags',
         'projects-and-sharing/qr-codes',
