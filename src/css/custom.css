@@ -264,3 +264,235 @@ div[class*='expandButton']:hover {
   border-radius: 0.5rem;
   border: 1px solid var(--torq-border-color);
 }
+
+.torq-zoomable-img {
+  cursor: zoom-in;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.torq-zoomable-img:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+/* Mermaid diagrams — Zinc + Amber editorial frame */
+.torq-mermaid-frame {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.torq-mermaid-frame > .docusaurus-mermaid-container {
+  margin: 0;
+}
+
+.torq-mermaid-interactive {
+  cursor: zoom-in;
+  transition: border-color 150ms ease;
+}
+
+.torq-mermaid-frame:hover > .torq-mermaid-interactive {
+  border-color: var(--ifm-color-primary);
+}
+
+.torq-mermaid-expand {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: 0;
+  border-radius: 0.45rem;
+  border: 1px solid var(--torq-border-color);
+  background-color: rgba(255, 255, 255, 0.88);
+  color: var(--torq-muted-text);
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 150ms ease, color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+[data-theme='dark'] .torq-mermaid-expand {
+  background-color: rgba(24, 24, 27, 0.88);
+}
+
+.torq-mermaid-frame:hover .torq-mermaid-expand,
+.torq-mermaid-expand:focus-visible {
+  opacity: 1;
+  color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+}
+
+.torq-mermaid-modal-svg svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.docusaurus-mermaid-container {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+  padding: 1.5rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--torq-border-color);
+  background-color: #fafafa;
+  background-image: radial-gradient(rgba(113, 113, 122, 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow-x: auto;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container {
+  background-color: #111114;
+  background-image: radial-gradient(rgba(161, 161, 170, 0.13) 1px, transparent 1px);
+}
+
+.docusaurus-mermaid-container > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Crisp rounded card nodes (no font overrides that break SVG measurement) */
+.docusaurus-mermaid-container .node rect.basic.label-container,
+.docusaurus-mermaid-container .node rect {
+  rx: 10px;
+  ry: 10px;
+  stroke-width: 1.5px;
+}
+
+/* Remove Mermaid's light-tinted SVG drop-shadow halo in dark mode */
+[data-theme='dark'] .docusaurus-mermaid-container .node,
+[data-theme='dark'] .docusaurus-mermaid-container .node * {
+  filter: none !important;
+}
+
+/* Decision diamonds in solid amber-tinted card surface */
+.docusaurus-mermaid-container .node polygon {
+  fill: #fffbeb !important;
+  stroke: #d97706 !important;
+  stroke-width: 1.5px !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .node polygon {
+  fill: #201a11 !important;
+  stroke: #f59e0b !important;
+}
+
+/* Crisp connector lines */
+.docusaurus-mermaid-container .flowchart-link {
+  stroke-width: 1.5px !important;
+}
+
+/* Edge labels: prevent foreignObject clipping and style cleanly as subtle pills */
+.docusaurus-mermaid-container .edgeLabel foreignObject {
+  overflow: visible;
+}
+
+.docusaurus-mermaid-container .edgeLabel .labelBkg {
+  border-radius: 6px;
+  padding: 1px 6px;
+  background-color: #fafafa !important;
+  box-shadow: 0 0 0 1px var(--torq-border-color);
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .edgeLabel .labelBkg {
+  background-color: #18181b !important;
+}
+
+.docusaurus-mermaid-container .edgeLabel span,
+.docusaurus-mermaid-container .edgeLabel p {
+  color: var(--torq-muted-text) !important;
+}
+
+/* Optional semantic highlight classes (:::torq-accent, :::torq-ok, :::torq-alert) */
+.docusaurus-mermaid-container .node.torq-accent rect,
+.docusaurus-mermaid-container .node.torq-accent path {
+  fill: #fffbeb !important;
+  stroke: #d97706 !important;
+  stroke-width: 1.75px !important;
+}
+
+.docusaurus-mermaid-container .node.torq-accent .nodeLabel {
+  color: #78350f !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .node.torq-accent rect,
+[data-theme='dark'] .docusaurus-mermaid-container .node.torq-accent path {
+  fill: #221b10 !important;
+  stroke: #fbbf24 !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .node.torq-accent .nodeLabel {
+  color: #fef3c7 !important;
+}
+
+.docusaurus-mermaid-container .node.torq-ok rect,
+.docusaurus-mermaid-container .node.torq-ok path {
+  fill: #ecfdf5 !important;
+  stroke: #059669 !important;
+  stroke-width: 1.5px !important;
+}
+
+.docusaurus-mermaid-container .node.torq-ok .nodeLabel {
+  color: #065f46 !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .node.torq-ok rect,
+[data-theme='dark'] .docusaurus-mermaid-container .node.torq-ok path {
+  fill: #0f211a !important;
+  stroke: #34d399 !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .node.torq-ok .nodeLabel {
+  color: #d1fae5 !important;
+}
+
+.docusaurus-mermaid-container .node.torq-alert rect,
+.docusaurus-mermaid-container .node.torq-alert path {
+  fill: #fef2f2 !important;
+  stroke: #dc2626 !important;
+  stroke-width: 1.5px !important;
+}
+
+.docusaurus-mermaid-container .node.torq-alert .nodeLabel {
+  color: #991b1b !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .node.torq-alert rect,
+[data-theme='dark'] .docusaurus-mermaid-container .node.torq-alert path {
+  fill: #261316 !important;
+  stroke: #f87171 !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .node.torq-alert .nodeLabel {
+  color: #fee2e2 !important;
+}
+
+/* Clickable diagram nodes (Mermaid `click NodeId "/docs/..." "..." _self`) */
+.docusaurus-mermaid-container a,
+.docusaurus-mermaid-container .node.clickable {
+  cursor: pointer;
+}
+
+.docusaurus-mermaid-container a .nodeLabel {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(180, 83, 9, 0.55);
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container a .nodeLabel {
+  text-decoration-color: rgba(251, 191, 36, 0.55);
+}
+
+.docusaurus-mermaid-container a:hover rect,
+.docusaurus-mermaid-container a:hover path,
+.docusaurus-mermaid-container a:hover polygon {
+  stroke: var(--ifm-color-primary) !important;
+  stroke-width: 2px !important;
+}
+
+.docusaurus-mermaid-container a:hover .nodeLabel {
+  text-decoration-style: solid;
+  text-decoration-color: var(--ifm-color-primary);
+}

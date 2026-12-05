@@ -14,7 +14,9 @@ flowchart LR
     B --> C["Choose username,\ndisplay name, password"]
     C --> D["Sign in as usual\n(+ two-factor setup if required)"]
     B -->|"Resend"| B
-    B -->|"Revoke"| E["Link stops working,\naccount deleted"]
+    B -->|"Revoke"| E["Link stops working,\naccount deleted"]:::torq-alert
+    click A "/docs/access-and-branding/roles-and-permissions" "Read about roles and vehicle access" _self
+    click D "/docs/access-and-branding/two-factor-sign-in" "Read about two-factor sign-in" _self
 ```
 
 ## Inviting someone

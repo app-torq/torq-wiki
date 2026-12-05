@@ -17,9 +17,13 @@ A [reminder](/docs/garage/reminders) is due by distance, operating hours or time
 
 ```mermaid
 flowchart LR
-    R["Odometer, hours or date\nreach a reminder's window"] --> T["torq\nreminder_due_soon /\nreminder_overdue"]
-    T --> N["ntfy topic\n→ phone"]
-    T --> H["Home Assistant\nwebhook trigger"]
+    R["Odometer, hours or date\nreach a reminder's window"] --> T["torq\nreminder_due_soon /\nreminder_overdue"]:::torq-accent
+    T --> N(["ntfy topic\n→ phone"])
+    T --> H(["Home Assistant\nwebhook trigger"])
+    click R "/docs/garage/reminders" "Read about reminders" _self
+    click T "/docs/notifications-and-apps/notifications-and-webhooks" "Webhook events & payload" _self
+    click N "#ntfy-a-push-message-on-your-phone" "Jump to ntfy setup" _self
+    click H "#home-assistant-an-automation" "Jump to Home Assistant setup" _self
 ```
 
 Webhooks are set up by an administrator under **Settings → Webhooks**. Messages use the language and units of the user who created the endpoint.

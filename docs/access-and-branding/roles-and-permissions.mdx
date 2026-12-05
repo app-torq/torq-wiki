@@ -16,6 +16,8 @@ flowchart TD
     A -->|"None"| H["Hidden everywhere\n(404 / omitted)"]
     A -->|"View"| V["Read-only + role 'Sees'"]
     A -->|"Edit"| S
+    click S "#what-a-role-sees" "Jump to visibility & edit permissions" _self
+    click A "#vehicle-access-scoping" "Jump to vehicle access scoping" _self
 ```
 
 ## Built-in and custom roles

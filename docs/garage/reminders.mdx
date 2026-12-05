@@ -23,8 +23,8 @@ For vehicles with an [hour meter](/docs/garage/hour-meters), reminders can inclu
 
 ```mermaid
 flowchart LR
-    U["Upcoming"] -->|"Within due-soon window\n(1,000 km / 10% hours / 30 days)"| D["Due soon"]
-    D -->|"Limit reached"| O["Overdue"]
+    U["Upcoming"]:::torq-ok -->|"Within due-soon window\n1,000 km / 10% hours / 30 days"| D["Due soon"]:::torq-accent
+    D -->|"Limit reached"| O["Overdue"]:::torq-alert
     O -->|"Log service or Mark done"| U
 ```
 

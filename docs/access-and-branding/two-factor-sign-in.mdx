@@ -20,9 +20,9 @@ Two-factor authentication protects accounts even if a password is guessed or lea
 ```mermaid
 flowchart TD
     S["Sign-in page"] --> P{"Choose method"}
-    P -->|"Passkey (with PIN/biometrics)"| OK["Signed in (counts as both factors)"]
+    P -->|"Passkey (with PIN/biometrics)"| OK["Signed in (counts as both factors)"]:::torq-ok
     P -->|"Username + Password"| MFA{"2FA enabled?"}
-    MFA -->|"No"| OK2["Signed in"]
+    MFA -->|"No"| OK2["Signed in"]:::torq-ok
     MFA -->|"Yes"| STEP2["2nd step (5 min / 5 attempts)"]
     STEP2 --> TOTP["6-digit authenticator code"]
     STEP2 --> PK2["Passkey"]
@@ -30,6 +30,9 @@ flowchart TD
     TOTP --> OK2
     PK2 --> OK2
     RC --> OK2
+    click TOTP "#setup" "Jump to authenticator app setup" _self
+    click PK2 "#setup" "Jump to passkey setup" _self
+    click RC "#recovery-codes" "Jump to recovery codes" _self
 ```
 
 ## Setup

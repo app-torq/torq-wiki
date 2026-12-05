@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import {useColorMode} from '@docusaurus/theme-common';
 import HomeCards from '@site/src/components/HomeCards';
+import ZoomableImage from '@site/src/components/ZoomableImage';
 import styles from './index.module.css';
 
 // Same entities as www.torq-app.tech, so search engines see one project with one maintainer.
@@ -98,7 +99,7 @@ export default function Home(): React.JSX.Element {
         <section className={styles.screenshots}>
           <div className="container">
             <div className={styles.screenshotGrid}>
-              <img
+              <ZoomableImage
                 src="/img/screenshot-vehicle.webp"
                 alt="torq vehicle overview with details and odometer history"
                 width={1360}
@@ -106,7 +107,7 @@ export default function Home(): React.JSX.Element {
                 decoding="async"
                 className={styles.screenshotImg}
               />
-              <img
+              <ZoomableImage
                 src="/img/screenshot-repairs.webp"
                 alt="torq self-repair projects board from planned to completed"
                 width={1360}

@@ -11,12 +11,17 @@ torq sends outbound notifications through **webhooks** and (since `v1.17.0`) [em
 
 ```mermaid
 flowchart LR
-    E["Reminder state change\nor Digest schedule"] --> Q["Delivery queue\n(retries: 30s, 2m, 10m)"]
+    E["Reminder state change\nor Digest schedule"] --> Q["Delivery queue\n(retries: 30s, 2m, 10m)"]:::torq-accent
     Q --> D["Discord"]
     Q --> N["ntfy"]
     Q --> G["Gotify"]
     Q --> H["Home Assistant"]
     Q --> J["Generic JSON\n(torq.notification/v1)"]
+    click E "/docs/garage/reminders" "Read about reminders" _self
+    click Q "#delivery-and-retries" "Jump to delivery & retries" _self
+    click N "/guides/maintenance-reminders-home-assistant-ntfy#ntfy-a-push-message-on-your-phone" "Step-by-step ntfy guide" _self
+    click H "/guides/maintenance-reminders-home-assistant-ntfy#home-assistant-an-automation" "Step-by-step Home Assistant guide" _self
+    click J "#generic-json-payload-torqnotificationv1" "Jump to JSON payload schema" _self
 ```
 
 ## Events
