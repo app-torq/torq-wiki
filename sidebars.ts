@@ -18,6 +18,7 @@ const sidebars: SidebarsConfig = {
       label: 'Garage & Maintenance',
       collapsed: false,
       items: [
+        'garage/search',
         'garage/units-and-formats',
         'garage/vehicle-catalog',
         'garage/motorcycles',

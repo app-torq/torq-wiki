@@ -1,0 +1,28 @@
+---
+slug: torq-v1-25-0
+title: "torq v1.25.0: Search across the whole garage"
+date: 2026-12-06T00:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.25.0 adds whole-garage search across vehicles, service entries, repair projects (including work log notes), accessories, and spec sheets from the Ctrl/⌘+K palette and a dedicated /search page, with part-number normalization and strict role visibility."
+---
+
+The answer is in torq somewhere, but you don't remember on which vehicle or in which entry: *Which Mann filter did I put on the E46? Have I seen P0171 before? Where did I write down how to bleed the coolant?* torq v1.25.0 adds **whole-garage search** so you can find it in seconds from anywhere in the app.
+
+{/* truncate */}
+
+## Highlights
+
+- **Search right inside `Ctrl/⌘+K`:** open the quick action palette (or tap the search button in the header on phones), start typing right away, and see matches grouped by kind below the quick actions — with full keyboard navigation and **Show all results** to jump to the full list. See [Garage search](/docs/garage/search).
+- **Dedicated `/search` page:** filter matches by vehicle and by category (*Vehicles*, *Service entries*, *Repair projects*, *Accessories*, *Spec sheets*) with highlighted excerpts and URL-synced filters.
+- **Part-number normalization:** spaces, dashes, and dots are ignored when matching part numbers, so `1K0 698 151` finds `1K0-698-151` and `1K0698151`.
+- **Every garage record covered:** searches vehicles, service entries, repair projects (including parts, fault codes, tags, and [work log](/docs/projects-and-sharing/work-log) notes), accessories, and spec sheets (including custom entries). Exact part numbers and fault codes rank first, followed by titles, then other fields, newest first within each tier.
+- **Strict role visibility:** search only covers vehicles the user can see and areas/fields their role allows — hidden notes, VIN/license plate, hidden areas, and costs are never searched. See [Roles and permissions](/docs/access-and-branding/roles-and-permissions).
+
+## Upgrading
+
+This release has **no database migrations** and requires no extra search service or index — it runs directly on your existing SQLite database. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+Existing mobile app versions keep working without changes. API users find the additive level 24 `GET /api/v1/search` endpoint in the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#search-across-the-whole-garage-api-level-24).
+
+Full release notes: [torq v1.25.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.25.0).
