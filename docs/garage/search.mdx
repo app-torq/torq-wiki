@@ -1,0 +1,61 @@
+---
+title: Garage Search
+sidebar_label: Search
+description: "Search across vehicles, service entries, repair projects, work log notes, accessories, and spec sheets from the quick action palette or the dedicated search page, with part-number normalization and role visibility."
+---
+
+*Available since `v1.25.0` · Open with `Ctrl/⌘+K` (or the header search button on phones) or visit `/search`.*
+
+When you need to know which oil filter you put on a car, whether you have seen fault code `P0171` before, or where you wrote down how to bleed the coolant, you no longer have to remember which vehicle or tab holds the answer. Garage search scans your entire visible garage in one query.
+
+## Quick action palette (`Ctrl/⌘+K`)
+
+Press `Ctrl+K` (Windows/Linux) or `⌘+K` (macOS), click **Quick actions** in the sidebar, or tap the search button in the top header on phones. The search input is focused immediately so you can start typing right away:
+
+- **Live grouped results:** after typing at least 2 characters, matching records appear below matching quick actions, grouped by kind (*Vehicles*, *Service entries*, *Repair projects*, *Accessories*, *Spec sheets*).
+- **Keyboard navigation:** move through actions and search hits with `↑` / `↓` and press `Enter` to open the highlighted record.
+- **Show all results:** pick **Show all results for "…"** at the bottom of the palette to open the full `/search` page with your query.
+
+## The `/search` page
+
+For broader queries that return many matches across vehicles or categories, open `/search` (via **Show all results** or directly by URL `/search?q=…`):
+
+- **Filter by vehicle:** narrow results to a single active or archived vehicle.
+- **Filter by category:** toggle *Vehicles*, *Service entries*, *Repair projects*, *Accessories*, or *Spec sheets* (categories your role cannot see are omitted).
+- **Highlighted excerpts:** each match shows the vehicle, date (where applicable), the field that matched, and a short excerpt with the matching text highlighted. Filters and queries stay in the URL so you can reload or bookmark them.
+
+## What is searched
+
+| Category | Fields searched |
+|---|---|
+| **Vehicles** | Make, model, chassis code, engine code, VIN, license plate |
+| **Service entries** | Category, brand, specification, OEM & aftermarket part numbers, notes |
+| **Repair projects** | Title, symptom, root cause, procedure notes, special tools, fault codes, tags, parts (name, brand, part numbers), [work log](/docs/projects-and-sharing/work-log) notes |
+| **Accessories** | Name, manufacturer, model, part number, notes |
+| **Spec sheets** | Oil filter part number, fluid/tyre/spark-plug specs, custom spec entries |
+
+:::note[What is never searched]
+- **Costs** are never searched or returned in excerpts for any user.
+- **Attachments** (PDFs and photos) are not indexed or searched.
+- **[Public vehicle links](/docs/projects-and-sharing/public-vehicle-links)** do not expose search.
+:::
+
+## Query syntax, part numbers, and ranking
+
+- **Case-insensitive & all words match:** `bleed coolant` matches records containing both `bleed` and `coolant` in any order (at least 2 characters required).
+- **Quoted phrases:** wrap words in double quotes (for example `"coolant bleed"`) to match that exact phrase.
+- **Part-number normalization:** spaces, dashes, and dots are ignored when matching part numbers — searching `1K0 698 151` finds `1K0-698-151`, `1K0.698.151`, and `1K0698151`.
+- **Ranking:** exact part number or fault code matches appear first, then title matches, then matches in other fields, with newer records first within each tier.
+- The repair project board keeps its own search box and `tags:` filter.
+
+## Roles and visibility
+
+Search enforces the exact same [role visibility and vehicle access rules](/docs/access-and-branding/roles-and-permissions) on the server as every other screen:
+
+- Users only get matches from vehicles they have access to.
+- Areas hidden by a role (**See the Service Logbook**, **See self-repair projects**, **See accessories**) are never searched for that user.
+- Fields hidden by a role (**See notes**, **See VIN and license plate**) are excluded from matching so a search can never reveal hidden text.
+
+## API
+
+API level 24 adds `GET /api/v1/search` with query parameters `q`, `vehicle_id`, `kinds`, and `limit`. See [API and apps](/docs/operations/api-and-apps).
