@@ -1,0 +1,33 @@
+---
+title: "Filling In Service Entries"
+sidebar_label: Filling in service entries
+description: "Fill a service entry's brand, specification, quantity and part numbers from the vehicle's service plan or from the last entry of the same category."
+---
+
+*Available since `v1.26.0`.*
+
+Most services use the same oil, the same quantity and the same filter as last time. torq can fill those fields for you, so logging a routine service comes down to picking the categories, entering the date and odometer reading, and saving.
+
+Two sources fill an item of a service entry: the vehicle's [service plan](/docs/garage/service-plan) and the vehicle's most recent entry for the same category. Both fill **Brand**, **Specification used**, **Quantity** (with its unit), **OEM part number**, and **Aftermarket part number**. Neither fills costs or notes, and neither ever replaces a value you already typed.
+
+## From the service plan
+
+When the plan has [parts for a category](/docs/garage/service-plan#parts-for-each-item) and you choose that category for an item, its empty fields are filled right away. The item then shows **Filled in from the service plan**. Click **Undo** to empty the fields the plan filled again; a field you changed after the fill keeps your value.
+
+This happens only when you choose a category. Opening an existing entry for editing doesn't change its items.
+
+## Same as last time
+
+When the vehicle has an earlier entry with the same category, the item shows **Same as last time** together with that entry's date, brand and quantity. Click it to fill the item's empty fields from that entry. It works without a service plan.
+
+"Last time" is the entry with the latest service date; on the same date the higher odometer reading wins. When you edit an entry, the button offers the most recent *other* entry.
+
+## Who gets the values
+
+Anyone who may add and edit service entries for the vehicle gets both, even without access to reminders and the service plan. See [Roles and permissions](/docs/access-and-branding/roles-and-permissions).
+
+The spec sheet hint under fluid categories (capacity and specification from the vehicle's spec sheet) stays as it was.
+
+## API
+
+API level 25 adds `GET /api/v1/vehicles/{id}/service-item-defaults` (with an optional `exclude_service_log_id`) and an optional `parts` object on service plan items. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#service-item-defaults-api-level-25).
