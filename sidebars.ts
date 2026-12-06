@@ -23,6 +23,7 @@ const sidebars: SidebarsConfig = {
         'garage/vehicle-catalog',
         'garage/motorcycles',
         'garage/spec-sheet-auto-fill',
+        'garage/spec-sheet-files',
         'garage/odometer-readings',
         'garage/hour-meters',
         'garage/reminders',

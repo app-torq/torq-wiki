@@ -20,7 +20,7 @@ All persistent data resides in `/data` (SQLite database and uploaded files — s
 | **Second factors** | TOTP authenticator secrets (encrypted with `secret.key`), hashed recovery codes, passkey public keys and device labels |
 | **Sessions** | Hashed session/API token, created/last-used/expiry timestamps (`30 days` of inactivity), client IP address, browser User-Agent, and app device name. Users can inspect and revoke these under **Settings → Devices**. |
 | **Vehicle data** | Vehicles (including VIN and license plate if entered), service entries, repair projects, parts, costs, accessories, reminders, notes, tags, and creator account reference |
-| **Uploads** | Photos and PDFs attached to vehicles, service entries, projects, and accessories, plus vehicle cover photos and the instance logo |
+| **Uploads** | Photos and PDFs attached to vehicles, service entries, projects, and accessories, ZIP archives on spec sheet entries, plus vehicle cover photos and the instance logo |
 | **Public vehicle links** | Link token, visibility options, who enabled it, and last-opened timestamp (no visitor IP or tracking data) |
 | **Webhook deliveries** | Payload, HTTP status, and endpoint response for the delivery log |
 | **Sent emails** | Recipient address, subject, content, status, and SMTP server response (newest `500` entries retained) |
