@@ -1,0 +1,52 @@
+---
+title: "Importing Data"
+sidebar_label: Importing data
+description: "Restore or move a vehicle from a torq JSON export, or import maintenance history from LubeLogger, Hammond, or a generic CSV."
+---
+
+*Available since `v1.27.0`.*
+
+Years of maintenance history often live in another tracker or a spreadsheet. torq can import records from **LubeLogger**, **Hammond**, or a **generic CSV**, and restore or move a complete vehicle from **torq's own JSON export**.
+
+Open the import wizard from the **Import** button on the Vehicles page, or **Import records** on a vehicle's overview page.
+
+## torq JSON export
+
+Use a `torq.vehicle-history/v1` JSON file (downloaded from a vehicle's export menu) to move a vehicle to another torq server or restore it from a backup.
+
+- Always creates a **new vehicle** so specs, hour meters, and service plans never collide with an existing one.
+- Restores vehicle details, hour meters, structured technical specs, custom spec entries, the service plan, service log entries, completed repair projects (including parts, torque specs, fault codes, and work log), and accessories.
+- Built-in service categories match across English and German exports. Unknown category names create custom categories if your role has `categories.manage`, otherwise they fall back to **Other**.
+- File attachments are listed as metadata only in JSON exports and are not restored; the preview tells you how many were skipped.
+
+## LubeLogger, Hammond, and generic CSV
+
+Import historical entries into an existing vehicle:
+
+- **LubeLogger:** presets for Service Records (into the Service Logbook), Repair Records (into the Self-Repair Log as completed projects), and Upgrade Records (into Accessories).
+- **Hammond:** supports Hammond / `hammond-modern` JSON exports (with a vehicle selector when the file contains multiple vehicles) as well as a Hammond CSV preset.
+- **Generic CSV:** supports comma- and semicolon-delimited files, UTF-8 with or without BOM, and an interactive column mapper for date, odometer, description, category, cost, notes, brand, specification, and part numbers.
+
+Before anything is saved, the preview lets you:
+
+- Choose the file's **distance unit** (km or mi); miles are converted to kilometres before saving.
+- Review and adjust the **record type** (Service Logbook, Self-Repair Log, Accessory, or Skip) and **service category** per row. Common descriptions are auto-matched to service categories with a configurable fallback (defaulting to **Other**).
+- Spot and skip **potential duplicates** already on the vehicle with one click.
+
+### Fuel and compliance records are skipped
+
+torq focuses on maintenance and DIY repairs and does not track fuel fill-ups or compliance items (taxes, insurance, registration, inspection/TÜV/MOT, tolls). Fuel CSVs and fuel or compliance rows are skipped on purpose and counted in the preview.
+
+### Odometer updates and atomicity
+
+If an imported record has a higher odometer reading than the vehicle's current odometer (on vehicles tracked by distance), torq raises the vehicle's current odometer to match. It never lowers it. Every import runs in a single transaction: if any row fails validation, nothing is written.
+
+## Permissions and demo mode
+
+- Importing a torq JSON export requires `vehicles.create` plus write/view permissions for any non-empty sections in the file.
+- Importing records into an existing vehicle requires write/view permission for each section being imported (`service_logs.write`, `repairs.write`, or `accessories.write`).
+- Imports are disabled in demo mode.
+
+## API
+
+API level 26 adds `POST /api/v1/import/torq/preview`, `POST /api/v1/import/torq`, `POST /api/v1/vehicles/{id}/import/preview`, and `POST /api/v1/vehicles/{id}/import`, plus an optional `category_key` on `HistoryServiceItem` in JSON exports. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#data-import-api-level-26).
