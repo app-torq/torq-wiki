@@ -22,6 +22,48 @@ import ZoomModal from '@site/src/components/ZoomModal';
 const FONT_FAMILY =
   "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 
+const NARROW_VIEWPORT_QUERY = '(max-width: 767px)';
+const HORIZONTAL_FLOWCHART_RE =
+  /^((?:[ \t]*(?:%%[^\n]*\n|\n))*\s*(?:flowchart|graph)\s+)(?:LR|RL)\b/i;
+
+function useIsNarrowViewport(): boolean {
+  const [isNarrow, setIsNarrow] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return;
+    }
+    const mql = window.matchMedia(NARROW_VIEWPORT_QUERY);
+    const update = () => setIsNarrow(mql.matches);
+    update();
+    mql.addEventListener('change', update);
+    return () => mql.removeEventListener('change', update);
+  }, []);
+
+  return isNarrow;
+}
+
+/**
+ * Rewrites horizontal flowcharts (`LR` / `RL`) to vertical (`TD`) on narrow
+ * viewports so multi-step pipelines stack cleanly at readable text size.
+ */
+function toMobileDiagram(text: string): string {
+  return text.replace(HORIZONTAL_FLOWCHART_RE, '$1TD');
+}
+
+function extractViewBox(svg: string): {width: number; height: number} | null {
+  const vbMatch = svg.match(/viewBox="[\d.+-]+\s+[\d.+-]+\s+([\d.]+)\s+([\d.]+)"/);
+  if (!vbMatch) {
+    return null;
+  }
+  const width = Number.parseFloat(vbMatch[1]);
+  const height = Number.parseFloat(vbMatch[2]);
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return null;
+  }
+  return {width, height};
+}
+
 function buildMermaidConfig(isDark: boolean): MermaidConfig {
   return {
     startOnLoad: false,
@@ -92,30 +134,38 @@ function buildMermaidConfig(isDark: boolean): MermaidConfig {
  * 2. Computes a crisp initial size fitted to the current viewport from viewBox
  *    so wide and tall diagrams both fill the modal cleanly with no dead space.
  */
-function prepareModalSvg(svg: string): {html: string; width?: number; height?: number} {
+function prepareModalSvg(
+  svg: string,
+  isNarrow: boolean,
+): {html: string; width?: number; height?: number} {
   const idMatch = svg.match(/\bid="(mermaid-svg-\d+)"/);
   const html = idMatch ? svg.replaceAll(idMatch[1], `${idMatch[1]}-modal`) : svg;
 
-  const vbMatch = html.match(/viewBox="[\d.+-]+\s+[\d.+-]+\s+([\d.]+)\s+([\d.]+)"/);
-  if (!vbMatch || typeof window === 'undefined') {
+  const vb = extractViewBox(html);
+  if (!vb || typeof window === 'undefined') {
     return {html};
   }
-  const vbW = Number.parseFloat(vbMatch[1]);
-  const vbH = Number.parseFloat(vbMatch[2]);
-  if (!Number.isFinite(vbW) || !Number.isFinite(vbH) || vbW <= 0 || vbH <= 0) {
-    return {html};
-  }
-  const maxW = Math.min(window.innerWidth * 0.84, 1320);
-  const maxH = Math.min(window.innerHeight * 0.72, 760);
-  const fit = Math.min(maxW / vbW, maxH / vbH, 2.2);
+  const maxW = isNarrow
+    ? Math.min(window.innerWidth * 0.92, 1320)
+    : Math.min(window.innerWidth * 0.84, 1320);
+  const maxH = isNarrow
+    ? Math.min(window.innerHeight * 0.78, 760)
+    : Math.min(window.innerHeight * 0.72, 760);
+  const fit = Math.min(maxW / vb.width, maxH / vb.height, 2.2);
   return {
     html,
-    width: Math.round(vbW * fit),
-    height: Math.round(vbH * fit),
+    width: Math.round(vb.width * fit),
+    height: Math.round(vb.height * fit),
   };
 }
 
-function MermaidRenderResult({renderResult}: {renderResult: RenderResult}): ReactNode {
+function MermaidRenderResult({
+  renderResult,
+  isNarrow,
+}: {
+  renderResult: RenderResult;
+  isNarrow: boolean;
+}): ReactNode {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const history = useHistory();
@@ -128,9 +178,22 @@ function MermaidRenderResult({renderResult}: {renderResult: RenderResult}): Reac
   }, [renderResult]);
 
   const modalSvg = useMemo(
-    () => (open ? prepareModalSvg(renderResult.svg) : null),
-    [open, renderResult.svg],
+    () => (open ? prepareModalSvg(renderResult.svg, isNarrow) : null),
+    [open, renderResult.svg, isNarrow],
   );
+
+  // Prevent wide branching diagrams from shrinking below a readable floor on mobile;
+  // they scroll horizontally cleanly instead of becoming microscopic.
+  const containerStyle = useMemo(() => {
+    if (!isNarrow) {
+      return undefined;
+    }
+    const vb = extractViewBox(renderResult.svg);
+    if (!vb || vb.width <= 420) {
+      return undefined;
+    }
+    return {'--torq-mermaid-min-w': `${Math.round(vb.width * 0.72)}px`} as React.CSSProperties;
+  }, [isNarrow, renderResult.svg]);
 
   const handleSvgAnchorClick = (
     e: React.MouseEvent<HTMLDivElement>,
@@ -191,6 +254,7 @@ function MermaidRenderResult({renderResult}: {renderResult: RenderResult}): Reac
         <div
           ref={ref}
           className={`${MermaidContainerClassName} torq-mermaid-interactive`}
+          style={containerStyle}
           onClick={handleContainerClick}
           title="Click to enlarge"
           // eslint-disable-next-line react/no-danger
@@ -241,14 +305,19 @@ function MermaidRenderResult({renderResult}: {renderResult: RenderResult}): Reac
 
 function MermaidRenderer({value}: Props): ReactNode {
   const {colorMode} = useColorMode();
+  const isNarrow = useIsNarrowViewport();
   const config = useMemo(() => buildMermaidConfig(colorMode === 'dark'), [colorMode]);
-  const renderResult = useMermaidRenderResult({text: value, config});
+  const responsiveValue = useMemo(
+    () => (isNarrow ? toMobileDiagram(value) : value),
+    [isNarrow, value],
+  );
+  const renderResult = useMermaidRenderResult({text: responsiveValue, config});
 
   if (renderResult === null) {
     return null;
   }
 
-  return <MermaidRenderResult renderResult={renderResult} />;
+  return <MermaidRenderResult renderResult={renderResult} isNarrow={isNarrow} />;
 }
 
 export default function Mermaid(props: Props): ReactNode {

@@ -33,9 +33,30 @@ export default function ZoomModal({
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const dragStartRef = useRef<{x: number; y: number; originX: number; originY: number; moved: boolean} | null>(
-    null,
-  );
+  const scaleRef = useRef(scale);
+  const offsetRef = useRef(offset);
+  scaleRef.current = scale;
+  offsetRef.current = offset;
+
+  const pointersRef = useRef<Map<number, {x: number; y: number}>>(new Map());
+  const dragStartRef = useRef<{
+    x: number;
+    y: number;
+    originX: number;
+    originY: number;
+    moved: boolean;
+  } | null>(null);
+  const pinchStartRef = useRef<{
+    distance: number;
+    scale: number;
+    midX: number;
+    midY: number;
+    originX: number;
+    originY: number;
+  } | null>(null);
+  const pinchedRef = useRef(false);
+  const lastTapRef = useRef<{time: number; x: number; y: number} | null>(null);
+  const lastTouchToggleRef = useRef(0);
 
   const reset = useCallback(() => {
     setScale(1);
@@ -56,6 +77,11 @@ export default function ZoomModal({
       return;
     }
     reset();
+    pointersRef.current.clear();
+    dragStartRef.current = null;
+    pinchStartRef.current = null;
+    pinchedRef.current = false;
+    lastTapRef.current = null;
     const prevOverflow = document.body.style.overflow;
     const prevFocus = document.activeElement as HTMLElement | null;
     document.body.style.overflow = 'hidden';
@@ -108,7 +134,7 @@ export default function ZoomModal({
   }
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) {
+    if (e.pointerType === 'mouse' && e.button !== 0) {
       return;
     }
     // Let clickable links inside diagrams receive normal clicks without drag capture.
@@ -116,17 +142,64 @@ export default function ZoomModal({
       return;
     }
     e.currentTarget.setPointerCapture(e.pointerId);
-    dragStartRef.current = {
-      x: e.clientX,
-      y: e.clientY,
-      originX: offset.x,
-      originY: offset.y,
-      moved: false,
-    };
-    setDragging(true);
+    pointersRef.current.set(e.pointerId, {x: e.clientX, y: e.clientY});
+
+    if (pointersRef.current.size === 1) {
+      pinchedRef.current = false;
+      pinchStartRef.current = null;
+      dragStartRef.current = {
+        x: e.clientX,
+        y: e.clientY,
+        originX: offsetRef.current.x,
+        originY: offsetRef.current.y,
+        moved: false,
+      };
+      setDragging(true);
+    } else if (pointersRef.current.size === 2) {
+      const [p1, p2] = Array.from(pointersRef.current.values());
+      const distance = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      if (distance > 0) {
+        dragStartRef.current = null;
+        pinchedRef.current = true;
+        pinchStartRef.current = {
+          distance,
+          scale: scaleRef.current,
+          midX: (p1.x + p2.x) / 2,
+          midY: (p1.y + p2.y) / 2,
+          originX: offsetRef.current.x,
+          originY: offsetRef.current.y,
+        };
+      }
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointersRef.current.has(e.pointerId)) {
+      return;
+    }
+    pointersRef.current.set(e.pointerId, {x: e.clientX, y: e.clientY});
+
+    if (pointersRef.current.size === 2 && pinchStartRef.current) {
+      const [p1, p2] = Array.from(pointersRef.current.values());
+      const pinch = pinchStartRef.current;
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      const nextScale = clampScale(pinch.scale * (dist / pinch.distance));
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+
+      const rect = viewportRef.current?.getBoundingClientRect();
+      const cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const cy = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const ratio = nextScale / pinch.scale;
+
+      setScale(nextScale);
+      setOffset({
+        x: midX - cx - (pinch.midX - cx - pinch.originX) * ratio,
+        y: midY - cy - (pinch.midY - cy - pinch.originY) * ratio,
+      });
+      return;
+    }
+
     const start = dragStartRef.current;
     if (!start) {
       return;
@@ -140,19 +213,69 @@ export default function ZoomModal({
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    const start = dragStartRef.current;
-    dragStartRef.current = null;
-    setDragging(false);
+    pointersRef.current.delete(e.pointerId);
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
-    // Close only when the user clicked directly on the backdrop without dragging.
-    if (start && !start.moved && e.target === viewportRef.current) {
+
+    // If one finger lifts after a two-finger pinch, seamlessly resume panning with the remaining finger.
+    if (pointersRef.current.size === 1 && pinchStartRef.current) {
+      const [remaining] = Array.from(pointersRef.current.values());
+      pinchStartRef.current = null;
+      dragStartRef.current = {
+        x: remaining.x,
+        y: remaining.y,
+        originX: offsetRef.current.x,
+        originY: offsetRef.current.y,
+        moved: true,
+      };
+      return;
+    }
+
+    if (pointersRef.current.size > 0) {
+      return;
+    }
+
+    const start = dragStartRef.current;
+    const wasPinch = pinchedRef.current;
+    dragStartRef.current = null;
+    pinchStartRef.current = null;
+    pinchedRef.current = false;
+    setDragging(false);
+
+    if (wasPinch || !start || start.moved) {
+      return;
+    }
+
+    // Close only when the user tapped/clicked directly on the backdrop without dragging.
+    if (e.target === viewportRef.current) {
+      lastTapRef.current = null;
       onClose();
+      return;
+    }
+
+    // Touch double-tap to zoom/reset (touch-action: none disables native dblclick on mobile).
+    if (e.pointerType === 'touch') {
+      const now = Date.now();
+      const prev = lastTapRef.current;
+      if (prev && now - prev.time < 300 && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 32) {
+        lastTapRef.current = null;
+        lastTouchToggleRef.current = now;
+        if (scaleRef.current === 1 && offsetRef.current.x === 0 && offsetRef.current.y === 0) {
+          setScale(2);
+        } else {
+          reset();
+        }
+      } else {
+        lastTapRef.current = {time: now, x: e.clientX, y: e.clientY};
+      }
     }
   };
 
   const handleDoubleClick = () => {
+    if (Date.now() - lastTouchToggleRef.current < 350) {
+      return;
+    }
     if (scale === 1 && offset.x === 0 && offset.y === 0) {
       setScale(1.75);
     } else {
@@ -241,7 +364,12 @@ export default function ZoomModal({
 
       <div className={styles.footer}>
         {caption ? <div className={styles.caption}>{caption}</div> : null}
-        <div className={styles.hint}>Drag to pan · Scroll or double-click to zoom · Esc to close</div>
+        <div className={`${styles.hint} ${styles.hintDesktop}`}>
+          Drag to pan · Scroll or double-click to zoom · Esc to close
+        </div>
+        <div className={`${styles.hint} ${styles.hintTouch}`}>
+          Pinch or double-tap to zoom · Drag to pan
+        </div>
       </div>
     </div>,
     document.body,

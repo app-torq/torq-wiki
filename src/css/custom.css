@@ -330,7 +330,6 @@ div[class*='expandButton']:hover {
 
 .docusaurus-mermaid-container {
   display: flex;
-  justify-content: center;
   margin: 1.5rem 0;
   padding: 1.5rem 1.25rem;
   border-radius: 0.75rem;
@@ -339,6 +338,7 @@ div[class*='expandButton']:hover {
   background-image: radial-gradient(rgba(113, 113, 122, 0.16) 1px, transparent 1px);
   background-size: 16px 16px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 [data-theme='dark'] .docusaurus-mermaid-container {
@@ -348,8 +348,26 @@ div[class*='expandButton']:hover {
 
 .docusaurus-mermaid-container > svg {
   display: block;
+  flex-shrink: 0;
+  margin-inline: auto;
   max-width: 100%;
   height: auto;
+}
+
+@media (max-width: 767px) {
+  .docusaurus-mermaid-container {
+    padding: 1rem 0.75rem;
+  }
+
+  .docusaurus-mermaid-container > svg {
+    min-width: var(--torq-mermaid-min-w, 0px);
+  }
+
+  .torq-mermaid-expand {
+    width: 2.25rem;
+    height: 2.25rem;
+    opacity: 0.9;
+  }
 }
 
 /* Crisp rounded card nodes (no font overrides that break SVG measurement) */
