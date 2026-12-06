@@ -1,0 +1,26 @@
+---
+slug: torq-v1-26-0
+title: "torq v1.26.0: Fill in service entries, and ZIP archives on the spec sheet"
+date: 2026-12-06T18:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.26.0 fills brand, specification, quantity and part numbers of a service entry from the vehicle's service plan or the last entry of the same category, and lets spec sheet entries hold ZIP archives such as workshop manuals."
+---
+
+Most services use the same oil, the same quantity and the same filter as last time. torq v1.26.0 fills those fields in for you, from the vehicle's service plan or from the last entry of the same category. Spec sheet entries can now also hold ZIP archives, for workshop manuals and wiring diagrams that come as several files.
+
+{/* truncate */}
+
+## Highlights
+
+- **Same as last time:** every item of a service entry offers the values of the vehicle's most recent entry for its category: brand, specification, quantity and part numbers, never costs or notes. It works without a service plan. See [Filling in service entries](/docs/garage/filling-in-service-entries).
+- **Parts in the service plan:** store brand, specification, quantity and part numbers on each [service plan](/docs/garage/service-plan) item. Choosing that category in a new entry fills the empty fields right away, with an **Undo**. Values you typed are never replaced.
+- **ZIP archives on the spec sheet:** attach ZIP archives to custom spec sheet entries next to photos and PDFs. torq stores them as uploaded and never opens or extracts them; download and extract them on your computer. See [Spec sheet files](/docs/garage/spec-sheet-files).
+
+## Upgrading
+
+This release has two database migrations, which run on start: parts columns for the service plan, and a rebuild of the attachments table that keeps all existing files. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+Existing mobile app versions keep working without changes. API users find the additive level 25 changes in the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#service-item-defaults-api-level-25).
+
+Full release notes: [torq v1.26.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.26.0).
