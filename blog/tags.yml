@@ -1,0 +1,29 @@
+release:
+  label: Release
+  permalink: /release
+  description: Release announcements for torq and torq mobile.
+
+server:
+  label: torq server
+  permalink: /server
+  description: Releases and news for the torq server and web app.
+
+mobile:
+  label: torq mobile
+  permalink: /mobile
+  description: Releases and news for the torq mobile app.
+
+announcement:
+  label: Announcement
+  permalink: /announcement
+  description: Project news and announcements.
+
+documentation:
+  label: Documentation
+  permalink: /documentation
+  description: Documentation updates and improvements.
+
+security:
+  label: Security
+  permalink: /security
+  description: Security fixes and advisories.

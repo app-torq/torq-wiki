@@ -1,0 +1,35 @@
+---
+title: Connecting & Signing In
+sidebar_label: Connecting & signing in
+description: "Connect torq mobile to your self-hosted torq server over HTTPS or local-network HTTP, sign in with MFA, or try the public demo."
+---
+
+## Entering your server address
+
+When you open torq mobile for the first time, enter the address of your torq server (for example `https://torq.example.com` or `http://192.168.1.50:8080`).
+
+- If you omit `https://`, the app assumes HTTPS.
+- The app checks `GET /api/v1/instance` to verify the server is running torq **v1.1.0 or newer**.
+- Want to look around first? Tap **Try demo server** to connect to `https://demo.torq-app.tech` (`demo` / `password123`).
+
+### HTTPS vs. local-network HTTP
+
+- **Public domains** must use **HTTPS** with a trusted certificate (for example Let's Encrypt via Caddy, Nginx, or Traefik). Self-signed certificates are not supported.
+- **Local-network addresses** (RFC 1918 IPs such as `192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`, Tailscale `100.64.x.x`, `.local`, `.lan`, `.fritz.box`, `localhost`) are allowed over **HTTP** so self-hosters on a home LAN or VPN can connect without TLS setup.
+
+## Signing in
+
+Sign in with your torq username and password. The app requests a dedicated bearer token (`token: true`) and sends your device model name (for example `Pixel 8`) so the phone appears clearly in your server's **Settings → Devices** list, where you can revoke it anytime.
+
+- **Token storage:** stored in Android Keystore (or iOS Keychain `WHEN_UNLOCKED_THIS_DEVICE_ONLY`), never in plain storage or logs.
+- **Two-factor authentication (MFA):** if your account uses an authenticator app, torq mobile prompts for your 6-digit TOTP code or a single-use recovery code.
+- **Mandatory MFA setup:** if your server or role requires MFA and you haven't set it up yet (`auth.mfa_setup_required`), the app directs you to open your torq web app to enroll a second factor, then tap **I've set it up — check again**.
+- **First-boot setup:** if your torq server has no users yet, torq mobile lets you create the initial administrator account directly from the app.
+- **Revoked or expired sessions:** if your token is revoked from the server's Devices list, the app clears the local token and cache and returns to the sign-in screen while remembering your server address.
+
+## Shared-garage permissions
+
+torq mobile reads your role and per-vehicle permissions from `/api/v1/auth/me` (server API level 12+):
+
+- Areas you cannot view (`service_logs.view`, `repairs.view`, `reminders.view`, `attachments.view`) are hidden automatically.
+- Write actions (updating odometer/hours, logging services, editing repairs, marking reminders done, exporting history) are hidden when you don't hold the matching permission on that vehicle.

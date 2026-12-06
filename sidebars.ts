@@ -69,6 +69,18 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Mobile App',
+      collapsed: false,
+      items: [
+        'mobile/overview',
+        'mobile/installation',
+        'mobile/connecting',
+        'mobile/offline-and-notifications',
+        'mobile/qr-and-export',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Operations',
       collapsed: false,
       items: [

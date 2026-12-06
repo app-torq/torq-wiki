@@ -1,0 +1,61 @@
+---
+title: Installing torq Mobile
+sidebar_label: Installation
+description: "Install torq mobile on Android from GitHub Releases or with automatic updates via Obtainium, verify APK checksums, or build and sign it yourself."
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+**torq mobile** for Android is distributed as a signed APK for free — no Google Play Store or Google account required.
+
+<Tabs>
+  <TabItem value="obtainium" label="Obtainium (auto-updates)" default>
+
+[Obtainium](https://obtainium.imranr.dev/) downloads APKs directly from GitHub Releases and notifies you whenever a new version of torq mobile is published.
+
+1. Install **Obtainium** on your Android phone.
+2. Tap **Add App** and enter:
+   ```text
+   https://github.com/app-torq/torq-mobile
+   ```
+3. Keep the default GitHub source settings and tap **Add**.
+4. Tap **Install** (allow "Install unknown apps" for Obtainium if Android prompts you).
+
+Future updates are fetched directly from GitHub Releases and verified against the same signing certificate.
+
+  </TabItem>
+  <TabItem value="github" label="GitHub Releases (manual)">
+
+1. Open the [torq mobile Releases page](https://github.com/app-torq/torq-mobile/releases/latest).
+2. Download `torq-vX.Y.Z.apk` to your phone.
+3. Open the downloaded file and allow your browser/file manager to install apps from unknown sources if prompted.
+
+To verify the download before installing, compare its SHA-256 checksum against `SHA256SUMS.txt` attached to the release:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+  </TabItem>
+  <TabItem value="source" label="Build from source">
+
+You can compile and sign your own release APK locally using Node.js 22, JDK 17, and the Android SDK — no Expo/EAS account required.
+
+See the step-by-step [Building and signing from source](https://github.com/app-torq/torq-mobile/blob/main/docs/building.md) guide in the `torq-mobile` repository.
+
+:::note[Switching between self-signed and official builds]
+Android ties an installed app to both its application ID (`tech.torqapp.mobile`) and its signing certificate. To switch between a self-signed build and an official GitHub Release APK, uninstall the existing build first.
+:::
+
+  </TabItem>
+</Tabs>
+
+## IzzyOnDroid & F-Droid
+
+- **IzzyOnDroid:** planned to mirror the signed GitHub Release APKs for users of F-Droid, Droid-ify, and Neo Store.
+- **F-Droid:** torq mobile avoids Google Play Services and proprietary SDKs so inclusion in F-Droid remains viable.
+
+## Next step
+
+Once installed, see [Connecting & signing in](/docs/mobile/connecting) to link the app to your torq server (or try the public demo).

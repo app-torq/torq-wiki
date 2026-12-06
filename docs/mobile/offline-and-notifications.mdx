@@ -1,0 +1,39 @@
+---
+title: Offline Mode & Local Notifications
+sidebar_label: Offline & notifications
+description: "How torq mobile caches your garage for offline reading and schedules local reminder notifications on your phone without any remote push server."
+---
+
+## Offline reading
+
+Garages rarely have reliable Wi-Fi. torq mobile persists its query cache to device storage (kept for up to 7 days), so once you've loaded your vehicles, spec sheets, logbooks, reminders, and repair projects, you can read them without a connection:
+
+- **Offline banner:** when the server is unreachable, a yellow banner at the top of the screen shows when data was last synced along with a **Retry** button.
+- **Read-only while offline:** write actions (odometer/hour updates, logging services, repair updates, photo uploads, exports) are disabled while offline with a clear notice so no edits are silently lost.
+
+:::note[Offline writes]
+Queuing write actions while offline is planned for a later release.
+:::
+
+## Local reminder notifications
+
+torq mobile delivers maintenance reminders using **local notifications scheduled directly on your device** — there is no Firebase Cloud Messaging (FCM), no Apple Push Notification service (APNs), and no central relay server.
+
+### Permission flow
+
+The app does **not** ask for notification permission on launch. Instead, it offers an opt-in prompt the first time you open a vehicle's **Reminders** screen, or whenever you toggle notifications on under **Settings → Notifications**.
+
+On Android, notifications use a dedicated **Maintenance reminders** channel (`reminders`) so you can customize sound and importance in Android's system notification settings.
+
+### How scheduling works
+
+- **Date-based reminders:** whenever reminders refresh, the app schedules local notifications at `next_due_date − lead_days` (*due soon*) and on `next_due_date` (*overdue*) at 09:00 local time, replacing any previous schedules.
+- **Distance- and hour-based reminders:** because km/mi and operating-hour intervals don't have a fixed calendar date, a best-effort background refresh checks your server periodically and fires a local notification when a reminder transitions to *due soon* or *overdue*.
+- **Signing out** cancels all scheduled notifications and stops background refresh.
+
+### Notification settings
+
+Under **Settings → Notifications**, you can:
+
+- Turn local reminder notifications on or off
+- Choose the **default lead time** (`7`, `14`, or `30` days before due date) used for reminders that don't define their own lead time

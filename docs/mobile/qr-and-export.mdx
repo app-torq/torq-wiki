@@ -1,0 +1,35 @@
+---
+title: QR Code Scanner & History Export
+sidebar_label: QR scanner & export
+description: "Scan printed torq vehicle QR labels directly inside torq mobile and export vehicle maintenance histories as PDF, CSV, or JSON."
+---
+
+## Scanning torq QR codes
+
+If you print and stick [torq QR code labels](/docs/projects-and-sharing/qr-codes) inside your engine bay, fuel door, or tool chest, you can scan them directly inside torq mobile:
+
+1. Tap the **QR code icon** in the top-right corner of the **Today** or **Vehicles** tab.
+2. Grant camera permission if prompted.
+3. Point the camera at a torq QR label.
+
+### What happens on scan
+
+| QR code type | Behavior |
+|---|---|
+| **Vehicle QR code** (`<server>/vehicles/<id>`) | Jumps straight to that vehicle's overview screen inside the app |
+| **Public share link** (`<server>/s/<token>`) | Opens the public read-only maintenance record |
+| **Different torq server** | Displays a clear message showing the server address encoded in the QR code |
+
+:::tip
+The QR scanner is a convenience shortcut — every vehicle is always reachable through the **Today** and **Vehicles** tabs without camera access.
+:::
+
+## Exporting vehicle history
+
+If your account holds the `history.export` permission on a vehicle, its **Vehicle Overview** screen includes an **Export history** section:
+
+- **Export PDF** *(requires torq server API level 19 / v1.20.0+)* — downloads the printable A4 vehicle history in your language, formats, and display units.
+- **Export CSV** — downloads the spreadsheet-friendly maintenance and service-plan export.
+- **Export JSON** — downloads the full structured history export.
+
+Each button fetches the file from `GET /api/v1/vehicles/{id}/history` and opens your phone's native share sheet so you can save it to Files, email it, or send it to a buyer or mechanic.

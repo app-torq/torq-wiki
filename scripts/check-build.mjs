@@ -88,7 +88,11 @@ if (errors.length > 0) {
 }
 
 const sitemap = fs.readFileSync(path.join(buildDir, 'sitemap.xml'), 'utf8');
-for (const excluded of ['/search</loc>', '/impressum</loc>', '/datenschutz</loc>']) {
+for (const excluded of [
+  'https://docs.torq-app.tech/search</loc>',
+  'https://docs.torq-app.tech/impressum</loc>',
+  'https://docs.torq-app.tech/datenschutz</loc>',
+]) {
   if (sitemap.includes(excluded)) {
     console.error(`sitemap.xml should exclude ${excluded.replace('</loc>', '')}`);
     process.exit(1);

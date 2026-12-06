@@ -1,0 +1,44 @@
+---
+title: torq Mobile App
+sidebar_label: Overview
+description: "Native Android companion app for your self-hosted torq server — log services with photos, update odometers and hour meters, check spec sheets offline, scan QR labels, and get local reminder notifications."
+---
+
+**torq mobile** is the native companion app for your self-hosted [torq](https://github.com/app-torq/torq) server, designed for what you do **at the car** — with greasy hands, one hand free, and patchy garage Wi-Fi.
+
+The app talks directly to your own torq server over its REST API (`/api/v1`) and stores no data of its own beyond an offline read cache, your server address, and your session token.
+
+## What you can do in the app
+
+- **Today dashboard:** see overdue and due-soon reminders, open repair projects, and your vehicles at a glance.
+- **Vehicles, odometer & hour meters:** view vehicle overviews and update odometer readings (`km` / `mi` per vehicle) or hour meters, including decrease and large-jump confirmations.
+- **Spec sheet (offline):** look up engine oil viscosity and capacity, coolant, brake and transmission fluids, wheel lug torque, tyre pressures, service parts, motorcycle specs, and custom entries with photos and source links — converted to your display units and available even offline.
+- **Service logbook:** browse per-vehicle history and log new services with a searchable category picker, brand, specification, unit-aware quantities, OEM/aftermarket part numbers, costs, notes, and camera or photo-library uploads.
+- **Self-repair log:** filter projects by status, view and edit procedure notes, change status (including completion), work through the parts checklist (`needed → ordered → in stock → installed`), add parts, and attach photos.
+- **Vehicle history export:** export and share vehicle history as PDF, CSV, or JSON directly from the vehicle screen.
+- **QR code scanner:** scan printed [torq QR labels](/docs/projects-and-sharing/qr-codes) directly from the app to open a vehicle immediately.
+- **Local reminder notifications:** get notified on your phone before a maintenance reminder is due, without any remote push server.
+- **Account preferences:** switch language (English / German), date/number formats, and display unit presets (Metric, US, UK).
+
+## What stays in the web app
+
+Administration and bulk workflows stay in the web interface:
+
+- Creating or editing vehicles and reminder interval definitions
+- User management, roles, invitations, webhooks, SMTP/instance settings, and catalog updates
+- Cost reports and public share link management
+
+## Server requirements
+
+- **Minimum server version:** torq **v1.1.0** (`GET /api/v1/instance` with `api_version >= 1` and bearer token sign-in).
+- Newer features (roles and permissions, MFA, PDF export, hour meters, display unit preferences) are automatically enabled based on your server's `api_version`.
+- The app respects your server's [roles and per-vehicle permissions](/docs/access-and-branding/roles-and-permissions) and hides areas or write controls you don't hold.
+
+## Platform status
+
+- **Android (available now):** distributed for free via [GitHub Releases](/docs/mobile/installation) (with automatic updates via Obtainium) — no Google Play Store required.
+- **iOS (planned):** built from the same React Native + Expo codebase and kept ready in parallel. Distributing outside the App Store (e.g. via AltStore PAL in the EU) requires a paid Apple Developer Program membership (99 USD/year). On iPhone and iPad, use the [home-screen web app (PWA)](/docs/notifications-and-apps/phone-app) in the meantime.
+
+## Privacy
+
+torq mobile only communicates with the torq server you configure. It contains **no analytics, no crash reporting services, no remote push relays (FCM/APNs), and no Google Play Services or proprietary SDKs**.

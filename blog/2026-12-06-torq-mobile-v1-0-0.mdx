@@ -1,0 +1,32 @@
+---
+slug: torq-mobile-v1-0-0
+title: "torq mobile v1.0.0: Native Android app for the garage"
+date: 2026-12-06T10:00:00+01:00
+authors: [marek]
+tags: [mobile, release]
+description: "First release of torq mobile for Android — a free, privacy-friendly native companion for your self-hosted torq server with offline spec sheets, camera uploads, QR code scanning, history export, and local reminder notifications."
+---
+
+**torq mobile v1.0.0** is here — the first release of the native Android companion app for your self-hosted [torq](https://github.com/app-torq/torq) server, built for the things you do **at the car** with greasy hands and patchy garage Wi-Fi.
+
+{/* truncate */}
+
+## Highlights
+
+- **Connect to your own server:** works with any torq server **v1.1.0 or newer** over HTTPS or local-network HTTP, with bearer tokens stored in Android Keystore, MFA (TOTP & recovery codes), first-boot setup, and a one-tap shortcut for the public demo. See [Connecting & signing in](/docs/mobile/connecting).
+- **Today, vehicles, odometer & hour meters:** see overdue and due-soon reminders and open repairs on one screen, and update odometer readings (`km` / `mi`) or [hour meters](/docs/garage/hour-meters) with decrease and large-jump confirmations.
+- **Offline spec sheet:** check oil viscosities, capacities, lug torque, tyre pressures, service parts, motorcycle specs, and custom entries in your preferred display units — even without Wi-Fi in the garage. See [Offline & notifications](/docs/mobile/offline-and-notifications).
+- **Service logbook & camera uploads:** browse history and log new services with a searchable category picker, brand, spec, unit-aware quantities, part numbers, costs, notes, and photos from the camera or library.
+- **Self-repair log:** filter projects by status, view and edit procedure notes, change status including completion, check off parts (`needed → ordered → in stock → installed`), add parts, and attach photos.
+- **QR code scanner & history export:** scan printed [torq vehicle QR labels](/docs/projects-and-sharing/qr-codes) directly in the app, and export/share vehicle history as PDF, CSV, or JSON. See [QR scanner & export](/docs/mobile/qr-and-export).
+- **Local reminder notifications:** scheduled directly on your phone with an Android notification channel and best-effort background refresh for km/hour reminders — **no FCM, no push relay, no Google Play Services, no analytics**.
+
+## Installing on Android
+
+Download the signed `torq-v1.0.0.apk` (with `SHA256SUMS.txt`) from [GitHub Releases](https://github.com/app-torq/torq-mobile/releases/tag/v1.0.0), or add `https://github.com/app-torq/torq-mobile` to **Obtainium** for automatic updates. Full instructions are in [Installing torq mobile](/docs/mobile/installation).
+
+## What about iOS?
+
+torq mobile is built on a shared React Native + Expo codebase with iOS kept ready in parallel. Distributing an iOS app outside the App Store requires a paid Apple Developer Program membership (99 USD/year); until that is covered, iPhone and iPad users can keep using the [home-screen web app (PWA)](/docs/notifications-and-apps/phone-app).
+
+Full release notes: [torq mobile v1.0.0 on GitHub](https://github.com/app-torq/torq-mobile/releases/tag/v1.0.0).
