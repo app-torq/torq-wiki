@@ -1,0 +1,40 @@
+---
+title: Files on the Spec Sheet
+sidebar_label: Spec sheet files
+description: "Attach photos, PDFs and ZIP archives to custom spec sheet entries in torq: workshop manuals, wiring diagrams and data sheets kept with the vehicle."
+---
+
+A vehicle's **Spec sheet** has a **Custom entries** section for anything the standard fields don't cover, for example a belt routing diagram, a wiring diagram or the workshop manual. Each custom entry can hold a value, files, or both.
+
+## Adding files
+
+1. Open the vehicle's **Spec sheet** and click **Add entry** under **Custom entries**.
+2. Enter a label (and a value if there is one) and save.
+3. Drop files onto the entry's upload area, or click it to choose them.
+
+Allowed are photos (`JPEG`, `PNG`, `WebP`, `HEIC`), `PDF` files and, since `v1.26.0`, `ZIP` archives. Each file can be up to `TORQ_MAX_UPLOAD_MB` (default `25` MB, see [configuration](/docs/getting-started/configuration)). Each file can get a caption.
+
+## ZIP archives
+
+A ZIP archive is useful when documentation comes as several files, such as a workshop manual split into chapters or a set of wiring diagrams.
+
+- torq stores the archive exactly as uploaded. It never opens or extracts it, so there is no preview or list of its contents.
+- Clicking a ZIP archive downloads it; extract it on your computer to view the files.
+- ZIP archives are only accepted on spec sheet entries. Service entries, repair projects and accessories take photos and PDFs only.
+- Office documents (`.docx`, `.xlsx`) are ZIP files internally, so they are accepted on spec sheet entries too and downloaded the same way.
+
+:::note[Why torq doesn't extract archives]
+Unpacking uploaded archives on the server opens it to crafted file paths and "zip bombs" that expand to fill the disk. Keeping archives closed avoids that entirely.
+:::
+
+:::tip[Large manuals]
+If your archives are larger than 25 MB, raise `TORQ_MAX_UPLOAD_MB` and, behind a reverse proxy, its request body limit as well (see [troubleshooting](/docs/operations/troubleshooting)).
+:::
+
+## Who sees the files
+
+Files on the spec sheet need the **See attachments** permission (see [roles and permissions](/docs/access-and-branding/roles-and-permissions)). [Public vehicle links](/docs/projects-and-sharing/public-vehicle-links) never show attachments.
+
+## API
+
+API level 25 lets `POST /spec-entries/{id}/attachments` accept ZIP archives (`mime_type` `application/zip`). They are always served as a download. See [API and apps](/docs/operations/api-and-apps).
