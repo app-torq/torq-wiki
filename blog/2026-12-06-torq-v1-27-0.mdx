@@ -1,0 +1,30 @@
+---
+slug: torq-v1-27-0
+title: "torq v1.27.0: Import from LubeLogger, Hammond, CSV, and torq JSON"
+date: 2026-12-06T23:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.27.0 adds a guided import wizard for restoring or moving a vehicle from torq's JSON export and importing maintenance history from LubeLogger, Hammond, or any generic CSV."
+---
+
+Switching tools is the biggest hurdle when years of vehicle records sit in another app or spreadsheet. torq v1.27.0 adds a guided import wizard for **LubeLogger**, **Hammond**, and **generic CSVs**, as well as full single-vehicle restore and migration from **torq's own JSON export**.
+
+{/* truncate */}
+
+## Highlights
+
+- **Restore or move a vehicle from torq JSON:** upload a `torq.vehicle-history/v1` export to create a new vehicle with its hour meters, technical specs, custom spec entries, service plan, service log entries, completed repair projects (including parts, torque specs, fault codes, and work log), and accessories in one atomic transaction. Built-in service categories match across English and German exports.
+- **LubeLogger and Hammond presets:** import LubeLogger Service Records into the Service Logbook, Repair Records into the Self-Repair Log, and Upgrade Records into Accessories, or bring maintenance history over from Hammond (`hammond-modern` JSON exports or CSV dumps).
+- **Generic CSV with interactive preview:** upload comma- or semicolon-delimited spreadsheets, map columns, pick km or mi for odometer readings, adjust record types and service categories per row, and skip potential duplicates before confirming.
+- **Fuel and compliance skipped on purpose:** fuel fill-ups and compliance items (taxes, insurance, registration, inspection, tolls) are detected and skipped cleanly with counts shown in the preview.
+- **Built-in "Other" service category:** a new built-in **Other** (`Sonstiges`) category is available for miscellaneous services and as the default fallback during imports.
+
+See the [Importing data guide](/docs/garage/importing-data) for the full walkthrough.
+
+## Upgrading
+
+This release adds one database migration (`00039_other_category.sql`), which runs on start and adds the built-in **Other** service category. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+Existing mobile app versions keep working without changes. API users find the additive level 26 changes in the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#data-import-api-level-26).
+
+Full release notes: [torq v1.27.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.27.0).
