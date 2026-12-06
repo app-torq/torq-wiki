@@ -19,6 +19,16 @@ Open it from the vehicle's **Reminders** tab: the **Service plan** card shows ho
 
 When two people edit the same plan, the last save wins.
 
+## Parts for each item
+
+*Available since `v1.26.0`.*
+
+Each plan item can also hold the parts that service usually takes: **Brand**, **Specification used**, **Quantity** with its unit, **OEM part number**, and **Aftermarket part number**, the same fields a service entry item has. Enter them under **Parts** below the item's intervals and click **Save plan**. All of them are optional.
+
+When you log a service for that category later, these values are [filled into the service entry](/docs/garage/filling-in-service-entries) for you. Costs aren't part of the plan, since prices change.
+
+The quantity uses your volume units and keeps the unit you typed it in, like a service entry. Clear all part fields of an item and save to remove its parts. Apps that don't know about parts yet keep them when they save the plan.
+
 ## Creating reminders from the plan
 
 Click **Create reminders** to add a reminder for every plan item that has none yet. torq tells you how many it created and which items it skipped, and why:

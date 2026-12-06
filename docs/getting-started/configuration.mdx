@@ -15,7 +15,7 @@ All configuration in torq is done through optional environment variables.
 | `TORQ_BASE_URL` | *(empty)* | Public URL without trailing slash, e.g. `https://torq.example.com`. Enables links in notifications, [passkeys](/docs/access-and-branding/two-factor-sign-in), [single sign-on](/docs/access-and-branding/single-sign-on), [password reset](/docs/access-and-branding/password-reset), [invitations](/docs/access-and-branding/invitations), and, when HTTPS, the `Secure` cookie flag |
 | `TORQ_COOKIE_SECURE` | `auto` | `true` or `false` to force the `Secure` cookie flag; `auto` follows `TORQ_BASE_URL` (and any request arriving over HTTPS) |
 | `TORQ_TRUSTED_PROXIES` | *(empty)* | Comma-separated CIDRs whose `X-Forwarded-For` header is trusted, so login throttling sees real client IPs behind a reverse proxy |
-| `TORQ_MAX_UPLOAD_MB` | `25` | Per-file upload limit in MB for photos and documents (`JPEG`, `PNG`, `WebP`, `HEIC`, `PDF`) |
+| `TORQ_MAX_UPLOAD_MB` | `25` | Per-file upload limit in MB for photos and documents (`JPEG`, `PNG`, `WebP`, `HEIC`, `PDF`; `ZIP` on [spec sheet entries](/docs/garage/spec-sheet-files)) |
 | `TORQ_LOG_LEVEL` | `info` | Log verbosity: `debug`, `info`, `warn`, or `error` |
 | `TORQ_LOG_FORMAT` | `json` | Log format: `json` or `text` |
 | `TZ` | `UTC` | Time zone used for reminder dates and notification digest schedules (e.g. `Europe/Berlin`) |
