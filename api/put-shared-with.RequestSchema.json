@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["username","level"],"properties":{"username":{"type":"string"},"level":{"type":"string","description":"view or edit."}},"additionalProperties":false}}}}}

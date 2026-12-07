@@ -1,0 +1,70 @@
+---
+id: get-service-log
+title: "Get a service logbook entry"
+description: "**Area visibility:** `service_logs.view`"
+sidebar_label: "Get a service logbook entry"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get a service logbook entry"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/service-logs/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+**Area visibility:** `service_logs.view`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./get-service-log.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./get-service-log.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./get-service-log.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,72 @@
+---
+id: commit-vehicle-import
+title: "Import a batch of maintenance records into an existing vehicle"
+description: "Atomically validates and inserts service logs, completed repairs, and accessories onto the vehicle, updating current_odometer_km if a higher odometer reading is imported on a vehicle with an odometer. Requires write+view permissions on the vehicle for each non-empty section included. API level 26."
+sidebar_label: "Import a batch of maintenance records into an existing vehicle"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Import a batch of maintenance records into an existing vehicle"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/vehicles/{id}/import"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Atomically validates and inserts service logs, completed repairs, and accessories onto the vehicle, updating current_odometer_km if a higher odometer reading is imported on a vehicle with an odometer. Requires write+view permissions on the vehicle for each non-empty section included. API level 26.
+
+**Operation error codes:** `auth.forbidden`, `demo.imports_locked`, `import.empty_batch`, `import.too_many_records`, `request.too_large`, `validation.failed`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./commit-vehicle-import.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./commit-vehicle-import.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./commit-vehicle-import.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

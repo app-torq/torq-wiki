@@ -1,0 +1,74 @@
+---
+id: put-service-plan
+title: "Replace the vehicle's service plan (API level 22; parts API level 25)"
+description: "Replaces every item; the order of items is the plan order. Reminders don't change: to apply a plan interval to a reminder, send PATCH /reminders/{id}. New items need a category that applies to the vehicle's type and isn't archived; items already in the plan keep theirs. km intervals need an odometer and hours intervals an hour meter, unless the item already had the same value. An item without parts keeps the parts stored for its category (none when the category wasn't in the plan); parts null clears them, and an object replaces them (all fields empty = no parts). Field errors are named items.N.field, and items.N.parts.field for parts (brand, specification, quantity_ml, quantity_unit, oem_part_number, aftermarket_part_number)."
+sidebar_label: "Replace the vehicle's service plan (API level 22; parts API level 25)"
+hide_title: true
+hide_table_of_contents: true
+api: eJztWm1vHLcR/iuD/dDojNXq5DpFcWoDKLbTqE1twZKTFpah5e3O3TLaJdckV+eLcED/Q/9hf0kxQ+7L3Z4sNTXSfsiHOKclOSSH8/LMQ95FukYjnNTqLI9mUd24CzS3MsPzUqgojnK0mZE1dYhm0RusS5GhBbxFswbpsDoBVyBok6MBveBPFqTlr3UplG9K4A1WUuVoLORafeEgK4Ra4gycBlHX5RqE7y6VQ3MrSm4AE0bFYFHlcH56+fxbOGq/2qM7mW8SeIWrMLFCzEFAJhwutVmDK4Rj+RItSaRV3WIhsxK/sODWNYJQOUhLSxImK+Qt5idBmCgNinwNUvW7uUGs6S9pbAI3VbfcdmoFOtcVOjQsuNCNsYNOQvEn4B4xNKpE63VFU3YzFiLnj1ZUCLeibDCBU+X7rKQrdOOgFsZZXk9QNv9tnTaYw0IbkM72ijhQWiGsCvR76b6vBG99sMXJSRClmrKErERheIIq5h3RDuc/YubAtMZAjXAgyhIWEsvcAla1W8MfQWkvapLAN9QCaIw2FoRBUKLC3Cs6eZXwQD9B+4lH+gbejl/UwdwIlcdga8zkQmZsujF8aIRy0q2vq3LwR6Oki0FjdU2Dr1VTzUnrYuHQVMLcoBs2TJIrdaWePDlHU0lrpVazJ08g7YwtWRnpMAWgTqcGBdxKK+eylG690/NW4ip0fN36l988ZDpHy92VdtcL3ag8jSG9FaXMuV+yELLEPI3i6OOh0+bDocgytDaaRRXSOvsGixjNou1p+9a628dWJ95FFEcWs8ZIt45m7+6iTOsbiaeNK6LZu/eb+C6aozBoui/v46gWRrDdWh5CBxjNIplHcSRpilq4Ioojgx8aaTCPZs40GEc2K7AS0ewuInejEcrhEk20IaHUG637Wudr6rI7ONPKoXLUxF7sz/voR0ubuhvL9qa5tYp3EVtURDswFO2cREtD/Od+rDBGrGkzO9/3yrQ+Sl63jnQt8/EM+zrt0UMctQHi+qbqO7zresQR+WL0ftiz0soV9rG9OQ490Flph4PlWWekWtLq2POGgzuN+LG7WeL0/AxKvMUSnn6ZwOnconKDQBVClPdnvdiKR19Y9v94b/D5WYHnJWcqH0akBc2LFOUMBLB3qCU4/OiojUfHg4Y2kAAFzyTaPV4ORWONjdThoNLWwfHTKWU9IzLyoYQ0uxXF/itJgwD4qWPelXhZIIhKN4pTQPVdDEuDgrKXK4SC6bZsiqdD6d0y9wv/LmaJH1wMS1GCNrAor/VPcPD2AkiUncz48Ok3/wgrWQkLSJZLCUIRdPB+x6lvO9TLpdJtCyVF6XjFOyH/8Zr93bNdxd6TLH6+SJKZ59Kb4fnAoBaitPhg86fb48hJV9KqBjDuTNWNizY8NuQGzkWHnIvoILtUFMXRKBNFHKZtrZX1dv90OqX/bW/3ouEsRV7yWYI2QZFxROWve0beG4CeJr9AMuAcuC/Yb0f2cfQeRegQheOokxLAK8/oU3jURuTxJu5JL587D+3q+4W0TqgMe/AuFdxUMRz/6x//PI6n0yn9l0T/Wf4axSpZbc/gRfhZnj7bkf9gxtsVH4CaWu6A9rCLwR72J8r7/P/pdBSsR4fbC5trXeKeyou9ew9+l7YrWyjAViiUY7gslHYFmrba4VrnpK80rBNrC40V8xJ5TZ11ze4irfD1gkHeg1b/aPvOxXqvvdeisbgHO/3PoBIv9DPCqrDB8RFTON4TrdtCOSIUHoawsM3e7N1Xs+0J8vG7Qg6rP6FAZE7eIlAZOMeFNkgVN6+Nvk1iMh+aJ9mCfPebwvZSfqBCmxI3C2QDhBB22OBmsL9wCymfCj+aE3x2tQlsgcgdy7svJ8cBko0BwDZA2oU0u0BsZIyPBgGb+D5U+BhU8ngc93+AyobQkbiSFQWUwfIfA3D3uMCZw+qcre9x9u/LiC6uNRZtDAtZlrxMp0HhqrNEVC7QVvbElxhdROXRhbBd7bBrgve4K6032tzTyKCL2nJciKZ0Y9h0GngBr0/rhGsscwTsEr6J/7RiDSt2MqqmVkar5QlYRBgjOiCyQWQFdNzeZ0NlPMvYP/znB8bS2sZD+euDyfSFdg7zAYUSAybLBEZgNYHnpURFJmGEsqVw2BYFvkZ8GD2eozn09WIv3dM2pMb94HufYTNf8oj5vid+z4aojf26c6jQWrFs92rQEWSgUHT9iaUQcbLZMsiXfDrBEp1YMuTv+djfQLBYOA+YGz86VEQceabnBtfRbIeM4jqhwZ6UIm/d6kjkVN9rh6Qa9R6QVfsGedJqNGpYxnTDHixnKJBU6AodGG9GIcRzRUchm3pi+SiEjcPac+H0Z8t+Naak/qKWR7fHHJpaPu2CHKm17Z5V6yuLWv4F1yMr+NrolUUDFlkLCbzS6vBPLy8hMGQUYq32LDOZSYGCcv3fDi9JEW98pxkcJy0d5yenNOCJOlLYdZDOeWpA8HWLK5yrR0u78IPA6RtUsDC6gvPXF5dwJBpXHJV6KYnlD98suqb2lfpVxCOuohmQUSbw8iNRLF4C7WF78WFLtAEORoyVeJFch9fykqSNF7vbud3aN9pUwrU7r4W7TpJkvLlM15hzrPf7y5gAoeQBF+ioILBw+FXfwcJBbXAhP0Ind/LYrUHHBttwNZFlWBP8GSwgx6wkhjzYOH88tLRMOKDrAVrRjB0i7jCfnVELY7jWhPnLhNNIKS3dgngFBq5fkql5iwVROjRKED4MDAVlhTc9Nfvyo6jqEgeF8rt72M3pDkKf7sHh0zGCnrZVVZ8AAgSN3qobpVcKLtc1zgIFGAdAwFh8odkmQrAjnZEyyfXRBPb76e9H507p9s3Li0tWPLGQ2nyIGbSWi8NCWzKBtnaqBK1XcYlL+nxx9nciIYU0FK2zGzrZM4ZBjH7nazaBFc7p6olHcGCnlVV6Lkuk7+G2gRwQlQvpOHnyBEIkYGE8MB26bgresVksX4qloxiQMgJg4jNED29tktCNA4oq2sC3L09fJHBa15Zl+XIxC9nTyiVbCjtyuuPJaT+53xiZlbCQ0ma0kT/xXmbwNfsh/IE7fJWegG2yog9oHMuUBvzojOhc5NI7GX6sJdUolO7gt1Ogsqyj+UgztIRMKJgjGLzVN5hDw+VPelThUdCWTRM4bZyuQhYPu6NxHE5JkN2JABYO0mHISCdQCSWW2xOIWnrXtOlJD7Rs8GimlYmdbp05HXtzGiyA07Olk3/ZX4/9+eL1K698AbkHPwwDD9K7Kw+36DDurhg/0c+rcaa7imK4CrCHeydJstls0kkMiqwDaqMtthR5twfWjkHXGAUphfikUaK3UsxTOHg2PZ7EdOPFR5lUolxoU4WmqY86KTu5EmUKB19Op5MtNYWtUd6FsxdbU/b3YiTs2eSktfjOcIa9M2sWSSDsr70NefP0LdrIpVTXlbSVcFnBIn87SbrzGCCIlOOkryU8jm6rF76LVgM43Q33aChl4I4WVoWGSqwhozsJ6WaQ1s28lBnd8HmclFItvmb3wvxQKrJAMyF3TEVeSZX2sntIlPJtabjm7b6C6IX2h9ehBDuDpTBiiYcrmQ/HeQPLCsxuQqnuQwUtOqZ+h23c08oXE4Nbc/7dBhWq++a6cQmcbrWTJIolgq6WqUYRyq4oog3PtpQ3OLhr0QpPIFyplv10rcfvbr0VyPa50GYu8xxVd7yDPMuK6lmSXDjRSd2naq3KdQ+zum1pCjRhdQn8UHAU59ODqrG0TQdNzQkk0yqHhcgc1dbSWLqDJqG75t/OXi3EIcOmLrpS4CtLvaK3CGRKHJtt2HXYdLUQ1zzqui2yRsZtEVM46MvY46eTgSVdRRbxKtpW6z2W1N+veEqAbr+lhYK13mW4wdgHzifUPAKMLhFyjbY1lYNMW2djSlRUyQvnRFZUFLVj+P7sVcAzGSrLzxUcTlhdJS4c0Ar1ArrLill7L8jZLySLlLCD13H4SR7gr/6cdvxKwyBMQ3R+rqtauHDNT0H6B+kKqSAN2D+Nw1MWP8zXZMyzlesZZbdOKXG4haTpujqWtGiw0oG/NcjvImj7TFy0nuZHzjHTdHrtgfsHE0qH5nYd9PCDiGCpln05zEbqr8t6reA6vMYhiOWlFULlJbE/HnXd+oOSqh20KrRFGGCpQdSstQ3ey6NmPt/7dtL+0uhVQnlhoZMAztL2rVBnpfT6xjNKVocoTw9ryJZqed0Nm68hJSBzJJW/fPBR30iLlhr5uQt5WYuDShSMpwh157kdeGPc7o3ORNSCz1qS9Vm9BRlydHT/vEDhGoM24cKZzFyXeXtlyijvODlOplCIW6TT2bfO4MrPps/I6VEEhCZscNUpVSrBzgnehiLur2eXVN/llIsXkjhE/sR0g7au8rdjoXN4rbXz6Knlwvg508Hwqqx9+DPkvSa7wPmuJ5J+fQ7263OwX5+D/XLPwQLtQc9VjupSSKZxmIi6CwTWu6it/qM4mg2vpQ/b+3Qqbanj3d1cWHxrys2GPn9o0NBTsPfEmBlJ14Jc5OeSrwjz7n3BvcHgoH2mMYH71toyYGo9IPmiOHB6MvcVvQfxA+bxuZ/jkBiAwcARi93Tg6dchH2y75ADPH9LUXUe3qBVzEhHRtBbOvqX1+gfDjGtx9/uolKoZSOW1NeL5LcZI7Lvhsm+8GNwkbathS12rtUI/Tu4BdkecXfnmcTNpuvvm+4dERTb6Zu0sNls/g3D7X8G
+sidebar_class_name: "put api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Replace the vehicle's service plan (API level 22; parts API level 25)"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/vehicles/{id}/service-plan"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Replaces every item; the order of items is the plan order. Reminders don't change: to apply a plan interval to a reminder, send PATCH /reminders/\{id\}. New items need a category that applies to the vehicle's type and isn't archived; items already in the plan keep theirs. km intervals need an odometer and hours intervals an hour meter, unless the item already had the same value. An item without parts keeps the parts stored for its category (none when the category wasn't in the plan); parts null clears them, and an object replaces them (all fields empty = no parts). Field errors are named items.N.field, and items.N.parts.field for parts (brand, specification, quantity_ml, quantity_unit, oem_part_number, aftermarket_part_number).
+
+**Permission:** `reminders.write`  
+**Area visibility:** `reminders.view`  
+**Operation error codes:** `not_found`, `validation.failed`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./put-service-plan.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./put-service-plan.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./put-service-plan.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

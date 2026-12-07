@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"type":"object","properties":{"include_costs":{"type":"boolean","description":"Include costs (default true; only if the role sees them)."},"include_notes":{"type":"boolean","description":"Include notes (default true; only if the role sees them)."}}}}}}}

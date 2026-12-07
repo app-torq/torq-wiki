@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":false,"content":{"application/json":{"schema":{"type":"object","properties":{"service_category_ids":{"type":"array","items":{"type":"integer"},"description":"Only the plan items with these categories. Omitted: every item."}},"additionalProperties":false}}}}}

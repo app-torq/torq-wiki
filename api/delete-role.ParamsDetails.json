@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer"}},{"name":"move_to","in":"query","description":"The role the deleted role's users move to; required when it has users.","schema":{"type":"integer"}}]}

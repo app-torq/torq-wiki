@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["purpose"],"properties":{"purpose":{"type":"string","description":"sign_in, link or invitation."},"locale":{"type":"string"},"invitation":{"type":"string"},"username":{"type":"string"},"display_name":{"type":"string"}},"additionalProperties":false}}}}}

@@ -1,0 +1,70 @@
+---
+id: start-oidc
+title: "Start a sign-in, link or invitation acceptance through the single sign-on provider"
+description: "Web app only (API level 20): answers where to send the browser and sets a short-lived cookie that ties the flow to this browser. The provider then sends the browser to GET /auth/oidc/callback. purpose is sign_in, link (needs the session cookie) or invitation (with the invitation link's token and the chosen username and display name). locale (en or de) is the language for an account created on sign-in."
+sidebar_label: "Start a sign-in, link or invitation acceptance through the single sign-on provider"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Start a sign-in, link or invitation acceptance through the single sign-on provider"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/auth/oidc/start"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Web app only (API level 20): answers where to send the browser and sets a short-lived cookie that ties the flow to this browser. The provider then sends the browser to GET /auth/oidc/callback. purpose is sign_in, link (needs the session cookie) or invitation (with the invitation link's token and the chosen username and display name). locale (en or de) is the language for an account created on sign-in.
+
+**Operation error codes:** `auth.oidc_not_configured`, `auth.oidc_unavailable`, `auth.oidc_already_linked`, `auth.link_invalid`, `auth.throttled`, `user.username_taken`, `validation.failed`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./start-oidc.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./start-oidc.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

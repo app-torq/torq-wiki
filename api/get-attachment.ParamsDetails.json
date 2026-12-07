@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer"}},{"name":"download","in":"query","description":"1 forces a download instead of inline display.","schema":{"type":"string","enum":["1"]}}]}

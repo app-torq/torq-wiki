@@ -68,6 +68,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'notifications-and-apps/notifications-and-webhooks',
         'notifications-and-apps/email-notifications',
+        'notifications-and-apps/automating-torq',
         'notifications-and-apps/phone-app',
       ],
     },

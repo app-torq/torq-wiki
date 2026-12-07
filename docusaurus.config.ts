@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import type * as OpenApiPlugin from 'docusaurus-plugin-openapi-docs';
 
 const config: Config = {
   title: 'torq docs',
@@ -53,6 +54,7 @@ const config: Config = {
 
   themes: [
     '@docusaurus/theme-mermaid',
+    'docusaurus-theme-openapi-docs',
     [
       '@easyops-cn/docusaurus-search-local',
       {
@@ -60,7 +62,7 @@ const config: Config = {
         indexDocs: true,
         indexBlog: true,
         indexPages: false,
-        docsRouteBasePath: '/docs',
+        docsRouteBasePath: ['/docs', '/api'],
         blogRouteBasePath: ['/blog', '/guides'],
         highlightSearchTermsOnTargetPage: true,
         explicitSearchResultPath: true,
@@ -69,6 +71,35 @@ const config: Config = {
   ],
 
   plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'api',
+        path: 'api',
+        routeBasePath: 'api',
+        sidebarPath: './sidebarsApi.ts',
+        docItemComponent: '@theme/ApiItem',
+        showLastUpdateTime: false,
+      },
+    ],
+    [
+      'docusaurus-plugin-openapi-docs',
+      {
+        id: 'openapi',
+        docsPluginId: 'api',
+        config: {
+          torq: {
+            specPath: 'openapi/openapi.prepared.yaml',
+            outputDir: 'api',
+            hideSendButton: true,
+            sidebarOptions: {
+              groupPathsBy: 'tag',
+              categoryLinkSource: 'tag',
+            },
+          } satisfies OpenApiPlugin.Options,
+        },
+      },
+    ],
     [
       '@docusaurus/plugin-content-blog',
       {
@@ -191,6 +222,13 @@ const config: Config = {
           label: 'Docs',
         },
         {
+          type: 'docSidebar',
+          sidebarId: 'apiSidebar',
+          docsPluginId: 'api',
+          position: 'left',
+          label: 'API',
+        },
+        {
           to: '/blog',
           label: 'Release Notes',
           position: 'left',
@@ -226,6 +264,7 @@ const config: Config = {
             {label: 'Installation', to: '/docs/getting-started/installation'},
             {label: 'Configuration', to: '/docs/getting-started/configuration'},
             {label: 'Data & Backups', to: '/docs/operations/data-and-backups'},
+            {label: 'API Reference', to: '/api/torq-api'},
             {label: 'Guides', to: '/guides'},
             {label: 'Release Notes', to: '/blog'},
           ],
@@ -253,8 +292,37 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
-      additionalLanguages: ['bash', 'yaml', 'json', 'ini', 'nginx'],
+      additionalLanguages: ['bash', 'yaml', 'json', 'ini', 'nginx', 'http', 'go'],
     },
+    languageTabs: [
+      {
+        highlight: 'http',
+        language: 'http',
+        logoClass: 'http',
+      },
+      {
+        highlight: 'bash',
+        language: 'curl',
+        logoClass: 'curl',
+      },
+      {
+        highlight: 'python',
+        language: 'python',
+        logoClass: 'python',
+        variant: 'Requests',
+      },
+      {
+        highlight: 'go',
+        language: 'go',
+        logoClass: 'go',
+      },
+      {
+        highlight: 'javascript',
+        language: 'javascript',
+        logoClass: 'javascript',
+        variant: 'Fetch',
+      },
+    ],
     mermaid: {
       theme: {light: 'neutral', dark: 'dark'},
     },

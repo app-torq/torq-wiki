@@ -1,0 +1,1 @@
+{"parameters":[{"name":"archived","in":"query","description":"false (default), true or all.","schema":{"type":"string","enum":["false","true","all"]}}]}

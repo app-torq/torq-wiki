@@ -1,0 +1,190 @@
+---
+title: Automating torq
+sidebar_label: Automating torq
+description: "Create scoped API tokens in torq for Home Assistant, OBD-II dongles, and scripts: push odometer or hour meter readings, read due reminders, and handle metric units and error codes."
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Distance-based and hour-based maintenance reminders stay accurate when readings stay current. Instead of signing in with a password or disabling two-factor authentication, you can create a **scoped API token** in torq and hand it only the permissions and vehicles your automation needs.
+
+For the full list of endpoints, schemas, and parameters, browse the [API Reference](/api/torq-api).
+
+## Creating a scoped API token
+
+1. Open **Settings → API tokens** in torq.
+2. Click **Create token**.
+3. Give the token a descriptive name (for example, `Home Assistant` or `OBD dongle`).
+4. Pick one or more **scopes**:
+
+   | Scope | Allowed endpoints | Typical use |
+   |---|---|---|
+   | `readings:write` | [`POST /vehicles/{id}/odometer`](/api/quick-update-odometer), [`POST /hour-meters/{id}/readings`](/api/quick-update-hours) | Push new odometer or hour meter readings from Home Assistant, an OBD-II dongle, or a script. |
+   | `reminders:read` | [`GET /reminders`](/api/list-reminders), [`GET /reminders/{id}`](/api/get-reminder) | Poll due or overdue maintenance reminders for dashboards or custom alerts. |
+   | `vehicles:read` | [`GET /vehicles`](/api/list-vehicles), [`GET /vehicles/{id}`](/api/get-vehicle), [`GET /vehicles/{id}/odometer-readings`](/api/list-odometer-readings), [`GET /hour-meters/{id}/readings`](/api/list-hour-meter-readings) | Look up vehicle IDs, hour meter IDs, current odometer values, and reading history. |
+
+5. Choose **All my vehicles** or restrict the token to **Selected vehicles**.
+6. Optionally choose an **Expiration** (`Never` by default, or 30 days, 90 days, 1 year, or a custom date).
+7. Copy the generated `torq_pat_...` secret immediately — **it is shown only once**.
+
+:::tip[Least privilege & shared garages]
+A scoped API token can never exceed your current account permissions or vehicle access. If an administrator removes your edit permission, revokes your access to a vehicle, or disables your account, the token reflects that immediately. You can revoke any token at any time under **Settings → API tokens**.
+:::
+
+Send the token in the `Authorization` header on every request:
+
+```http
+Authorization: Bearer torq_pat_...
+```
+
+Requests authenticated with a bearer token do **not** need a session cookie or the `X-Torq-Request` header.
+
+## Recipes
+
+### 1. Look up vehicle and hour meter IDs
+
+Needs scope: `vehicles:read`.
+
+```bash
+curl -sS \
+  -H "Authorization: Bearer $TORQ_TOKEN" \
+  "https://torq.example.com/api/v1/vehicles"
+```
+
+Each vehicle in `items` includes its `id`, `current_odometer_km`, `odometer_unit`, and `hour_meters` (each with its own `id` and `current_hours`). See [`GET /vehicles`](/api/list-vehicles).
+
+### 2. Add an odometer reading
+
+Needs scope: `readings:write` (and the `vehicles.edit` permission on that vehicle).
+
+<Tabs>
+  <TabItem value="curl" label="curl" default>
+
+```bash
+curl -sS -X POST \
+  -H "Authorization: Bearer $TORQ_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "odometer_km": 124580,
+    "recorded_on": "2026-12-07",
+    "note": "Home Assistant sync"
+  }' \
+  "https://torq.example.com/api/v1/vehicles/1/odometer"
+```
+
+  </TabItem>
+  <TabItem value="ha" label="Home Assistant (rest_command)">
+
+```yaml title="configuration.yaml"
+rest_command:
+  torq_update_odometer:
+    url: "https://torq.example.com/api/v1/vehicles/1/odometer"
+    method: POST
+    headers:
+      Authorization: !secret torq_api_token
+      Content-Type: "application/json"
+    payload: '{"odometer_km": {{ states("sensor.car_odometer_km") | round(0) }}}'
+```
+
+Store `Bearer torq_pat_...` as `torq_api_token` in `secrets.yaml`, then call `rest_command.torq_update_odometer` from an automation whenever the odometer sensor increases.
+
+  </TabItem>
+</Tabs>
+
+The response returns the updated vehicle and its recalculated reminders. See [`POST /vehicles/{id}/odometer`](/api/quick-update-odometer).
+
+:::note[Back-dated and decreasing readings]
+Odometer readings are normally non-decreasing. If a sensor occasionally reports a stale or lower value, torq rejects it with `validation.failed` unless you explicitly pass `"allow_decrease": true`.
+:::
+
+### 3. Add an hour meter reading
+
+Needs scope: `readings:write`. Use the hour meter's `id` from `GET /api/v1/vehicles/{id}`.
+
+```bash
+curl -sS -X POST \
+  -H "Authorization: Bearer $TORQ_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "hours": 142.5,
+    "recorded_on": "2026-12-07"
+  }' \
+  "https://torq.example.com/api/v1/hour-meters/3/readings"
+```
+
+See [`POST /hour-meters/{id}/readings`](/api/quick-update-hours).
+
+### 4. List due and overdue reminders
+
+Needs scope: `reminders:read` (and the `reminders.view` permission).
+
+<Tabs>
+  <TabItem value="curl" label="curl" default>
+
+```bash
+curl -sS \
+  -H "Authorization: Bearer $TORQ_TOKEN" \
+  "https://torq.example.com/api/v1/reminders?status=due"
+```
+
+Use `status=overdue` for overdue reminders only, or omit `status` to list all reminders for the token's vehicles. See [`GET /reminders`](/api/list-reminders).
+
+  </TabItem>
+  <TabItem value="ha" label="Home Assistant (REST sensor)">
+
+```yaml title="configuration.yaml"
+rest:
+  - resource: "https://torq.example.com/api/v1/reminders?status=overdue"
+    scan_interval: 3600
+    headers:
+      Authorization: !secret torq_api_token
+    sensor:
+      - name: "torq Overdue Reminders"
+        value_template: "{{ value_json.total }}"
+        json_attributes:
+          - items
+```
+
+  </TabItem>
+</Tabs>
+
+### 5. Push notifications instead of polling
+
+If you want torq to notify Home Assistant, ntfy, Gotify, or Discord whenever a reminder becomes due or overdue — without polling — configure an outbound webhook under **Settings → Webhooks**. See [Notifications and webhooks](/docs/notifications-and-apps/notifications-and-webhooks).
+
+## Units and error codes
+
+### Always metric in the API
+
+The API always accepts and returns **metric units**, regardless of a vehicle's display setting or your user preferences:
+
+- Odometer values are integers in **kilometres** (`odometer_km`). If your car or Home Assistant sensor reports miles, multiply by `1.609344` and round before sending.
+- Hour meter values are decimal **hours** (`hours`).
+- Dates use `YYYY-MM-DD`; timestamps use RFC 3339 (`2026-12-07T10:30:00Z`).
+
+See [Units and formats](/docs/garage/units-and-formats).
+
+### Error codes
+
+Errors are returned as JSON with a dotted `error.code` (never translated prose):
+
+```json
+{
+  "error": {
+    "code": "validation.failed",
+    "fields": {
+      "odometer_km": "validation.odometer_decrease"
+    }
+  }
+}
+```
+
+| HTTP status | `error.code` | Meaning |
+|---|---|---|
+| `400` | `request.malformed` | Invalid JSON body or unknown field. |
+| `401` | `auth.unauthenticated` | Missing, invalid, revoked, or expired token (or disabled account). |
+| `403` | `auth.forbidden` | Token lacks the required scope for this endpoint, or your role lacks the underlying permission. |
+| `403` | `auth.mfa_setup_required` | Your role requires two-factor sign-in; finish MFA setup in the web UI first. |
+| `404` | `not_found` | Resource does not exist or is outside the vehicles allowed for this token. |
+| `422` | `validation.failed` | One or more request fields failed validation (see `error.fields`). |

@@ -1,0 +1,1 @@
+{"parameters":[{"name":"vehicle_type","in":"query","description":"car (default) or motorcycle. Only catalog entries of this vehicle type are returned.","schema":{"type":"string"}},{"name":"q","in":"query","description":"Search text.","schema":{"type":"string"}}]}

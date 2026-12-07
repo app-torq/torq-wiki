@@ -1,0 +1,1 @@
+{"parameters":[{"name":"token","in":"path","required":true,"description":"The token of the link (43 characters).","schema":{"type":"string"}},{"name":"lang","in":"query","description":"Language of the document: en or de. Without it, Accept-Language decides.","schema":{"type":"string"}}]}

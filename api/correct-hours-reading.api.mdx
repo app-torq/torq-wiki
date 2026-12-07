@@ -1,0 +1,73 @@
+---
+id: correct-hours-reading
+title: "Correct a reading"
+description: "API level 21. Changes the value or date of a reading from the initial value, a manual update or a completed reminder. Readings of a service entry or project are changed through that record (hour_meter.reading_linked). The current hours becomes the newest reading again; lowering it needs confirm_decrease, a large jump confirm_large_jump. A value below the reading before also needs confirm_decrease; that error carries previous_hours and previous_date. Changing only the note is not a correction. The first original value is kept."
+sidebar_label: "Correct a reading"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "patch api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Correct a reading"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"patch"}
+  path={"/hour-meters/{id}/readings/{reading_id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+API level 21. Changes the value or date of a reading from the initial value, a manual update or a completed reminder. Readings of a service entry or project are changed through that record (hour_meter.reading_linked). The current hours becomes the newest reading again; lowering it needs confirm_decrease, a large jump confirm_large_jump. A value below the reading before also needs confirm_decrease; that error carries previous_hours and previous_date. Changing only the note is not a correction. The first original value is kept.
+
+**Permission:** `vehicles.edit`  
+**Operation error codes:** `hour_meter.reading_linked`, `hour_meter.decrease_requires_confirmation`, `hour_meter.large_jump_requires_confirmation`, `validation.failed`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./correct-hours-reading.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./correct-hours-reading.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./correct-hours-reading.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      
