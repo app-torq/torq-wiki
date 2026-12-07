@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer"}},{"name":"exclude_service_log_id","in":"query","description":"Ignore this service entry when finding the latest, typically the one being edited. A positive integer; anything else answers validation.failed on exclude_service_log_id.","schema":{"type":"integer"}}]}

@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"ids":{"type":"array","description":"Every priority id once, most urgent first.","items":{"type":"integer"}}},"additionalProperties":false}}}}}

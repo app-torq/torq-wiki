@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["token","username","display_name","password"],"properties":{"token":{"type":"string"},"username":{"type":"string"},"display_name":{"type":"string"},"password":{"type":"string"}}}}}}}

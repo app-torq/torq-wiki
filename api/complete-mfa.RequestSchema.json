@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["challenge"],"properties":{"challenge":{"type":"string"},"code":{"type":"string"},"recovery_code":{"type":"string"},"passkey":{"type":"object","description":"The PublicKeyCredential from the browser as JSON.","additionalProperties":true}},"additionalProperties":false}}}}}

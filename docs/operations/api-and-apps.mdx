@@ -8,13 +8,16 @@ The torq web interface and any external scripts or integrations use the same JSO
 
 | Resource | Link |
 |---|---|
+| **API Reference** | [Interactive docs on this site](/api/torq-api) — rendered from the latest release's `openapi.yaml` |
+| **Automating torq** | [Scoped API tokens & recipes](/docs/notifications-and-apps/automating-torq) — Home Assistant, OBD-II, and scripts |
 | **OpenAPI 3.1 contract** | [`openapi.yaml`](https://github.com/app-torq/torq/blob/main/openapi.yaml) — attached to every release |
-| **API guide** | [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md) — authentication, error codes, units, and compatibility rules |
+| **Client developer guide** | [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md) — authentication, error codes, units, and compatibility rules |
 
 ## Signing in & managing devices
 
 - **Browsers** authenticate using the `torq_session` cookie.
-- **Scripts and apps** sign in with `"token": true` and send `Authorization: Bearer <token>`. Like browser sessions, tokens expire after `30 days` of inactivity.
+- **Automations and scripts** should create a [scoped API token](/docs/notifications-and-apps/automating-torq) (`torq_pat_...`) under **Settings → API tokens** with only the scopes (`readings:write`, `reminders:read`, `vehicles:read`) and vehicles they need.
+- **Full-access apps** sign in with `"token": true` and send `Authorization: Bearer <token>`. Like browser sessions, session tokens expire after `30 days` of inactivity.
 - `GET /api/v1/instance` returns pre-login instance metadata, including `api_version` for capability detection.
 
 Every user can view all active browser and API sessions under **Settings → Devices** (showing device name, last activity, and IP address) and sign out a single device or all other devices at once.
@@ -47,6 +50,7 @@ Within `/api/v1`, changes are strictly additive: existing fields, routes, and er
 | `19` | `v1.20.0` | [History as PDF](/docs/garage/history-pdf), by email and on public links |
 | `20` | `v1.21.0` | [Single sign-on](/docs/access-and-branding/single-sign-on) with OpenID Connect |
 | `21` | `v1.22.0` | [Correcting and deleting readings](/docs/garage/odometer-readings), `mark_reading_corrections`, notes on readings; [accessories in the history](/docs/garage/accessories#in-the-vehicle-history) with refunds and removal readings |
+| `28` | `v1.29.0` | [Scoped API tokens](/docs/notifications-and-apps/automating-torq) (`/me/api-tokens`, `apiToken` security scheme, `x-torq-token-scope`) |
 
 ## Units in the API
 

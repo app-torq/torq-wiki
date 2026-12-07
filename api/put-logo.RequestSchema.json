@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"multipart/form-data":{"schema":{"type":"object","required":["file"],"properties":{"file":{"type":"string","description":"PNG, JPEG or SVG; at most 512 KB.","contentMediaType":"application/octet-stream"}}}}}}}

@@ -1,0 +1,74 @@
+---
+id: create-reminders-from-plan
+title: "Create the missing reminders from the service plan (API level 22)"
+description: "Creates a reminder with the plan's intervals for each plan item whose category has no reminder on the vehicle yet. Reminders start today at the current readings; like any reminder, they count from the latest service entry of their category when there is one. The body is optional."
+sidebar_label: "Create the missing reminders from the service plan (API level 22)"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create the missing reminders from the service plan (API level 22)"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/vehicles/{id}/service-plan/reminders"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Creates a reminder with the plan's intervals for each plan item whose category has no reminder on the vehicle yet. Reminders start today at the current readings; like any reminder, they count from the latest service entry of their category when there is one. The body is optional.
+
+**Permission:** `reminders.write`  
+**Area visibility:** `reminders.view`  
+**Operation error codes:** `not_found`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./create-reminders-from-plan.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-reminders-from-plan.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-reminders-from-plan.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

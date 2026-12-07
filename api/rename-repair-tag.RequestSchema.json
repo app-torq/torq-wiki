@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string","description":"1–40 characters, no commas or double quotes; must not match another tag in any case."}},"additionalProperties":false}}}}}

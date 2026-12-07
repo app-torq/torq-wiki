@@ -1,0 +1,28 @@
+---
+slug: torq-v1-29-0
+title: "torq v1.29.0: Scoped API tokens, API reference, and automation guide"
+date: 2026-12-07T11:55:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.29.0 adds revocable, scoped API tokens for Home Assistant, OBD-II dongles, and scripts, alongside a full OpenAPI reference and automation guide on docs.torq-app.tech."
+---
+
+Distance-based and hour-based maintenance reminders are only as accurate as your odometer and hour meter readings. torq v1.29.0 introduces **scoped API tokens** so Home Assistant, OBD-II dongles, and scripts can push readings or check due reminders without a password, without disabling two-factor sign-in or single sign-on, and without granting full access to your garage.
+
+{/* truncate */}
+
+## Highlights
+
+- **Scoped API tokens (`Settings → API tokens`):** create named tokens with any combination of `readings:write`, `reminders:read`, and `vehicles:read`, scoped to all of your vehicles or a chosen subset, with optional expiration (`Never`, 30 days, 90 days, 1 year, or a custom date).
+- **One-time secret and audit visibility:** tokens (`torq_pat_...`) are shown once on creation with a one-click copy action, stored as SHA-256 digests only, record last-used time and IP address, and can be revoked at any time.
+- **Dynamic permission enforcement:** API tokens authenticate via `Authorization: Bearer torq_pat_...` (no session cookie or `X-Torq-Request` header needed) and always stay bounded by the owning user's current role permissions, vehicle access, account status, and MFA setup requirement.
+- **API Reference on docs.torq-app.tech:** browse every endpoint, parameter, schema, and required API token scope directly at [/api](/api/torq-api), indexed in local search with compact `HTTP`, `Curl`, `Python`, `Go`, and `JavaScript` examples.
+- **Automating torq guide:** step-by-step setup and ready-to-use `curl` and Home Assistant recipes for odometer readings, hour meter readings, and due reminders in [Automating torq](/docs/notifications-and-apps/automating-torq).
+
+## Upgrading
+
+This release adds one forward-only database migration (`00042_api_tokens.sql`), which runs automatically on start. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+Existing mobile app versions and session bearer tokens keep working without changes. API users find the additive level 28 changes in the [API Reference](/api/torq-api) and [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#scoped-api-tokens-api-level-28).
+
+Full release notes: [torq v1.29.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.29.0).

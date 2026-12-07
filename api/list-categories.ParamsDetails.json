@@ -1,0 +1,1 @@
+{"parameters":[{"name":"include_archived","in":"query","description":"Also list archived categories.","schema":{"type":"string","enum":["true","false"]}},{"name":"vehicle_type","in":"query","description":"car or motorcycle: only categories for all types and for this one. Omitted: every category.","schema":{"type":"string"}}]}

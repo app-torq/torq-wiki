@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"multipart/form-data":{"schema":{"type":"object","required":["file"],"properties":{"caption":{"type":"string"},"file":{"type":"string","description":"JPEG, PNG, WebP, HEIC, PDF or ZIP (ZIP since API level 25, stored as is, never extracted); at most max_upload_mb.","contentMediaType":"application/octet-stream"}}}}}}}

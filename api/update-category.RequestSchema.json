@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"custom_name":{"type":["string","null"]},"default_interval_km":{"type":["integer","null"]},"default_interval_months":{"type":["integer","null"]},"is_fluid":{"type":["boolean","null"]}},"additionalProperties":false,"title":"ServiceCategoryInput"}}}}}

@@ -1,0 +1,72 @@
+---
+id: preview-vehicle-import
+title: "Preview importing a batch of maintenance records into a vehicle"
+description: "Validates a strictly-metric batch of service logs, completed repairs, and accessories against the vehicle and detects likely duplicates without writing to the database. Requires write+view permissions on the vehicle for each non-empty section included. API level 26."
+sidebar_label: "Preview importing a batch of maintenance records into a vehicle"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Preview importing a batch of maintenance records into a vehicle"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/vehicles/{id}/import/preview"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Validates a strictly-metric batch of service logs, completed repairs, and accessories against the vehicle and detects likely duplicates without writing to the database. Requires write+view permissions on the vehicle for each non-empty section included. API level 26.
+
+**Operation error codes:** `auth.forbidden`, `demo.imports_locked`, `import.empty_batch`, `import.too_many_records`, `request.too_large`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./preview-vehicle-import.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./preview-vehicle-import.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./preview-vehicle-import.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

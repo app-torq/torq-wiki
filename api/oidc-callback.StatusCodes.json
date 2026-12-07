@@ -1,0 +1,1 @@
+{"responses":{"303":{"description":"Redirect into the web app.","headers":{"Location":{"schema":{"type":"string"}}}}}}

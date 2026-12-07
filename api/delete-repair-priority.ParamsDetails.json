@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer"}},{"name":"move_to","in":"query","description":"Move the priority's projects to this priority first; without it they lose their priority.","schema":{"type":"integer"}}]}

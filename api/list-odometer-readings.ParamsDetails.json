@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer"}},{"name":"from","in":"query","description":"Earliest date, YYYY-MM-DD.","schema":{"type":"string"}},{"name":"to","in":"query","description":"Latest date, YYYY-MM-DD.","schema":{"type":"string"}}]}

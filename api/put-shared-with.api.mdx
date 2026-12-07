@@ -1,0 +1,73 @@
+---
+id: put-shared-with
+title: "Share the vehicle with a user, or change the level"
+description: "API level 13. Gives the user named by their exact username (case-insensitive) view or edit access, or changes the level of a share the caller made before. Recipients are active users whose role sees only assigned vehicles. Every recipient that can't receive the vehicle (unknown, disabled, administrator, a role that sees all vehicles, the caller, or someone who holds the vehicle through another assignment) gets the same sharing.refused, so the answer doesn't reveal which accounts exist; repeated refusals answer auth.throttled. Vehicles the caller holds through someone else's share can't be shared on. What edit allows is still decided by the recipient's role."
+sidebar_label: "Share the vehicle with a user, or change the level"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "put api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Share the vehicle with a user, or change the level"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/vehicles/{id}/shared-with"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+API level 13. Gives the user named by their exact username (case-insensitive) view or edit access, or changes the level of a share the caller made before. Recipients are active users whose role sees only assigned vehicles. Every recipient that can't receive the vehicle (unknown, disabled, administrator, a role that sees all vehicles, the caller, or someone who holds the vehicle through another assignment) gets the same sharing.refused, so the answer doesn't reveal which accounts exist; repeated refusals answer auth.throttled. Vehicles the caller holds through someone else's share can't be shared on. What edit allows is still decided by the recipient's role.
+
+**Permission:** `vehicle_access.share`  
+**Operation error codes:** `sharing.refused`, `auth.throttled`, `validation.failed`, `demo.accounts_locked`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./put-shared-with.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./put-shared-with.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./put-shared-with.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

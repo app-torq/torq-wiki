@@ -1,0 +1,72 @@
+---
+id: get-attachment
+title: "Download an attachment"
+description: "Needs attachments.view (except for the vehicle photo) and the view permission of the record the file belongs to: service_logs.view, repairs.view or accessories.view. Otherwise 403 auth.forbidden. JPEG, PNG, WebP and PDF are served inline; HEIC/HEIF and ZIP archives always as a download (Content-Disposition: attachment)."
+sidebar_label: "Download an attachment"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Download an attachment"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/attachments/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Needs attachments.view (except for the vehicle photo) and the view permission of the record the file belongs to: service_logs.view, repairs.view or accessories.view. Otherwise 403 auth.forbidden. JPEG, PNG, WebP and PDF are served inline; HEIC/HEIF and ZIP archives always as a download (Content-Disposition: attachment).
+
+**Operation error codes:** `not_found`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./get-attachment.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./get-attachment.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./get-attachment.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

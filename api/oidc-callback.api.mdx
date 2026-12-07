@@ -1,0 +1,70 @@
+---
+id: oidc-callback
+title: "Where the single sign-on provider sends the browser back"
+description: "Register TORQ_BASE_URL + /api/v1/auth/oidc/callback at the provider. Always answers 303 into the web app: / after a sign-in (session cookie set), /settings/security?oidc=linked after linking, /?username=…&accepted=1 after an invitation. Failures go back to the page the flow started from with ?error= and one of auth.oidc_not_configured, auth.oidc_unavailable, auth.oidc_failed, auth.oidc_cancelled, auth.oidc_expired, auth.oidc_not_linked, auth.oidc_not_allowed (TORQ_OIDC_DEFAULT_ROLE=none and no mapped group), auth.oidc_already_linked, auth.throttled, auth.link_invalid, user.username_taken. API level 20."
+sidebar_label: "Where the single sign-on provider sends the browser back"
+hide_title: true
+hide_table_of_contents: true
+api: eJztWF9vG7kR/yoDPtxJ6WplxylQyPUFTuJc3abx1XYuLaJAO9qd1RLmkhuSK1k1BPTT9IP1kxRD7kqynGuDPvTpnrQiOcP5+5vhPAjTkEUvjb4sxEQYWeSvUak55nciEQW53MqGt8VEXNNCOk8Wbq+u/zJ7dX5zMftw/Q5+A2Ns5Hh5PMbWV2NmMc47HoAefEXQWLOUBdkUztUK1w5QuxVZBydHJyC1N+HUiuaATTOBMWDJFyE4udAjqWHgyDlpNOTG3EkCR36YwNiR91Iv3NhR3lrp1y/5+jMl9R0VHRP+I/UigfHL1pHVWNPZv/7xz+8wz6nxVJwd97dpkHopfTBHCm9RqtaSg4WBoEsnZYMLCh+lMitwHq2nAkpralhJX8FLstbYM0BdgNEEpgQ2TMqSzbTxs9zoUi5aS0Wyt9NqXKJUOFe0v1yiVI8P5qhzUgeLdN/IA4Z8VTTE4SoqZVZUwCA48uryzevZm4u35x/e3c6ur95dnGkWm8XXBmpsGipgYU3bDPcZobKExfrxFb6yxvudbLw5k3qJShYJsPnT3gczj3ekUzj/6RIULUnB86NUJOJ+5I39MmLvOCcmomnnSuYiEb2LxeTT50Q0aLEmT9aJyacHwRzFRDiPnkQiJMfrl5bsmgnzimoUkwfh1008ZaVeiM0m2RLmpvif6IKvv53wcyIsucZoR473T45O+OcwzwppKfdPEoPNUxEWQekH8c7kGEke/sOVm80mER4XbCdx3vqKtJeREL6D8zw3rfbicyLo3pPmHIsWvaO1mBx4IxFLVC3tvMIK1eQrw+CxIC/YMb4SE/EVMAg+tMveZa1V4VzAjsCp9/ANKxMNFNOdxd7TDRv5J1o/wadX1qwcWeigIoX3Ro9+vLgFS19act4BKmdAExXBqtGU8NfRLat4HQ9N4Djt/RkvF0nvbDbFrOMuNomYE1qyB8JV3jdPRLvp0MubO9IRK366urmFaCVlFlKDsd2aI982EUumIlBMxQS8bSmFi3uqGx85sA6Phe9USvsYZHmikCwuNvKWuT0V9vBwr9pbY2v0veYN+lmapk+Vyw1DBCdy1C+3hIyJUsNNB9Aw+mF3wMGgsVTKe9jyHX6ranDVFywHvkIPEcYZvHcCFJQrtARd9IbFkWMxYcCoxRJNVlZ6SsBSLTWn1IR3EnbDkiqZK4orw4CESjoPvQFZMV+R5FCLEQuoPMOal0tyKSOEkLo0wdLSqz54WEROIrIumu75755Y87YiuL64uQ3qmDKYKOFKSKocVcaxYTsBoUapPWkuCEHKN5d/A0sNSgveYn7H9rr0IB1DbwHz9T6aBAr+HySrzVwqCigz1VP97NljqEifPYMuvwKzQJjtJ0TWl2Zm60gXkD3JrAyMBlqSXfc5GX0oHWjjgXPVWPjDxfmbFM6bxsUa6iuykCtJ2rvQELD9Q3pkB/mR7S6PirGz0EHGyhgr/x50mcCrEN3w+3Dgh+wUXJtXO5gICKEN0L23uA282xi6sdJ2LcPJERTczrA0pvXBMixCjhrmBJaWhhuRlgMMsnFN485aLkvhvPWmjkDca8d0AaSYkTvIKweDbD8RsyHUqHHx+AJsZAx4l52C2SVLzBOpF2yaepsi2dMcyboIuODa5tjz8Qv4/B9vrt5H4yMUxnM0cu2EQfYwjdWQnfEwDRWVP6ciVP8YRbGbmYoEpqKUpAoXTqdputlssmECmqOD20XHYBciZatDsI4l31oNWWgvWo27KKUig8GLo+NhAlnnyrRGVRpbd1tHMZczThqrUWUw+O3R0fCRmTrVuIrB5ZtHV3LrVJpWR2Yvhqd9xG8DZ/907myZ1tI5qRezGEMxPOOOsXIh9ayWrkafV4HlyTDd+iOYcsRGdFlAHxdCOiyAayiXpcy5JUW9E39HHgt2BqEhcrCquJNbA5dikH4CWSzgWQJZTfWcZRugXof0ooI7bu7ThpyOGRa11NmOd0M26MU5z5UxSrZbBdwx3TlvW3vdBBZocUGjlSz26WKA5RXlnDOlsR1UsNAJnxv1uGc0OYYSvrdf4+8eVKQDnJvWp3D+aJ85MZag/t6DI9o+Q/Z9q+QdAULnOr7rFBCW0sm52l3XZ/yh6j3DEJ+lsXNZFKS37t2rXsFQHbvvHRToccv1a6Y2Wq13zctWLcNA00mXwscqoHjwHtStYzU9tE0oILnRBZSYe2OhlNb5JDI9DP/+9rrEUWhGtujKwBcfD6f8EbG5f811StclzgLVjN3Br5Inwe2IMhjsOv/j58O9SJoKRzQVj836C5HUG0xGT6AlZO9XwerbCrdH+1/88zP3tw4QrFEEhSHXh8ogN867hAsVuQTQe8yrmlE7gZ8v33ddQk7aETQKPQ2DuRSVHlhCU8K29Z9ABL9Y/bpikelWqWjj7pMzoG78OgFvPKqYH0cdOr82dYNezqWSfs0g/VH6SmrIuo46SyCvUC8okmFRSO5OgscnXN22RkmiNOE6Rp0I6NJxa2SWFDYssX8KVh80rbaZFinnlBv2Xu/wpH89xu1eDukd1IRa6kUKr7uSF4JULrSxtLMKraEwbPk7bVaRW4W6UASt5iUNy+goqXuiVWUcwV4vtYeajXFd9gaqSaz3cZ+tv7BmlXJdKE3aNWcZG4Bpt1F6ykEmu0dERHmeMXAsNXK2JZuvIeNGZiy189yZRdS30pHjTX5bhyzr+yBFGPop7mWLwu1lY9Lrxj7BBoOvJUefM49ahoI8vxdLQs8TixRu4jsLjOK+wFeoY5d3nB6nR1Dhktg7X5OzS+UXRy846Qm7Dg1dl6rhjd7FObe33dPoz5e3/GoquBaXkmy3xI1wY5yvUe8d/liRjYDMCKsoTnmM3o6JQgsXzT/vHnVfm0jx85D7X//rcOrX4dT/ZTjVPZs93ftxo1CGMUAYZDx0g49PgnmLJIxSRSK2w4/PieDXG594eJijow9WbTa8HMdGPBIppGMTF2JSonKUdEOYfqrVD18ED6B+4Ww3yPqWo/3sanf2M/+xkg/zlG2zN9z58YKz+d/14c7F
+sidebar_class_name: "get api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Where the single sign-on provider sends the browser back"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/auth/oidc/callback"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Register TORQ_BASE_URL + /api/v1/auth/oidc/callback at the provider. Always answers 303 into the web app: / after a sign-in (session cookie set), /settings/security?oidc=linked after linking, /?username=…&accepted=1 after an invitation. Failures go back to the page the flow started from with ?error= and one of auth.oidc_not_configured, auth.oidc_unavailable, auth.oidc_failed, auth.oidc_cancelled, auth.oidc_expired, auth.oidc_not_linked, auth.oidc_not_allowed (TORQ_OIDC_DEFAULT_ROLE=none and no mapped group), auth.oidc_already_linked, auth.throttled, auth.link_invalid, user.username_taken. API level 20.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./oidc-callback.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./oidc-callback.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./oidc-callback.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      
