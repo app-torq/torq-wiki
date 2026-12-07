@@ -10,7 +10,7 @@ description: "Keep your vehicle's odometer and distance-based reminders up to da
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Distance-based [reminders](/docs/garage/reminders) in torq are only as timely as your last odometer reading. Instead of typing the mileage in by hand, you can read it from your car's OBD-II port and push it to torq's REST API on a schedule — for example once a week. Every update automatically recalculates due reminders and fires webhooks or reminder emails when a threshold is crossed.
+Distance-based [reminders](/docs/garage/reminders) in torq are only as timely as your last odometer reading. Instead of typing the mileage in by hand, you can read it from your car's OBD-II port and push it to [torq's REST API](/api/torq-api) on a schedule — for example once a week. Every update automatically recalculates due reminders and fires webhooks or reminder emails when a threshold is crossed.
 
 {/* truncate */}
 
@@ -29,7 +29,7 @@ flowchart LR
 When you park at home, a Wi-Fi OBD-II dongle joins your network and publishes the latest odometer value over MQTT. A scheduled automation or cron job then posts the reading to torq once a week — skipping the call if the car hasn't moved.
 
 :::tip[Already have an odometer sensor in Home Assistant?]
-If Home Assistant already gets your car's mileage from a manufacturer connected-car integration or a GPS tracker, you don't need an OBD-II dongle at all — skip straight to [Set up a bearer token](#set-up-a-bearer-token) and use the Home Assistant automation below.
+If Home Assistant already gets your car's mileage from a manufacturer connected-car integration or a GPS tracker, you don't need an OBD-II dongle at all — skip straight to [Create a scoped API token](#create-a-scoped-api-token) and use the Home Assistant automation below.
 :::
 
 ## Before you buy a dongle: check your car
@@ -44,46 +44,33 @@ Not every car exposes its total odometer over OBD-II in the same way:
 Only leave an OBD-II adapter plugged in permanently if it supports automatic sleep and low-voltage battery cutoff (for example MeatPi WiCAN or OBDLink adapters). Cheap generic ELM327 dongles often stay powered with the ignition off and can drain a parked car's battery.
 :::
 
-## Set up a bearer token
+## Create a scoped API token
 
-Today, scripts authenticate against torq's [REST API](/docs/operations/api-and-apps) with a session bearer token obtained from `POST /api/v1/auth/login` (`"token": true`).
+Since `v1.29.0`, scripts and automations authenticate against torq's [REST API](/api/torq-api) using a [scoped API token](/docs/notifications-and-apps/automating-torq) created directly from your own account — no separate service user, no password in your config, no 30-day inactivity timeout, and no need to disable [two-factor sign-in](/docs/access-and-branding/two-factor-sign-in) or work around [single sign-on](/docs/access-and-branding/single-sign-on).
 
-To keep access narrow until dedicated API tokens arrive, create a restricted service account using [Roles and permissions](/docs/access-and-branding/roles-and-permissions):
+1. Open **Settings → API tokens** in torq and click **Create token**.
+2. Give the token a descriptive name (for example `OBD odometer sync`).
+3. Pick only the **scopes** your setup needs:
+   - **`readings:write`** — required to post new odometer readings ([`POST /vehicles/{id}/odometer`](/api/quick-update-odometer)).
+   - **`vehicles:read`** — optional; add this if your script reads the vehicle's current odometer first ([`GET /vehicles/{id}`](/api/get-vehicle)) or looks up vehicle IDs ([`GET /vehicles`](/api/list-vehicles)), as in the cron script below.
+4. Under **Vehicles**, choose **Selected vehicles** and pick only the vehicle(s) you want to sync.
+5. Optionally set an **Expiration** (`Never` by default, or 30 days, 90 days, 1 year, or a custom date).
+6. Copy the generated `torq_pat_...` secret immediately — **it is shown only once**.
+7. Find each vehicle's numeric ID from its URL in torq (`/vehicles/1` → `1`) or by calling [`GET /api/v1/vehicles`](/api/list-vehicles).
 
-1. Under **Settings → Roles**, create a custom role (for example **Odometer sync**) with:
-   - **Vehicle access:** *Assigned vehicles*
-   - **Per-vehicle permissions:** **Edit vehicles** (`vehicles.edit`) only
-   - **Sees:** optionally **See notes** if you want the sync to attach a note like `OBD-II sync`; untick everything else
-2. Under **Settings → Users**, create a dedicated user (for example `obd-sync`), assign it the new role, and grant **Edit** access only to the vehicle(s) you want to sync.
-3. Find each vehicle's numeric ID from its URL in torq (`/vehicles/1` → `1`) or by calling `GET /api/v1/vehicles`.
-4. Sign in once to mint a bearer token:
-
-```bash
-curl -s -X POST https://torq.example/api/v1/auth/login \
-  -H 'Content-Type: application/json' \
-  -H 'X-Torq-Request: 1' \
-  -d '{"username": "obd-sync", "password": "your-password", "token": true, "device_name": "OBD odometer sync"}'
-```
-
-Copy the `token` value from the response. Your automation only needs this token — you do not need to store the password in your script or Home Assistant config. The token shows up under **Settings → Devices**, where you can revoke it at any time.
-
-:::note[Session expiry, 2FA and SSO]
-- **30-day inactivity timeout:** Bearer tokens expire after `30 days` without use, and every API request extends the window by another 30 days. A weekly check keeps the token alive automatically.
-- **CSRF header:** `X-Torq-Request: 1` is required on `POST /api/v1/auth/login` (before you have a token), not on requests carrying `Authorization: Bearer <token>`.
-- **Two-factor sign-in and SSO:** If [two-factor sign-in](/docs/access-and-branding/two-factor-sign-in) is enabled on the account, complete the challenge once via `POST /api/v1/auth/mfa` when minting the token (or keep MFA off on the dedicated sync role). If your instance uses [single sign-on](/docs/access-and-branding/single-sign-on) with local sign-in restricted to administrators, non-admin password login is disabled.
-:::
-
-:::info[Planned: scoped API tokens]
-Dedicated, scoped API tokens are planned for torq ([issue #105](https://github.com/app-torq/torq/issues/105)). Once implemented, this setup will be much cleaner: instead of creating a separate service user, managing a sliding session, and granting full `vehicles.edit` rights, you will be able to mint a long-lived token directly from your account scoped strictly to recording odometer readings on specific vehicles — and revoke or rotate it independently.
+:::note[Permissions, expiry and revocation]
+- **Least privilege:** A scoped API token can never exceed your account's permissions. Your role needs **Edit vehicles** (`vehicles.edit`) on the target vehicle, plus **See notes** (`notes.view`) if you want the sync to store a note like `OBD-II sync`.
+- **No inactivity timeout:** Unlike browser or app login sessions, scoped API tokens stay valid even if the car sits parked for months, until you revoke them under **Settings → API tokens** or their optional expiration date passes.
+- **No CSRF header needed:** Requests carrying `Authorization: Bearer torq_pat_...` do not need a session cookie or the `X-Torq-Request` header.
 :::
 
 ## The API call
 
-To record a reading, send `POST /api/v1/vehicles/{id}/odometer`:
+To record a reading, send [`POST /api/v1/vehicles/{id}/odometer`](/api/quick-update-odometer) (see the [API Reference](/api/torq-api) for full request/response schemas and error codes):
 
 ```bash
 curl -s -X POST https://torq.example/api/v1/vehicles/1/odometer \
-  -H 'Authorization: Bearer <your token>' \
+  -H 'Authorization: Bearer torq_pat_...' \
   -H 'Content-Type: application/json' \
   -d '{"odometer_km": 142850, "note": "OBD-II sync"}'
 ```
@@ -100,12 +87,12 @@ A few rules to keep in mind when automating this endpoint:
 <Tabs>
   <TabItem value="ha" label="Home Assistant (WiCAN / MQTT)" default>
 
-This assumes your OBD-II dongle (such as a MeatPi WiCAN with MQTT Home Assistant Discovery) or a connected-car integration exposes `sensor.car_odometer` in kilometers.
+This assumes your OBD-II dongle (such as a MeatPi WiCAN with MQTT Home Assistant Discovery) or a connected-car integration exposes `sensor.car_odometer` in kilometers. The Home Assistant setup only needs a token with the `readings:write` scope.
 
-1. Store your bearer token in `secrets.yaml`:
+1. Store your scoped API token in `secrets.yaml`:
 
 ```yaml title="secrets.yaml"
-torq_auth_header: "Bearer <your token>"
+torq_auth_header: "Bearer torq_pat_..."
 ```
 
 2. Add a `rest_command` and an `input_number` helper (to track the last value sent) in `configuration.yaml`, then reload configuration or restart Home Assistant:
@@ -166,23 +153,19 @@ mode: single
 
 If your sensor reports miles instead of kilometers, replace `float | round(0)` with `float * 1.60934 | round(0)` in both the condition and the actions.
 
-:::tip[Keep the token alive when the car sits parked]
-If the car doesn't move for more than 30 days, the `cur > last` condition skips the `POST` and the session token will eventually time out. Until [scoped API tokens (#105)](https://github.com/app-torq/torq/issues/105) land, either remove the `input_number` check in favour of a weekly `GET /api/v1/vehicles/1` check, or run a lightweight weekly `GET /api/v1/auth/me` keepalive.
-:::
-
   </TabItem>
   <TabItem value="cron" label="Cron + shell script (MQTT)">
 
 If you run an MQTT broker without Home Assistant (for example Mosquitto receiving retained messages from a WiCAN dongle), a small shell script on a cron schedule needs only `curl`, `jq` and `mosquitto_sub`.
 
-Because the script queries `GET /api/v1/vehicles/{id}` on every run, it needs no local state file to skip unchanged readings — and it automatically refreshes the bearer token's 30-day inactivity window even when the car hasn't moved.
+Because the script queries [`GET /api/v1/vehicles/{id}`](/api/get-vehicle) on every run, it needs no local state file to skip unchanged readings. Grant the token both `vehicles:read` and `readings:write` scopes.
 
 ```bash title="torq-odometer-sync.sh"
 #!/usr/bin/env bash
 set -euo pipefail
 
 TORQ_URL="https://torq.example"
-TORQ_TOKEN="<your token>"
+TORQ_TOKEN="torq_pat_..."
 VEHICLE_ID=1
 MQTT_HOST="192.168.1.10"
 MQTT_TOPIC="wican/your-device/autopid/odometer"
@@ -191,7 +174,7 @@ MQTT_TOPIC="wican/your-device/autopid/odometer"
 raw=$(mosquitto_sub -h "$MQTT_HOST" -t "$MQTT_TOPIC" -C 1 -W 5)
 new_km=$(jq -rn --arg v "$raw" '($v | tonumber) | round')
 
-# Fetch the vehicle's current odometer from torq (also refreshes the session token).
+# Fetch the vehicle's current odometer from torq.
 current_km=$(
   curl -fsS -H "Authorization: Bearer $TORQ_TOKEN" \
     "$TORQ_URL/api/v1/vehicles/$VEHICLE_ID" \
