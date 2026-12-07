@@ -1,0 +1,30 @@
+---
+slug: torq-v1-28-0
+title: "torq v1.28.0: Tyre and wheel sets, tread depth, and service item axles"
+date: 2026-12-07T10:30:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.28.0 adds first-class tyre and wheel sets with seasonal swap history, distance tracking, DOT age, and per-wheel tread depth measurements, plus front/rear axle selection on tyre and brake service items."
+---
+
+Swapping summer and winter wheels, keeping an eye on tread wear, and checking tyre age from a DOT code are recurring workbench jobs that never quite fit into accessories. torq v1.28.0 adds a dedicated **Tyres** tab per vehicle alongside front/rear axle selection on **Tires** and **Brake Pads/Rotors** service entries.
+
+{/* truncate */}
+
+## Highlights
+
+- **Tyre and wheel sets per vehicle:** track summer, winter, all-season, and other sets with brand, model, wheel/rim details, single or staggered front/rear tyre sizes and `WWYY` DOT codes, storage location, optional purchase date and cost, and retirement status.
+- **Seasonal swaps and distance driven:** mount a set in one step to automatically unmount the previous set at the same date and reading, review full swap history on the **Tyres** and **History** tabs, and see total distance driven on each set across seasons.
+- **Per-wheel tread depth and DOT age cues:** log dated tread depth readings (FL/FR/RL/RR for cars; Front/Rear for motorcycles) in `mm` or `in`, with informational workbench badges for low tread and ageing DOT codes.
+- **Front/rear axle on tyre and brake service items:** **Tires** and **Brake Pads/Rotors** service log items now default to **Front & rear**, support **Front** or **Rear** only, and include a one-click **Split front / rear** action to log different front and rear parts and costs in one entry.
+- **Permissions, reports, exports, and public links:** governed by `tyres.view`, `tyres.write`, and `tyres.delete` (backfilled for roles with accessory permissions), included in cost reports, JSON/CSV/PDF exports, and optionally on public share links (without costs or notes).
+
+See the [Tyre and wheel sets guide](/docs/garage/tyre-and-wheel-sets) for the full walkthrough.
+
+## Upgrading
+
+This release adds two forward-only database migrations (`00040_tyre_sets.sql` and `00041_service_item_axle.sql`), which run automatically on start. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+Existing mobile app versions keep working without changes. API users find the additive level 27 changes in the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#tyre-and-wheel-sets--service-item-axle-api-level-27).
+
+Full release notes: [torq v1.28.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.28.0).

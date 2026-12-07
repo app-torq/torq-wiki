@@ -30,6 +30,7 @@ const sidebars: SidebarsConfig = {
         'garage/service-plan',
         'garage/filling-in-service-entries',
         'garage/accessories',
+        'garage/tyre-and-wheel-sets',
         'garage/history-pdf',
         'garage/importing-data',
       ],

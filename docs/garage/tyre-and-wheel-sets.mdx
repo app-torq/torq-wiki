@@ -1,0 +1,46 @@
+---
+title: Tyre and wheel sets
+description: Track summer, winter, and all-season tyre sets, seasonal swaps, distance driven, DOT age, and per-wheel tread depth.
+---
+
+Swapping summer and winter wheels is a twice-a-year workbench job in many regions, and a tyre's remaining tread depth and production age decide when it is time to replace a set. Each vehicle has its own **Tyres** tab to keep track of every set you own.
+
+## Managing tyre sets
+
+A tyre set belongs to one vehicle and stores:
+
+- **Name and season** — Summer, Winter, All-season, or Other (e.g. track or off-road).
+- **Brand, model, and wheel/rim details** — e.g. alloy or steel wheels, rim size, finish.
+- **Tyre size and DOT code (`WWYY`)** — either one size and DOT code for all four wheels, or separate **Front** and **Rear** values for staggered cars and motorcycles. torq calculates the approximate tyre age from the 4-digit `WWYY` production week/year and highlights ageing tyres (caution at 6+ years, old at 10+ years) as an informational workbench cue.
+- **Storage location** — where the set sits when off the vehicle (garage rack, basement, tyre hotel).
+- **Purchase date and cost** — optional; counted in vehicle cost reports and hidden from roles without cost visibility.
+- **Retired** — marks a worn-out or sold set as retired while keeping its swap and tread history intact. A currently mounted set must be unmounted before retiring, and retired sets cannot be mounted until unretired.
+
+## Seasonal swaps and distance driven
+
+Click **Mount** on any stored set to swap it onto the vehicle with a date, odometer or hour-meter reading, and optional notes (such as a rotation pattern or lug torque check). Whatever set was previously mounted is automatically unmounted at the same date and reading.
+
+You can also **Unmount** the currently mounted set without mounting another (for example when a vehicle is stored on jack stands).
+
+- **Mounted status** is derived directly from the swap history, so editing or deleting a swap keeps the active set accurate.
+- **Distance driven** sums every completed mounted stint plus the current stint up to the vehicle's current odometer reading.
+- Every swap appears in the vehicle's **History** tab alongside services, repair projects, and accessories.
+
+## Tread depth over time
+
+Log dated tread depth measurements against any set with an optional odometer or hour-meter reading:
+
+- **Cars** record **Front-left (FL)**, **Front-right (FR)**, **Rear-left (RL)**, and **Rear-right (RR)** — any subset can be filled.
+- **Motorcycles** record **Front** and **Rear**.
+- Values are stored in millimetres (`mm`) and converted at the edge if your length preference is inches (`in`).
+- Each set highlights its latest minimum tread depth with informational DIY cues (low below 4.0 mm for winter sets or 3.0 mm for other seasons; critical below 1.6 mm).
+
+## Front & rear axle in the Service Logbook
+
+When logging a **Tires** or **Brake Pads/Rotors** entry in the Service Logbook, an **Axle** selector defaults to **Front & rear**. Switch it to **Front** or **Rear** for single-axle work, or click **Split front / rear** to log different tyres, pads, part numbers, and costs for the front and rear axles in the same service entry.
+
+## Permissions, exports, and public links
+
+- **Role permissions:** `tyres.view`, `tyres.write`, and `tyres.delete` control access to the **Tyres** tab and tyre swaps in History. Existing roles that already had accessory permissions receive the matching tyre permissions automatically.
+- **Exports:** Vehicle JSON, CSV, and PDF exports include tyre sets (with latest tread depth and DOT) and swap history.
+- **Public vehicle links:** Enable **Tyre sets** in a vehicle's share settings to include sets and swaps on the public link. Purchase costs and notes are never exposed on public links.
