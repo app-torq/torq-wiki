@@ -4,21 +4,23 @@ sidebar_label: Deployment
 description: "Deploy torq on a small Linux VPS with Docker Compose, HTTPS through Cloudflare Tunnel without open web ports, GitHub Actions rollouts and quick rollbacks."
 ---
 
-The main torq repository includes a complete setup for running torq on a small Linux VPS with automatic deployments on every push, HTTPS via Cloudflare Tunnel, and zero open web ports. This page summarizes the setup from [`docs/deployment.md`](https://github.com/app-torq/torq/blob/main/docs/deployment.md).
+The main torq repository includes a complete setup for running torq on a small Linux VPS with automatic deployments of every published release, HTTPS via Cloudflare Tunnel, and zero open web ports. This page summarizes the setup from [`docs/deployment.md`](https://github.com/app-torq/torq/blob/main/docs/deployment.md).
 
 ## Architecture & pipeline
 
 ```mermaid
 flowchart LR
-    A["git push"] --> B["GitHub Actions\n(lint, tests, e2e)"]
-    B --> C["Publish multi-arch\nghcr.io/<owner>/torq"]
+    A["Merge Release PR"] --> B["Build & attest\n:version (approved)"]
+    B --> C["Publish release\n:version → :latest"]
     C --> D["SSH to VPS\ndocker compose pull && up -d"]
     E["Browser"] --> F["https://torq.example.com"]
     F --> G["Cloudflare Tunnel\n(cloudflared on VPS)"]
     G --> D
 ```
 
-Images report their version from `git describe` (for example `v1.12.0-2-gabc1234` for commits after a release). A release tag (`v1.12.0`) runs the same checks and updates `:latest` and `:1.12.0`. Release candidates (`v1.11.0-rc.1`) publish `:preview` without touching `:latest`.
+Pushes to `main` only run the checks (lint, tests, container, end-to-end) and keep a Release PR up to date. Merging the Release PR creates a draft release and, after approval in the `release` environment, builds the multi-arch image once from that commit, with a build provenance attestation, as `:<version>` (for example `:1.30.0`) and `:sha-<commit>`. Publishing the release promotes that exact image to `:latest` and deploys it. Release candidates (`v1.31.0-rc.1`) publish `:<version>` and `:preview` without touching `:latest` and without a deployment.
+
+Verify an image before running it with `gh attestation verify oci://ghcr.io/app-torq/torq:<version> --owner app-torq`.
 
 ## Components
 
@@ -27,7 +29,7 @@ Images report their version from `git describe` (for example `v1.12.0-2-gabc1234
 | **Server** | Any small Linux VPS with Docker (e.g. Hetzner Cloud CAX11 ARM, ~€4/month, Ubuntu 24.04). Only inbound TCP `22` (SSH) is needed; ports `80` and `443` stay closed. |
 | **HTTPS & domain** | A Cloudflare Tunnel (`cloudflared`) connects outward from the VPS to Cloudflare — no open web ports and no TLS certificates to manage. Optionally add **Cloudflare Zero Trust → Access** for an extra email OTP gate. |
 | **Stack** | [`deploy/docker-compose.yml`](https://github.com/app-torq/torq/blob/main/deploy/docker-compose.yml) runs `torq` and `cloudflared`; settings live in `/opt/torq/torq.env` from [`deploy/env.example`](https://github.com/app-torq/torq/blob/main/deploy/env.example). |
-| **CI/CD** | GitHub Actions runs the deploy job when the repository variable `DEPLOY_HOST` is set, using `DEPLOY_USER`, `DEPLOY_SSH_KEY`, and `DEPLOY_KNOWN_HOSTS`. |
+| **CI/CD** | Publishing a release runs the deploy job when the repository variable `DEPLOY_HOST` is set, using `DEPLOY_USER`, `DEPLOY_SSH_KEY`, and `DEPLOY_KNOWN_HOSTS`. Image builds wait for approval in the `release` environment, deployments optionally in `production`. |
 
 ## Setup summary
 
@@ -36,7 +38,7 @@ Images report their version from `git describe` (for example `v1.12.0-2-gabc1234
 3. **Create a Cloudflare Tunnel:** In Cloudflare **Zero Trust → Networks → Tunnels**, create a `cloudflared` tunnel, copy its token, and point your public hostname (e.g. `torq.example.com`) to HTTP `torq:8080`.
 4. **Configure `/opt/torq/torq.env`:** Copy `deploy/env.example` to `/opt/torq/torq.env` (`chmod 600`) and set `TORQ_BASE_URL`, `TZ`, and your tunnel token.
 5. **Connect GitHub Actions:** Set repository variable `DEPLOY_HOST` (and optionally `DEPLOY_USER`) plus secrets `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS` under **Settings → Secrets and variables → Actions**.
-6. **First start:** Push to `main` (or trigger the workflow). Once healthy, open `https://torq.example.com` and create the administrator account immediately.
+6. **First start:** Merge a Release PR, approve the build, and publish the release (details in [`docs/deployment.md`](https://github.com/app-torq/torq/blob/main/docs/deployment.md#6-releasing)). Once healthy, open `https://torq.example.com` and create the administrator account immediately.
 
 ## Day-to-day operations & rollbacks
 
@@ -48,11 +50,11 @@ docker compose logs -f torq       # application logs
 docker compose restart torq
 ```
 
-Every image is tagged with its commit SHA, so rolling back takes one command:
+Every release image is tagged with its version and its commit, so rolling back takes one command:
 
 ```bash
 cd /opt/torq
-echo "TORQ_IMAGE=ghcr.io/<owner>/torq:sha-<commit>" > .env
+echo "TORQ_IMAGE=ghcr.io/<owner>/torq:<version>" > .env   # or :sha-<commit>
 docker compose up -d
 ```
 

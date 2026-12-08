@@ -22,7 +22,7 @@ docker run -d --name torq --restart unless-stopped \
   ghcr.io/app-torq/torq:latest
 ```
 
-Images are published for `linux/amd64` and `linux/arm64` (including Raspberry Pi 4/5 and ARM cloud servers). Every image is also tagged with its commit (`ghcr.io/app-torq/torq:sha-<commit>`) and release version (`ghcr.io/app-torq/torq:v1.18.0`), so you can pin a specific version if you prefer.
+Images are published for `linux/amd64` and `linux/arm64` (including Raspberry Pi 4/5 and ARM cloud servers). Every release image is also tagged with its version (`ghcr.io/app-torq/torq:1.30.0`, without a `v`) and its commit (`ghcr.io/app-torq/torq:sha-<commit>`), so you can pin a specific version if you prefer. `:latest` moves only when a release is published; release candidates are published as `:preview`.
 
   </TabItem>
   <TabItem value="compose" label="Docker Compose (Prebuilt)">
