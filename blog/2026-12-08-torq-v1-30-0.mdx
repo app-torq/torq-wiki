@@ -1,0 +1,27 @@
+---
+slug: torq-v1-30-0
+title: "torq v1.30.0: New button and accessories across the garage"
+date: 2026-12-08T12:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.30.0 adds a New button to the menu for starting a service entry, project, accessory or vehicle in one tap, and an Accessories page that lists the accessories of every vehicle."
+---
+
+Logging work from the phone in the garage should take as few taps as possible. torq v1.30.0 adds a **New** button to the menu and gives **accessories** their own place in the main navigation, next to the Service Logbook and Self-Repair Projects.
+
+{/* truncate */}
+
+## Highlights
+
+- **New button:** in the sidebar and at the top of the menu on phones, start a **service entry**, **project**, **accessory** or **vehicle** in one tap. If more than one vehicle fits, you pick it next; with just one, the form opens right away. See [The New button](/docs/garage/search#the-new-button).
+- **Accessories across the garage:** the new **Accessories** page lists the accessories of every vehicle you can see, with the vehicle on each entry, fitted and removed items, the total cost, and a vehicle filter. See [All accessories in one place](/docs/garage/accessories#all-accessories-in-one-place).
+
+## Upgrading
+
+This release has no database migration. As always, [take a backup](/docs/operations/data-and-backups) before upgrading.
+
+The container tag `:latest` now moves only when a release is published, not with every change on the main branch. If you pin a version tag such as `:1.30.0`, nothing changes for you.
+
+Existing mobile app versions keep working without changes. API users find the additive level 29 change, `GET /accessories`, in the [API Reference](/api/torq-api) and [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#accessories-across-the-garage-api-level-29).
+
+Full release notes: [torq v1.30.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.30.0).

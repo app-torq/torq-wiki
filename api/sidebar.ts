@@ -922,6 +922,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "list-all-accessories",
+          label: "List accessories across the garage",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "get-accessory",
           label: "Get an accessory",
           className: "api-method get",
