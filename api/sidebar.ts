@@ -206,6 +206,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "claim-device-link",
+          label: "Sign the app in with a pairing code",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "start-oidc",
           label: "Start a sign-in, link or invitation acceptance through the single sign-on provider",
           className: "api-method post",
@@ -293,6 +299,12 @@ const sidebar: SidebarsConfig = {
           id: "revoke-other-sessions",
           label: "Sign out all your other sessions",
           className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "mint-device-link",
+          label: "Create a code that pairs the mobile app",
+          className: "api-method post",
         },
         {
           type: "doc",
@@ -948,6 +960,12 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "upload-accessory-attachment",
           label: "Attach a photo or PDF to an accessory",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "upload-tyre-set-attachment",
+          label: "Attach a photo or PDF to a tyre and wheel set",
           className: "api-method post",
         },
         {
