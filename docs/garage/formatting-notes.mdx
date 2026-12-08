@@ -1,0 +1,69 @@
+---
+title: "Formatting Notes with Markdown"
+sidebar_label: Formatting notes (Markdown)
+description: "Turn on basic Markdown for notes, symptoms, procedures and work log entries: bold, italic, strikethrough, lists and code."
+---
+
+*Available since `v1.32.0`. Off unless the server's operator turns it on.*
+
+A procedure with numbered steps, a symptom with the one detail that matters in bold, the exact torque sequence in a code block: longer write-ups read better with a little formatting. torq can show notes and long text fields with basic Markdown.
+
+## Turning it on
+
+Markdown is a server setting, so it applies to everyone on that torq server. The operator sets [`TORQ_MARKDOWN=true`](/docs/getting-started/configuration#server) and restarts torq.
+
+Your text is always saved exactly as you type it. If Markdown is turned off again, the same text shows as plain text, with the `**` and `-` you typed. Nothing is converted either way.
+
+While it is on, the text boxes of these fields show a short hint with what you can use.
+
+## Where it applies
+
+- Service entry notes
+- A project's **Symptom**, **Root cause** and **Procedure**
+- Work log entries
+- Accessory notes
+- Tyre set, swap and tread measurement notes
+- The printable history (**Export & print**)
+
+Titles, names, part numbers, captions and the spec sheet stay plain text. The PDF, CSV and JSON exports keep the text as typed.
+
+## What you can use
+
+| You type | You get |
+|---|---|
+| `**bold**` or `__bold__` | **bold** |
+| `*italic*` or `_italic_` | *italic* |
+| `~~strikethrough~~` | ~~strikethrough~~ |
+| `` `inline code` `` | `inline code` |
+
+Underscores only format at word boundaries, so part numbers and names like `brake_fluid_dot4` stay as they are.
+
+Lists start with `-`, `*` or `+` (bulleted) or `1.` / `1)` (numbered). A numbered list keeps its first number, and indenting a line by two spaces nests it one level:
+
+```text
+1. Loosen the wheel nuts
+2. Lift the car and remove the wheel
+   - check the pads while it's off
+3. Torque the nuts to 120 Nm in a star pattern
+```
+
+Code blocks start and end with three backticks; everything between them is shown exactly as typed, in a fixed-width font:
+
+````text
+```
+P0301 Cylinder 1 misfire detected
+P0302 Cylinder 2 misfire detected
+```
+````
+
+Single line breaks stay line breaks, as they always have, and a blank line starts a new paragraph.
+
+To show a marker as typed, put a backslash in front of it: `\*not italic\*`, or `12\. May` at the start of a line so it doesn't become a numbered list.
+
+## Not supported
+
+Headings, links, images, tables, quotes and HTML are shown exactly as typed. HTML is never run, so `<script>` in a note is just text.
+
+## Phone app and API
+
+The API always returns the text as typed. Its `instance.markdown` field tells apps whether the server has Markdown turned on, so the [torq mobile app](/docs/mobile/overview) can render it in a later version. See [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#markdown-in-text-fields-api-level-31).

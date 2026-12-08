@@ -1,0 +1,62 @@
+---
+id: mint-device-link
+title: "Create a code that pairs the mobile app"
+description: "API level 30. Returns a single-use code valid for 2 minutes and the torq://pair URL to show as a QR code; the app claims it with POST /auth/device-link/claim. Creating a code makes your previous one invalid; ending the session that created it (sign-out or revocation) does too. No request body."
+sidebar_label: "Create a code that pairs the mobile app"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a code that pairs the mobile app"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/me/device-link"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+API level 30. Returns a single-use code valid for 2 minutes and the torq://pair URL to show as a QR code; the app claims it with POST /auth/device-link/claim. Creating a code makes your previous one invalid; ending the session that created it (sign-out or revocation) does too. No request body.
+
+**Operation error codes:** `demo.accounts_locked`
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./mint-device-link.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./mint-device-link.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

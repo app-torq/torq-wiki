@@ -1,0 +1,27 @@
+---
+slug: torq-v1-32-0
+title: "torq v1.32.0: Tyre invoices, wheel costs and Markdown notes"
+date: 2026-12-09T12:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.32.0 keeps tyre and rim invoices on the tyre set, records tyres and wheels costs separately, links a swap to the service entry it was done in, and can show notes with basic Markdown."
+---
+
+Where does the invoice for a new set of rims go? torq v1.32.0 answers that on the tyre set itself, splits the tyres cost from the wheels cost, and links a seasonal swap to the service entry that holds the fitting bill. Operators can also turn on basic Markdown for notes, symptoms and procedures.
+
+{/* truncate */}
+
+## Highlights
+
+- **Invoices and photos on tyre sets:** attach the tyre and rim invoices or a photo of the DOT stamp to a set, like on accessories. See [Tyre and wheel sets](/docs/garage/tyre-and-wheel-sets#managing-tyre-sets).
+- **Tyres and wheels costs:** a set records the tyres cost and the wheels / rims cost separately and shows the total; both count in the cost report. A set's earlier purchase cost now shows as its tyres cost, unchanged.
+- **Swaps linked to service entries:** when a workshop fits your wheels, log the fitting as a **Tires** service entry and pick it when you record the swap. The cost and invoice stay in the Service Logbook, logged once. See [What goes where](/docs/garage/tyre-and-wheel-sets#what-goes-where).
+- **Markdown in notes (opt-in):** with `TORQ_MARKDOWN=true`, notes, symptoms, procedures and work log entries show **bold**, *italic*, ~~strikethrough~~, lists and code. Text is stored as typed, so turning it off shows the plain text again. See [Formatting notes with Markdown](/docs/garage/formatting-notes).
+
+## Upgrading
+
+This release has one database migration, which runs automatically on start. As always, [take a backup](/docs/operations/data-and-backups) first, for example with `docker exec torq /torq backup`.
+
+Markdown is off until you set `TORQ_MARKDOWN=true`. Existing mobile app versions keep working without changes. API users find the additive level 31 changes in the [API Reference](/api/torq-api) and [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#tyre-set-files-wheels-cost-and-swap-service-entries-api-level-31).
+
+Full release notes: [torq v1.32.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.32.0).
