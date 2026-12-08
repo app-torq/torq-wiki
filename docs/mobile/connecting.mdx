@@ -17,11 +17,27 @@ When you open torq mobile for the first time, enter the address of your torq ser
 - **Public domains** must use **HTTPS** with a trusted certificate (for example Let's Encrypt via Caddy, Nginx, or Traefik). Self-signed certificates are not supported.
 - **Local-network addresses** (RFC 1918 IPs such as `192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`, Tailscale `100.64.x.x`, `.local`, `.lan`, `.fritz.box`, `localhost`) are allowed over **HTTP** so self-hosters on a home LAN or VPN can connect without TLS setup.
 
+## Pairing by QR code
+
+*Needs torq `v1.31.0` or newer on the server.*
+
+Instead of typing the server address and your password on the phone, pair the app from the web app:
+
+1. In the browser, open **Settings → Devices** and click **Pair mobile app**. A QR code appears.
+2. In torq mobile, choose **Scan QR code** on the Connect or Sign-in screen and point the camera at it.
+
+The phone is then signed in as you, the same way as the browser session that showed the code: a single sign-on session stays single sign-on, and no second factor is asked again. It shows up in **Settings → Devices** under the phone's name and can be signed out there.
+
+- A code works **once** and for **2 minutes**. **New code** replaces it, and signing out the browser session ends a code that hasn't been used.
+- The QR code carries `TORQ_BASE_URL`, or the address the browser used when it isn't set. If that is `localhost`, the phone can't reach it: open torq by its network address (its IP address or host name) and pair again, or set `TORQ_BASE_URL`.
+- Pairing isn't available in the public demo.
+
 ## Signing in
 
 Sign in with your torq username and password. The app requests a dedicated bearer token (`token: true`) and sends your device model name (for example `Pixel 8`) so the phone appears clearly in your server's **Settings → Devices** list, where you can revoke it anytime.
 
 - **Token storage:** stored in Android Keystore (or iOS Keychain `WHEN_UNLOCKED_THIS_DEVICE_ONLY`), never in plain storage or logs.
+- **Passkeys:** with torq `v1.31.0` or newer on the server, a torq mobile version with passkey support can sign in with a passkey; see [Passkeys in the Android app](/docs/access-and-branding/two-factor-sign-in#passkeys-in-the-android-app).
 - **Two-factor authentication (MFA):** if your account uses an authenticator app, torq mobile prompts for your 6-digit TOTP code or a single-use recovery code.
 - **Mandatory MFA setup:** if your server or role requires MFA and you haven't set it up yet (`auth.mfa_setup_required`), the app directs you to open your torq web app to enroll a second factor, then tap **I've set it up — check again**.
 - **First-boot setup:** if your torq server has no users yet, torq mobile lets you create the initial administrator account directly from the app.

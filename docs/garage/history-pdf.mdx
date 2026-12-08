@@ -17,10 +17,13 @@ torq creates a vehicle's service history as a PDF itself: the same document on e
 The PDF is an A4 document with:
 
 - your [shop name, logo and contact details](/docs/access-and-branding/shop-name-and-logo) at the top (or *torq* without a name),
-- the vehicle profile and key specifications,
+- the vehicle profile and key specifications, with the spec sheet as one entry per row and its name in bold,
+- the service plan as a table (service, interval, note) with the short interval, e.g. *15,000 km / 24 months*,
 - the service history, completed repairs (including their [work log](/docs/projects-and-sharing/work-log) and total time logged) and accessories, newest first,
 - the names of attached files (photos and receipts themselves stay in torq, which keeps the file small),
 - the vehicle and *Page X of Y* at the bottom of every page.
+
+A service entry's additional costs (**Other costs**, with their description) are listed under its items, so the entry's total adds up. Like all costs, they only appear when **Include costs** is ticked. The printable view in the browser has the same layout (since `v1.31.0`).
 
 Labels, dates, numbers, currency and units follow **your** preferences, exactly as the app shows them; distances use the vehicle's own odometer unit (km or mi). The text can be searched and copied.
 

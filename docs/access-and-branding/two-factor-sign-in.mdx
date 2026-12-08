@@ -62,6 +62,19 @@ A passkey on a hardware security key without user verification (PIN/biometrics) 
   </TabItem>
 </Tabs>
 
+## Passkeys in the Android app
+
+*Available since `v1.31.0`.*
+
+The [torq Android app](/docs/mobile/overview) can sign in with a passkey and add new ones, the same passkeys you use in the browser. It needs:
+
+- `TORQ_BASE_URL` set to the server's `https://` address,
+- a torq mobile version with passkey support.
+
+Before Android offers a server's passkeys to an app, it checks `https://<host>/.well-known/assetlinks.json`, which torq serves on its own. Behind a reverse proxy that serves torq under a sub-path (`https://example.com/torq`), that address must still reach torq at the root of the host: forward `/.well-known/assetlinks.json` to torq as well. Check it with Google's [Digital Asset Links checker](https://developers.google.com/digital-asset-links/tools/generator): enter your host, the package name `tech.torqapp.mobile` and the app's fingerprint.
+
+torq trusts the app from the torq mobile GitHub releases out of the box. For other builds (F-Droid, built yourself), add their signing certificate's fingerprint to [`TORQ_ANDROID_APK_FINGERPRINTS`](/docs/getting-started/configuration#android-app-optional).
+
 ## Recovery codes
 
 When you enable your first second factor, torq generates **10 single-use recovery codes** and displays them **once**. Store them safely (for example in your password manager).
