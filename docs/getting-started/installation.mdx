@@ -85,7 +85,7 @@ Administrators can add more users under **Settings → Users**. Everyone in a to
 
 ## Behind a reverse proxy
 
-torq does not terminate TLS itself. In production, place a reverse proxy (or a [Cloudflare Tunnel](/docs/getting-started/deployment)) in front of port `8080` and set two environment variables:
+torq does not terminate TLS itself. In production, place a reverse proxy (or a [Cloudflare Tunnel](/docs/getting-started/deployment#make-it-reachable)) in front of port `8080` and set two environment variables:
 
 - `TORQ_BASE_URL`: Set to your public HTTPS URL without a trailing slash (for example `https://torq.example.com`). This enables links in notifications, [passkeys](/docs/access-and-branding/two-factor-sign-in), [password resets](/docs/access-and-branding/password-reset), and the `Secure` cookie flag.
 - `TORQ_TRUSTED_PROXIES`: Set to the IP or CIDR of your reverse proxy (for example `127.0.0.1/32` or your Docker bridge subnet `172.16.0.0/12`) so login throttling sees real client IPs via `X-Forwarded-For` and trusts `X-Forwarded-Proto`.

@@ -1,67 +1,373 @@
 ---
 title: Deployment
 sidebar_label: Deployment
-description: "Deploy torq on a small Linux VPS with Docker Compose, HTTPS through Cloudflare Tunnel without open web ports, GitHub Actions rollouts and quick rollbacks."
+description: "Choose where to run torq (home server, Raspberry Pi, Proxmox, NAS or VPS) and how to reach it: LAN only, VPN, Cloudflare Tunnel or a reverse proxy with HTTPS."
 ---
 
-The main torq repository includes a complete setup for running torq on a small Linux VPS with automatic deployments of every published release, HTTPS via Cloudflare Tunnel, and zero open web ports. This page summarizes the setup from [`docs/deployment.md`](https://github.com/app-torq/torq/blob/main/docs/deployment.md).
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-## Architecture & pipeline
+[Installation](/docs/getting-started/installation) gets torq running on port `8080`. This page turns that into a setup you can rely on: where to run it, how you and your phones reach it, and how to keep it updated and backed up.
+
+torq is one small container (well under 100 MB of RAM) with an embedded SQLite database, so it fits on whatever you already have: a home server, a Raspberry Pi, a Proxmox host, a NAS, or a cheap VPS.
+
+## Pick a setup
+
+Two decisions shape your deployment: **where torq runs** and **who needs to reach it**.
 
 ```mermaid
-flowchart LR
-    A["Merge Release PR"] --> B["Build & attest\n:version (approved)"]
-    B --> C["Publish release\n:version → :latest"]
-    C --> D["SSH to VPS\ndocker compose pull && up -d"]
-    E["Browser"] --> F["https://torq.example.com"]
-    F --> G["Cloudflare Tunnel\n(cloudflared on VPS)"]
-    G --> D
+flowchart TD
+    Q1{"Who needs to reach torq?"} -->|"Only devices at home"| LAN["LAN only<br/>http://192.168.1.50:8080"]:::torq-ok
+    Q1 -->|"You and your household,<br/>also on the road"| VPN["VPN<br/>Tailscale or WireGuard"]:::torq-ok
+    Q1 -->|"Anyone with the link<br/>(public vehicle links, customers)"| Q2{"Can you open ports<br/>80/443 to the server?"}
+    Q2 -->|"No: CGNAT, or<br/>you'd rather not"| CF["Cloudflare Tunnel"]:::torq-accent
+    Q2 -->|"Yes"| RP["Reverse proxy<br/>Caddy, Nginx or Traefik"]:::torq-accent
 ```
 
-Pushes to `main` only run the checks (lint, tests, container, end-to-end) and keep a Release PR up to date. Merging the Release PR creates a draft release and, after approval in the `release` environment, builds the multi-arch image once from that commit, with a build provenance attestation, as `:<version>` (for example `:1.30.0`) and `:sha-<commit>`. Publishing the release promotes that exact image to `:latest` and deploys it. Release candidates (`v1.31.0-rc.1`) publish `:<version>` and `:preview` without touching `:latest` and without a deployment.
+| Setup | Runs on | Reachable from | HTTPS |
+|---|---|---|---|
+| **LAN only** | Home server, Pi, NAS | Your home network | No (optional, see [local HTTPS](#https-on-the-lan-only)) |
+| **VPN** | Home server, Pi, NAS | Devices in your VPN | Optional (Tailscale provides certificates) |
+| **Cloudflare Tunnel** | Home server or VPS | The internet, no open ports | Yes, handled by Cloudflare |
+| **Reverse proxy** | VPS, or home server with port forwarding | The internet | Yes, Let's Encrypt |
 
-Verify an image before running it with `gh attestation verify oci://ghcr.io/app-torq/torq:<version> --owner app-torq`.
+Plain HTTP on your LAN is fine to start with. HTTPS unlocks a few features:
 
-## Components
+- **[Passkeys](/docs/access-and-branding/two-factor-sign-in)** only work over HTTPS (and need `TORQ_BASE_URL`). Authenticator apps work without it.
+- **[Installing the web app](/docs/notifications-and-apps/phone-app#why-https-matters)** with instant startup and an offline screen needs HTTPS.
+- **[torq mobile](/docs/mobile/connecting)** accepts HTTP only for local-network and Tailscale addresses; public domains need HTTPS with a trusted certificate.
+- **[Public vehicle links](/docs/projects-and-sharing/public-vehicle-links) and [QR codes](/docs/projects-and-sharing/qr-codes)** only open for people who can reach your server. With a LAN-only or VPN setup, a buyer scanning a QR code can't.
 
-| Component | Details |
+## Where to run it
+
+<Tabs>
+  <TabItem value="linux" label="Linux server / Raspberry Pi" default>
+
+Any machine running Linux with Docker works: an old PC, a mini PC, or a Raspberry Pi 4/5.
+
+1. Install Docker Engine with the Compose plugin, for example with Docker's convenience script:
+
+   ```bash
+   curl -fsSL https://get.docker.com | sh
+   ```
+
+2. Create a folder for torq (for example `/opt/torq`) with the [`docker-compose.yml`](#base-compose-file) below, then run `docker compose up -d` in it.
+3. Give the machine a fixed IP address (a DHCP reservation in your router) so the address you bookmark doesn't change.
+
+:::note[Raspberry Pi needs a 64-bit OS]
+torq images are built for `linux/amd64` and `linux/arm64`. On a Raspberry Pi, use the 64-bit Raspberry Pi OS; 32-bit systems (`armv7`) can't run torq.
+:::
+
+  </TabItem>
+  <TabItem value="proxmox" label="Proxmox">
+
+Run Docker in a small Debian or Ubuntu guest, then follow the Linux steps:
+
+- **VM** (recommended by Proxmox for Docker): 1 vCPU, 1 GB RAM and an 8 GB disk are plenty.
+- **LXC container:** also works; enable the **nesting** feature on the container so Docker can run inside it.
+
+Keep the torq data on the guest's local disk and include the guest in your Proxmox backup jobs. Proxmox Backup Server snapshots cover the database and uploads in one go.
+
+  </TabItem>
+  <TabItem value="nas" label="NAS (Synology, Unraid, TrueNAS)">
+
+Most NAS systems can run containers from their web UI:
+
+| NAS | Where to add torq |
 |---|---|
-| **Server** | Any small Linux VPS with Docker (e.g. Hetzner Cloud CAX11 ARM, ~€4/month, Ubuntu 24.04). Only inbound TCP `22` (SSH) is needed; ports `80` and `443` stay closed. |
-| **HTTPS & domain** | A Cloudflare Tunnel (`cloudflared`) connects outward from the VPS to Cloudflare — no open web ports and no TLS certificates to manage. Optionally add **Cloudflare Zero Trust → Access** for an extra email OTP gate. |
-| **Stack** | [`deploy/docker-compose.yml`](https://github.com/app-torq/torq/blob/main/deploy/docker-compose.yml) runs `torq` and `cloudflared`; settings live in `/opt/torq/torq.env` from [`deploy/env.example`](https://github.com/app-torq/torq/blob/main/deploy/env.example). |
-| **CI/CD** | Publishing a release runs the deploy job when the repository variable `DEPLOY_HOST` is set, using `DEPLOY_USER`, `DEPLOY_SSH_KEY`, and `DEPLOY_KNOWN_HOSTS`. Image builds wait for approval in the `release` environment, deployments optionally in `production`. |
+| **Synology** (DSM 7.2+) | **Container Manager → Project → Create**, paste the [compose file](#base-compose-file) |
+| **Unraid** | **Docker → Add Container**, using the values below |
+| **TrueNAS SCALE** | **Apps → Discover Apps → Custom App**, using the values below or the compose file |
 
-## Setup summary
+Whatever the UI, torq needs the same few values:
 
-1. **Create the server:** Provision an `arm64` or `amd64` Linux VPS, enable provider disk backups, and allow only SSH (`TCP 22`) in the firewall.
-2. **Prepare Docker & deploy user:** Install Docker Engine + Compose plugin, create a `deploy` user in the `docker` group with `/opt/torq`, and authorize a dedicated `ed25519` deploy key.
-3. **Create a Cloudflare Tunnel:** In Cloudflare **Zero Trust → Networks → Tunnels**, create a `cloudflared` tunnel, copy its token, and point your public hostname (e.g. `torq.example.com`) to HTTP `torq:8080`.
-4. **Configure `/opt/torq/torq.env`:** Copy `deploy/env.example` to `/opt/torq/torq.env` (`chmod 600`) and set `TORQ_BASE_URL`, `TZ`, and your tunnel token.
-5. **Connect GitHub Actions:** Set repository variable `DEPLOY_HOST` (and optionally `DEPLOY_USER`) plus secrets `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS` under **Settings → Secrets and variables → Actions**.
-6. **First start:** Merge a Release PR, approve the build, and publish the release (details in [`docs/deployment.md`](https://github.com/app-torq/torq/blob/main/docs/deployment.md#6-releasing)). Once healthy, open `https://torq.example.com` and create the administrator account immediately.
+| Setting | Value |
+|---|---|
+| Image | `ghcr.io/app-torq/torq:latest` (or a version such as `ghcr.io/app-torq/torq:1.30.0`) |
+| Port | Container port `8080` → any free host port, e.g. `8080` |
+| Storage | A folder on the NAS mapped to `/data` in the container, e.g. `/mnt/user/appdata/torq` on Unraid |
+| Environment | `TZ`, plus `TORQ_BASE_URL` once you have a final URL (see [Configuration](/docs/getting-started/configuration)) |
 
-## Day-to-day operations & rollbacks
+The container runs as user and group ID `65532`, so the `/data` folder must be writable by that ID. See [Storing your data](#storing-your-data).
 
-```bash
-ssh deploy@<server-ip>
-cd /opt/torq
-docker compose ps                 # status and health
-docker compose logs -f torq       # application logs
-docker compose restart torq
+  </TabItem>
+  <TabItem value="vps" label="VPS">
+
+Use a VPS when your home connection can't be reached from outside, or you simply don't want torq at home. The smallest plan of most providers is enough, for example a Hetzner Cloud CAX11 (2 ARM vCPU, 4 GB RAM, about €4/month).
+
+1. Pick **Ubuntu 24.04** (or Debian) and log in with an SSH key.
+2. In the provider's firewall, allow inbound SSH (`22`). Add `80` and `443` only if you'll use a [reverse proxy](#make-it-reachable); a Cloudflare Tunnel needs no open web ports.
+3. Turn on **automatic security updates** (`apt install unattended-upgrades`) and the provider's **disk backups**.
+4. Install Docker and start torq as in the Linux tab.
+
+  </TabItem>
+</Tabs>
+
+## Base compose file
+
+All setups on this page start from this file. It pins the network subnet so `TORQ_TRUSTED_PROXIES` can name it exactly.
+
+```yaml title="docker-compose.yml"
+services:
+  torq:
+    image: ghcr.io/app-torq/torq:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - torq-data:/data
+    environment:
+      TZ: Europe/Berlin
+      # Set once you know the final address (no trailing slash):
+      # TORQ_BASE_URL: https://torq.example.com
+      # Trust X-Forwarded-For from proxies on this network:
+      # TORQ_TRUSTED_PROXIES: 172.30.0.0/24
+    networks: [torq]
+
+volumes:
+  torq-data:
+
+networks:
+  torq:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
 ```
 
-Every release image is tagged with its version and its commit, so rolling back takes one command:
+Start it with `docker compose up -d`, open `http://<server-ip>:8080`, and [create the administrator account](/docs/getting-started/installation#first-start) right away. More settings go into the `environment:` block; see [Configuration](/docs/getting-started/configuration).
+
+## Storing your data
+
+Everything torq stores lives in `/data` inside the container: database, uploads, and `secret.key`. You can keep it in a **named volume** (as above, managed by Docker) or in a **folder** you choose:
+
+```yaml title="docker-compose.yml (excerpt)"
+    volumes:
+      - ./data:/data
+```
+
+A folder is easier to find and back up, but it must belong to the container's user (ID `65532`) before the first start:
+
+```bash
+mkdir -p data
+sudo chown 65532:65532 data
+```
+
+:::warning[Keep `/data` on a local disk]
+SQLite's write-ahead log doesn't work reliably over network file systems. Don't put `/data` on an NFS or SMB share (for example a NAS share mounted into a Proxmox VM). On a NAS, run torq on the NAS itself so `/data` is a local folder.
+:::
+
+## Make it reachable
+
+<Tabs>
+  <TabItem value="lan" label="LAN only" default>
+
+The base compose file is all you need. Everyone at home opens `http://<server-ip>:8080`, and [torq mobile](/docs/mobile/connecting) connects to the same address.
+
+To make links in [notifications](/docs/notifications-and-apps/notifications-and-webhooks) point to the right place, set the address you use:
+
+```yaml title="docker-compose.yml (excerpt)"
+    environment:
+      TORQ_BASE_URL: http://192.168.1.50:8080
+```
+
+Passkeys and the installable web app need HTTPS; see [HTTPS on the LAN only](#https-on-the-lan-only) if you want them without exposing torq.
+
+  </TabItem>
+  <TabItem value="vpn" label="VPN (Tailscale / WireGuard)">
+
+A VPN keeps torq off the internet while you reach it from anywhere. This is the safest way to use torq away from home.
+
+**Tailscale:** install Tailscale on the torq host and on your phones and laptops. torq is then reachable at the host's Tailscale address, e.g. `http://100.101.102.103:8080`; torq mobile accepts this address over HTTP.
+
+For HTTPS, enable **HTTPS certificates** in the Tailscale admin console, then let Tailscale proxy torq:
+
+```bash
+sudo tailscale serve --bg 8080
+```
+
+torq is now available at `https://<machine-name>.<your-tailnet>.ts.net`. Set that as the base URL:
+
+```yaml title="docker-compose.yml (excerpt)"
+    environment:
+      TORQ_BASE_URL: https://torq-host.tail1234.ts.net
+      TORQ_TRUSTED_PROXIES: 172.30.0.0/24
+```
+
+**WireGuard:** if your router or firewall runs a WireGuard server (FRITZ!Box, OPNsense, pfSense, UniFi and others can), connect to it from your devices and use torq's LAN address as if you were at home.
+
+  </TabItem>
+  <TabItem value="tunnel" label="Cloudflare Tunnel">
+
+A Cloudflare Tunnel publishes torq on your own domain with HTTPS, without opening any ports. `cloudflared` connects outward to Cloudflare, so this also works behind CGNAT and on a VPS with only SSH open.
+
+You need a domain that uses Cloudflare DNS (the free plan is enough).
+
+1. In the Cloudflare dashboard, open **Zero Trust → Networks → Tunnels → Create a tunnel**, choose **Cloudflared** and name it `torq`.
+2. Copy the **token** from the install command (the long string after `--token`). You don't need to run that command; the compose file below starts `cloudflared`.
+3. Add a **public hostname**: subdomain `torq`, your domain, service type **HTTP**, URL **`torq:8080`**.
+4. Extend the base compose file: remove the `ports:` block from `torq` (nothing needs to be published), set the environment, and add `cloudflared`:
+
+```yaml title="docker-compose.yml"
+services:
+  torq:
+    image: ghcr.io/app-torq/torq:latest
+    restart: unless-stopped
+    volumes:
+      - torq-data:/data
+    environment:
+      TZ: Europe/Berlin
+      TORQ_BASE_URL: https://torq.example.com
+      TORQ_TRUSTED_PROXIES: 172.30.0.0/24
+    networks: [torq]
+    healthcheck:
+      test: ["CMD", "/torq", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.9.3
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on:
+      torq:
+        condition: service_healthy
+    networks: [torq]
+
+volumes:
+  torq-data:
+
+networks:
+  torq:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+```
+
+Put the token into a `.env` file next to it and keep that file private (`chmod 600 .env`):
+
+```ini title=".env"
+TUNNEL_TOKEN=eyJhIjoi...
+```
+
+Optionally, add **Zero Trust → Access → Applications** in front of the hostname (free for up to 50 users) to require an email one-time PIN before anyone reaches the torq sign-in page. Keep in mind that this also blocks [public vehicle links](/docs/projects-and-sharing/public-vehicle-links) for people outside your access policy.
+
+:::note[Cloudflare sees your traffic]
+Cloudflare terminates HTTPS, so requests to torq pass through Cloudflare unencrypted at their edge. If that matters to you, use a VPN or your own reverse proxy instead. See [Privacy notes for operators](/docs/operations/privacy-notes-for-operators).
+:::
+
+  </TabItem>
+  <TabItem value="proxy" label="Reverse proxy">
+
+A reverse proxy on ports `80` and `443` gets a free Let's Encrypt certificate and forwards requests to torq. Point a DNS record (e.g. `torq.example.com`) at the server's public IP first.
+
+- **On a VPS:** open `80` and `443` in the firewall.
+- **At home:** forward `80` and `443` on your router to the server. This needs a public IPv4 address (no CGNAT) and, if your IP changes, a dynamic DNS name. If you can't do this, use a Cloudflare Tunnel.
+
+Caddy is the simplest option: it requests and renews certificates on its own.
+
+```yaml title="docker-compose.yml"
+services:
+  torq:
+    image: ghcr.io/app-torq/torq:latest
+    restart: unless-stopped
+    volumes:
+      - torq-data:/data
+    environment:
+      TZ: Europe/Berlin
+      TORQ_BASE_URL: https://torq.example.com
+      TORQ_TRUSTED_PROXIES: 172.30.0.0/24
+    networks: [torq]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [torq]
+
+volumes:
+  torq-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  torq:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+```
+
+```caddyfile title="Caddyfile"
+torq.example.com {
+    reverse_proxy torq:8080
+}
+```
+
+Already running Nginx, Traefik or Nginx Proxy Manager? Point it at torq's port `8080` instead; see [Installation](/docs/getting-started/installation#behind-a-reverse-proxy) for examples. If you raise `TORQ_MAX_UPLOAD_MB`, raise the proxy's request size limit too.
+
+  </TabItem>
+</Tabs>
+
+### HTTPS on the LAN only
+
+You can have HTTPS at home without exposing torq: point a subdomain you own (e.g. `torq.home.example.com`) at the server's LAN IP and let your reverse proxy get a certificate through the **DNS challenge** (supported by Caddy, Traefik and Nginx Proxy Manager with your DNS provider's API token). Browsers and torq mobile then trust the certificate, while torq stays unreachable from the internet.
+
+## Before you open it to the internet
+
+- [ ] **Administrator account created.** Until it exists, anyone who reaches torq can create it.
+- [ ] **`TORQ_BASE_URL`** matches the exact address in the browser, without a trailing slash.
+- [ ] **`TORQ_TRUSTED_PROXIES`** names your proxy's network, so sign-in throttling sees real client IPs.
+- [ ] **Port `8080` isn't published to the internet.** Only the proxy or tunnel should be reachable. If the proxy runs on the host itself, publish `127.0.0.1:8080:8080` instead of `8080:8080`.
+- [ ] **Two-factor sign-in** is set up for administrators, ideally [required](/docs/access-and-branding/two-factor-sign-in) for them.
+- [ ] **Backups** run, and you've tried restoring one.
+
+## Updating
+
+Back up first, read the [release notes](https://github.com/app-torq/torq/releases) (the **Upgrading** section says whether a release migrates the database), then pull and recreate:
 
 ```bash
 cd /opt/torq
-echo "TORQ_IMAGE=ghcr.io/<owner>/torq:<version>" > .env   # or :sha-<commit>
+docker compose pull
 docker compose up -d
 ```
 
-:::warning[Forward-only schema migrations]
-Database migrations only move forward. Before each upgrade, torq automatically copies the database to `/data/backups/`. If an older container refuses a newer database schema, restore the matching pre-upgrade backup from `/data/backups/` (or a server snapshot). See [Data and backups](/docs/operations/data-and-backups).
-:::
+- **Pin a version** for full control over upgrades: `ghcr.io/app-torq/torq:1.30.0` instead of `:latest`, and change the tag when you upgrade. `:latest` only moves when a release is published.
+- **Get notified** about new releases: on GitHub, **Watch → Custom → Releases** on [app-torq/torq](https://github.com/app-torq/torq).
+- **Automatic updaters** (Watchtower, Diun, NAS auto-update) work with `:latest`. torq copies the database to `/data/backups/` before every migration, but you still want your own backups, because migrations only move forward.
 
-:::tip[Using your own reverse proxy instead?]
-You don't have to use Cloudflare Tunnel or the CI/CD pipeline. Run `ghcr.io/app-torq/torq:latest` anywhere Docker runs and place Caddy, Nginx, or Traefik in front of it — see [Installation](/docs/getting-started/installation#behind-a-reverse-proxy).
+To go back to an earlier version, see [Rolling back](/docs/operations/data-and-backups#rolling-back).
+
+Optionally, check that an image was built by the torq release workflow before running it (requires the [GitHub CLI](https://cli.github.com)):
+
+```bash
+gh attestation verify oci://ghcr.io/app-torq/torq:1.30.0 --owner app-torq
+```
+
+## Backups
+
+Your whole torq instance is the `/data` directory. Back it up regularly, keep at least one copy on another machine, and always include `secret.key` with the database. [Data and backups](/docs/operations/data-and-backups) shows how to take a consistent copy without stopping torq.
+
+Snapshots of the whole machine are a good extra layer: Proxmox backups, NAS snapshots, or your VPS provider's disk backups.
+
+## Day-to-day commands
+
+```bash
+docker compose ps                 # status and health
+docker compose logs -f torq       # application logs
+docker compose restart torq       # restart after changing settings
+```
+
+Something not working? See [Troubleshooting](/docs/operations/troubleshooting).
+
+:::info[Running your own fork with automatic deployments?]
+The torq repository's maintainers deploy every published release to a VPS through GitHub Actions. If you maintain a fork and want the same pipeline, see [`docs/deployment.md`](https://github.com/app-torq/torq/blob/main/docs/deployment.md) in the torq repository.
 :::
