@@ -69,8 +69,8 @@ Each vehicle's **History** tab can be printed, downloaded as a [PDF](/docs/garag
 
 ## Rolling back
 
-Every image is tagged both `latest` and by commit SHA (`ghcr.io/app-torq/torq:sha-<commit>`, listed on each release page):
+Every release image is tagged with its version (`ghcr.io/app-torq/torq:1.29.0`) and its commit (`ghcr.io/app-torq/torq:sha-<commit>`):
 
 1. Stop torq.
 2. If the newer version ran a database migration, restore your backup (or the pre-upgrade copy from `/data/backups/`). Older torq binaries will refuse to run against a newer schema.
-3. Start the earlier image tag (for example `ghcr.io/app-torq/torq:sha-<commit>`).
+3. Start the earlier version (for example `ghcr.io/app-torq/torq:1.29.0`).
