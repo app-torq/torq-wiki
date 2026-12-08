@@ -8,7 +8,21 @@ description: "Enter the maintenance schedule from your vehicle's owner's manual 
 
 Generic intervals are a starting point, but every owner's manual differs. The **service plan** holds your manual's schedule for one vehicle: per service category, a distance, a number of months, operating hours, or a combination, plus a short note. It works for cars and motorcycles alike.
 
-Open it from the vehicle's **Reminders** tab: the **Service plan** card shows how many items the plan has and links to it.
+Open it from the vehicle's **Reminders** tab: the **Service plan** card shows how many items the plan has. **Show plan** opens the [plan at a glance](#the-plan-at-a-glance) right there, **Edit plan** opens the editor.
+
+## The plan at a glance
+
+*Available since `v1.31.0`.*
+
+**Show plan** (the arrow on the **Service plan** card) opens the plan in place, without the editor; **Hide plan** closes it again. Your browser remembers whether it was open. Each entry shows:
+
+- the service and its interval, e.g. *Every 15,000 km or 24 months, whichever comes first*,
+- when it was **last done**: the date and reading of the latest service entry with that category, or **Never done**,
+- **what's left** until the next one, e.g. *3,200 km left · 150 days left* or *900 km over*, with the **Due soon** or **Overdue** badge reminders use.
+
+What's left is counted from the plan's own intervals and the last service, not from a reminder, so it also shows for items without a reminder. It turns **Due soon** with the margins a new reminder gets: 1,000 km, 30 days, or a tenth of an hours interval. An item never logged shows no countdown. Reminders still do the notifying.
+
+Distances use the vehicle's odometer unit, and vehicles with an [hour meter](/docs/garage/hour-meters) show hours. People who may only view the vehicle's reminders see the same list.
 
 ## Filling in the plan
 
@@ -28,6 +42,25 @@ Each plan item can also hold the parts that service usually takes: **Brand**, **
 When you log a service for that category later, these values are [filled into the service entry](/docs/garage/filling-in-service-entries) for you. Costs aren't part of the plan, since prices change.
 
 The quantity uses your volume units and keeps the unit you typed it in, like a service entry. Clear all part fields of an item and save to remove its parts. Apps that don't know about parts yet keep them when they save the plan.
+
+### From the spec sheet
+
+*Available since `v1.31.0`.*
+
+What the vehicle takes is often on its **Spec sheet** tab already. While you edit the plan, an item whose category has values there shows them, e.g. *Spec sheet: 5W-30 VW 504.00 · 4.3 L · 06L115562*, with a **From spec sheet** button. **Fill all from spec sheet**, next to **Add category**, does it for every item that has values.
+
+- Only empty fields are filled; values you typed stay.
+- Nothing is saved until you click **Save plan**.
+- The plan keeps its own copy: changing the spec sheet later doesn't change the plan.
+
+| Category | Taken from the spec sheet |
+|---|---|
+| Engine oil & filter | Viscosity and specification → **Specification used**, capacity → **Quantity**, oil filter part number → **OEM part number** |
+| Transmission, differential, brake fluid, coolant | Specification and capacity |
+| Spark plugs | Plug type, with the count in front, e.g. `4 × NGK LMAR8A-9` (the quantity field holds volumes); not for diesel or electric vehicles |
+| Fork oil | Specification and capacity per fork leg |
+
+Quantities are shown in your volume unit.
 
 ## Creating reminders from the plan
 

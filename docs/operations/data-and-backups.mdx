@@ -1,7 +1,7 @@
 ---
 title: Data and Backups
 sidebar_label: Data and backups
-description: "Where torq keeps its data, how to back up SQLite and secret.key online or offline, export vehicle histories, and upgrade or roll back the container."
+description: "Where torq keeps its data, how to back up the database, uploads and secret.key with torq backup or on a schedule, restore an archive, and upgrade or roll back the container."
 ---
 
 import Tabs from '@theme/Tabs';
@@ -13,7 +13,7 @@ Everything torq stores lives in a single directory: `/data` inside the container
 |---|---|
 | `/data/torq.db` (`+ -wal, -shm`) | SQLite database in WAL mode |
 | `/data/attachments/` | Uploaded photos, manuals, and invoices |
-| `/data/backups/` | Automatic database copies taken before each schema upgrade (newest `3` kept) |
+| `/data/backups/` | Backup archives (`torq-backup-*.tar.gz`, see below) and the automatic database copies taken before each schema upgrade (`torq-NNNNN-*.db`, newest `3` kept) |
 | `/data/secret.key` | Encryption key for 2FA authenticator secrets and SMTP passwords |
 
 Since `v1.21.1`, torq keeps `/data` readable by its own user only (`0700`, database files `0600`) and tightens older installs at start. Back up as root or as the same user.
@@ -24,38 +24,70 @@ Never back up `torq.db` alone without `secret.key` (or the entire `/data` volume
 
 ## Creating backups
 
+*Available since `v1.31.0`.*
+
 :::warning[Don't copy a live SQLite file directly]
-Copying `/data/torq.db` with `cp` or `tar` while torq is writing can produce an incomplete or corrupt database. Either use SQLite's online `.backup` command or stop the container first.
+Copying `/data/torq.db` with `cp` or `tar` while torq is writing can produce an incomplete or corrupt database. Let torq write the backup, or stop the container first.
 :::
 
-<Tabs>
-  <TabItem value="online" label="Online backup (no downtime)" default>
+`torq backup` writes a backup archive while torq keeps running. The archive (`.tar.gz`) holds a consistent snapshot of the database (`torq.db`), the uploads (`attachments/`) and `secret.key`; not older archives and not the pre-upgrade copies.
 
-Because the torq image is distroless (it contains no shell or `sqlite3`), use a temporary Alpine container mounting the same volume:
+<Tabs>
+  <TabItem value="volume" label="Into /data/backups" default>
 
 ```bash
-docker run --rm -v torq-data:/data alpine sh -c \
-  'apk add --no-cache sqlite >/dev/null && sqlite3 /data/torq.db ".backup /data/backups/manual-$(date +%F).db"'
+docker exec torq /torq backup
 ```
 
-To back up attachments and `secret.key` alongside the online database snapshot, copy `/data/attachments/` and `/data/secret.key` as well.
+writes `torq-backup-<UTC time>.tar.gz` into `/data/backups` and prints its path. Only the newest `TORQ_BACKUP_KEEP` archives (default `7`) are kept there.
 
   </TabItem>
-  <TabItem value="offline" label="Stop & archive full volume">
-
-Stop torq briefly and archive the entire `/data` volume to a compressed tarball:
+  <TabItem value="host" label="Straight to the host">
 
 ```bash
-docker stop torq
-docker run --rm -v torq-data:/data:ro -v "$PWD":/backup alpine \
-  tar czf /backup/torq-$(date +%F).tgz -C /data .
-docker start torq
+docker exec torq /torq backup -o - > torq-backup.tar.gz
 ```
+
+streams the archive to the host. With Compose, add `-T`:
+
+```bash
+docker compose exec -T torq /torq backup -o - > torq-backup.tar.gz
+```
+
+`-o FILE` writes the archive to that file inside the container instead.
 
   </TabItem>
 </Tabs>
 
+### Scheduled backups
+
+Set [`TORQ_BACKUP_INTERVAL`](/docs/getting-started/configuration#backups) to a duration such as `24h` (at least `1h`) and torq writes an archive into `/data/backups` that often, the first one right after startup when none exists yet. `TORQ_BACKUP_KEEP` (default `7`) sets how many archives stay there. Empty or `0` turns scheduled backups off, which is the default. The pre-upgrade copies are kept separately and aren't affected.
+
+:::tip[Copy archives off the volume]
+`/data/backups` is on the same volume as the data, so it doesn't help if the disk fails. Copy the archives somewhere else, for example with a nightly cron job on the host:
+
+```bash
+0 3 * * * docker exec torq /torq backup -o - > /mnt/backup/torq-$(date +\%F).tar.gz
+```
+:::
+
 On a VPS, provider disk snapshots (such as Hetzner Backups) are also a reliable extra layer — SQLite in WAL mode recovers cleanly from crash-consistent snapshots.
+
+## Restoring a backup
+
+1. Stop torq.
+2. Extract the archive into an **empty** data directory: `tar xzf torq-backup-….tar.gz -C <data dir>`.
+3. Keep the owner and permissions the container user needs (`nonroot`, uid `65532`), e.g. `chown -R 65532:65532 <data dir>`.
+4. Start torq. If the archive comes from an older version, torq runs the migrations as on any upgrade.
+
+With a named Docker volume, a temporary container does steps 2 and 3:
+
+```bash
+docker stop torq
+docker run --rm -v torq-data:/data -v "$PWD":/backup alpine sh -c \
+  'rm -rf /data/* && tar xzf /backup/torq-backup.tar.gz -C /data && chown -R 65532:65532 /data'
+docker start torq
+```
 
 ## Vehicle history exports
 

@@ -1,0 +1,29 @@
+---
+slug: torq-v1-31-0
+title: "torq v1.31.0: Service plan at a glance, built-in backups and QR pairing"
+date: 2026-12-08T12:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.31.0 shows each service plan entry with when it was last done and what's left, fills the plan from the spec sheet, writes backups while it runs or on a schedule, and pairs the Android app by QR code and with passkeys."
+---
+
+When is the next oil change due, and when did I last do the brake fluid? torq v1.31.0 answers that right on the vehicle's service plan, fills the plan from the spec sheet, and adds a backup command that works while torq runs. On the server side, it is ready for the Android app to pair by QR code and sign in with passkeys.
+
+{/* truncate */}
+
+## Highlights
+
+- **Service plan at a glance:** **Show plan** on a vehicle's Reminders tab lists every plan entry with its interval, when it was last done, and what's left until the next one (*3,200 km left · 150 days left*), with the Due soon and Overdue badges. See [The plan at a glance](/docs/garage/service-plan#the-plan-at-a-glance).
+- **Service plan from the spec sheet:** while you edit the plan, each entry shows the oil, fluids and part numbers already on the spec sheet; **From spec sheet** or **Fill all from spec sheet** takes them over, without touching what you typed. See [From the spec sheet](/docs/garage/service-plan#from-the-spec-sheet).
+- **Built-in backups:** `docker exec torq /torq backup` writes a consistent archive of the database, uploads and `secret.key` while torq keeps running, or streams it to the host with `-o -`. Set `TORQ_BACKUP_INTERVAL=24h` for scheduled backups. See [Data and backups](/docs/operations/data-and-backups#creating-backups).
+- **Pair the Android app by QR code:** **Settings → Devices → Pair mobile app** shows a QR code that signs the app in as you, valid once and for two minutes. See [Pairing by QR code](/docs/mobile/connecting#pairing-by-qr-code).
+- **Passkeys in the Android app:** torq now accepts passkeys from the torq Android app. It needs `TORQ_BASE_URL` over HTTPS; builds other than the GitHub release are added with `TORQ_ANDROID_APK_FINGERPRINTS`. See [Passkeys in the Android app](/docs/access-and-branding/two-factor-sign-in#passkeys-in-the-android-app).
+- **A clearer history export:** the spec sheet and the service plan read better in the printable history and the PDF, and a service entry's other costs now appear under its items, so the total adds up. See [History as PDF](/docs/garage/history-pdf).
+
+## Upgrading
+
+This release has one database migration, which runs automatically on start. As always, [take a backup](/docs/operations/data-and-backups) before upgrading; from now on `torq backup` does that without stopping torq.
+
+QR pairing and passkeys in the app need a torq mobile version that supports them. Existing mobile app versions keep working without changes. API users find the additive level 30 changes in the [API Reference](/api/torq-api) and [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#passkeys-in-the-android-app-api-level-30).
+
+Full release notes: [torq v1.31.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.31.0).

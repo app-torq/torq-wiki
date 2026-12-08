@@ -1,7 +1,7 @@
 ---
 title: Configuration
 sidebar_label: Configuration
-description: "Reference for all torq environment variables: data directory, public URL, trusted reverse proxies, upload limits, SMTP email, catalog and spec auto-fill."
+description: "Reference for all torq environment variables: data directory, public URL, trusted reverse proxies, upload limits, backups, SMTP email, single sign-on, the Android app, catalog and spec auto-fill."
 ---
 
 All configuration in torq is done through optional environment variables.
@@ -24,6 +24,17 @@ All configuration in torq is done through optional environment variables.
 :::tip[Units and date formats are set in the UI]
 Units, date formats, and time formats are **not** environment variables. Each user chooses their own preferences in the app, and administrators set the defaults for new users under **Settings → Instance**. See [Units and formats](/docs/garage/units-and-formats).
 :::
+
+## Backups
+
+*Available since `v1.31.0`.* See [Data and backups](/docs/operations/data-and-backups#scheduled-backups).
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `TORQ_BACKUP_INTERVAL` | *(empty)* | Write a backup archive into `/data/backups` this often, as a duration such as `24h` or `168h` (at least `1h`). The first one is written right after startup when none exists yet. Empty or `0` turns scheduled backups off |
+| `TORQ_BACKUP_KEEP` | `7` | How many archives stay in `/data/backups`, also for `torq backup` without `-o`. The pre-upgrade database copies are kept separately |
+
+An invalid value (`daily`, `30m`, `0` for `TORQ_BACKUP_KEEP`) stops torq at startup with a message naming the variable.
 
 ## Email (optional)
 
@@ -59,6 +70,23 @@ Sign-in with an OpenID Connect provider such as Authentik, Keycloak, Authelia or
 | `TORQ_OIDC_GROUPS_CLAIM` | `groups` | Claim that lists the user's groups |
 | `TORQ_OIDC_ROLE_MAPPING` | *(empty)* | `group=role` entries separated by `;` or new lines; applied at every sign-in through the provider |
 | `TORQ_LOCAL_SIGNIN` | `true` | `false` limits password and passkey sign-in to administrators; everyone else signs in through the provider |
+
+## Android app (optional)
+
+*Available since `v1.31.0`.* See [Passkeys in the Android app](/docs/access-and-branding/two-factor-sign-in#passkeys-in-the-android-app).
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `TORQ_ANDROID_APK_FINGERPRINTS` | *(empty)* | SHA-256 fingerprints of the signing certificates of other builds of the [torq Android app](/docs/mobile/overview) (F-Droid, self-built) whose passkeys torq accepts, comma-separated; colons are optional. They add to the GitHub release build, which always works, so leave it empty if you use that one |
+
+Read a build's fingerprint from its APK with either tool:
+
+```bash
+apksigner verify --print-certs torq.apk     # "Signer #1 certificate SHA-256 digest"
+keytool -printcert -jarfile torq.apk        # "SHA256:"
+```
+
+An invalid value stops torq at startup.
 
 ## Vehicle catalog
 
