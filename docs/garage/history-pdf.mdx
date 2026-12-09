@@ -11,12 +11,13 @@ torq creates a vehicle's service history as a PDF itself: the same document on e
 ## Downloading the PDF
 
 1. Open a vehicle, switch to **History** and select **Export & print**.
-2. Choose whether to **Include costs** and **Include notes**.
+2. Choose whether to **Include costs**, **Include notes** and, if the vehicle has a photo, **Vehicle photo** (ticked by default, since `v1.33.0`).
 3. Click **Download PDF**.
 
 The PDF is an A4 document with:
 
 - your [shop name, logo and contact details](/docs/access-and-branding/shop-name-and-logo) at the top (or *torq* without a name),
+- the vehicle photo next to make and model, when **Vehicle photo** is ticked,
 - the vehicle profile and key specifications, with the spec sheet as one entry per row and its name in bold,
 - the service plan as a table (service, interval, note) with the short interval, e.g. *15,000 km / 24 months*,
 - the service history, completed repairs (including their [work log](/docs/projects-and-sharing/work-log) and total time logged) and accessories, newest first,
@@ -43,11 +44,12 @@ With [email](/docs/notifications-and-apps/email-notifications) set up, **Send by
 
 ## From a public vehicle link
 
-Visitors of a [public vehicle link](/docs/projects-and-sharing/public-vehicle-links) can download the PDF from the page, in the language they chose there. It contains no more than the public page: costs, license plate, VIN and accessories only when the link includes them, and never notes, repairs, attachments, accessory dealers or costs, or your contact details (fixed in `v1.21.1`). Upcoming reminders are not part of the history PDF.
+Visitors of a [public vehicle link](/docs/projects-and-sharing/public-vehicle-links) can download the PDF from the page, in the language they chose there. It contains no more than the public page: costs, license plate, VIN, accessories, tyre sets, completed repair projects and the vehicle photo only when the link includes them (repair projects and the photo since `v1.33.0`), and never notes, attachments, accessory dealers or costs, or your contact details (fixed in `v1.21.1`). Upcoming reminders are not part of the history PDF.
 
 ## Good to know
 
 - Fonts are built into torq: Latin (including Central European letters), Greek and Cyrillic. Characters from other scripts show as a placeholder box.
 - `SVG` logos aren't shown in the PDF; upload a `PNG` or `JPEG` logo for PDFs. Large logos are scaled down automatically.
+- The vehicle photo works in `JPEG`, `PNG` and `WebP`; `HEIC`/`HEIF` photos are left out. torq re-encodes it for the PDF, so location and camera details stored in the image file are not part of the PDF.
 - The PDF is created when you download it and never stored on the server.
-- In the app and the API: `GET /api/v1/vehicles/{id}/history?format=pdf` (see [API and apps](/docs/operations/api-and-apps)).
+- In the app and the API: `GET /api/v1/vehicles/{id}/history?format=pdf`, with `include_photo=true` for the photo (see [API and apps](/docs/operations/api-and-apps)).

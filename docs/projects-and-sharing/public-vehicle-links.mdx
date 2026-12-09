@@ -1,7 +1,7 @@
 ---
 title: Public Vehicle Links
 sidebar_label: Public vehicle links
-description: "Share a read-only vehicle maintenance record with a workshop or buyer without an account, and choose whether costs, VIN, plate and accessories show."
+description: "Share a read-only vehicle maintenance record with a workshop or buyer without an account, and choose whether costs, VIN, plate, accessories, tyres, completed repairs and the vehicle photo show."
 ---
 
 *Available since `v1.10.0` · Default: **Off** for every vehicle · Access: Read-only, no sign-in required.*
@@ -13,10 +13,10 @@ A vehicle can have a public link that shares its maintenance record with anyone 
 | Visibility | Included data |
 |---|---|
 | **Always shown** | Make, model, year, vehicle details (chassis/engine code, displacement, power, fuel), current odometer or hours; **Upcoming maintenance** (overdue, due-soon, and upcoming reminders with remaining distance/time/hours); **Service history** (date, reading, category, brand, specification, quantity, part numbers); **Specifications** (spec sheet + manual entries); your [shop name and logo](/docs/access-and-branding/shop-name-and-logo) if configured |
-| **Only when enabled** | Costs, license plate, VIN, **Accessories** (since `v1.16.0`: name, manufacturer, model, part number, installation/removal date, warranty end, reading when fitted) |
-| **Never shown** | Notes, attachments and photos, repair projects, user names, and accessory costs or dealers |
+| **Only when enabled** | Costs, license plate, VIN, **Vehicle photo** (since `v1.33.0`), **Accessories** (since `v1.16.0`: name, manufacturer, model, part number, installation/removal date, warranty end, reading when fitted), **Tyre sets** (since `v1.28.0`: sets, swaps and latest tread depth), **Repair projects** (since `v1.33.0`, see [below](#repair-projects)) |
+| **Never shown** | Notes, attachments and other photos, unfinished repair projects, user names, accessory and tyre costs or dealers |
 
-The public page adapts to the visitor's browser language (English or German), formats values using the instance's default units (**Settings → Instance**), and prints cleanly from the browser. Since `v1.20.0`, visitors can also **Download PDF**: the [vehicle history as a PDF](/docs/garage/history-pdf) with the same data limits (no upcoming reminders). Since `v1.21.1` the PDF shows exactly what the page shows; before, it also printed accessory dealers and costs and your contact details.
+The public page adapts to the visitor's browser language (English or German), formats values using the instance's default units (**Settings → Instance**), and prints cleanly from the browser. Since `v1.20.0`, visitors can also **Download PDF**: the [vehicle history as a PDF](/docs/garage/history-pdf) with the same data limits (no upcoming reminders), including repair projects and the vehicle photo when they are on. Since `v1.21.1` the PDF shows exactly what the page shows; before, it also printed accessory dealers and costs and your contact details.
 
 ## Enabling a public link
 
@@ -24,9 +24,28 @@ On the vehicle's **Overview**, open the **Public link** section inside the [QR c
 
 1. Click **Turn on** to generate the link (disabled for all vehicles by default).
 2. **Copy** the URL, or switch the QR code above to **Public link** to download or print a label reading *"Scan to see the maintenance record"*.
-3. Under **Also show**, toggle costs, license plate, VIN, or accessories. Changes take effect immediately without changing the URL.
+3. Under **Also show**, toggle the vehicle photo, costs, license plate, VIN, accessories, tyre sets, or repair projects. Everything is off for a new link. Changes take effect immediately without changing the URL.
 
-Users whose [role](/docs/access-and-branding/roles-and-permissions) grants **Manage the public link** on the vehicle can turn it on, configure visibility, renew, or turn it off; other users with vehicle access can view and copy the existing URL.
+Users whose [role](/docs/access-and-branding/roles-and-permissions) grants **Manage the public link** on the vehicle can turn it on, configure visibility, renew, or turn it off; other users with vehicle access can view and copy the existing URL. A role only offers the options for data it can see itself: costs, VIN and plate, accessories, tyres, and repair projects each need their *view* permission.
+
+## Repair projects
+
+*Available since `v1.33.0`.*
+
+Work you did yourself, a replaced clutch or a fixed leak, is often exactly what a buyer or a customer wants to see. Two options add it to the link:
+
+- **Repair projects (completed only):** each completed repair project with its title, completion date, odometer or hours reading, and its parts (name, part numbers, quantity). Planned, in-progress and waiting-on-parts projects stay private.
+- **With symptom and cause:** shown indented below and only usable while repair projects are on. Adds each project's symptom and root cause, so it's clear why the work was done. With [Markdown](/docs/garage/formatting-notes) turned on, they show formatted like in the app.
+
+Part costs and the project total appear only when **Costs** is on as well. Procedure notes, work log, special tools, torque specs, fault codes, attachments and time spent are never shown. The link's PDF contains the same projects.
+
+## Vehicle photo
+
+*Available since `v1.33.0`.*
+
+With **Vehicle photo** on, the vehicle's photo appears next to make and model at the top of the public page and of its PDF. torq re-encodes the photo before it leaves the server, so location and camera details stored in the image file (EXIF data, e.g. GPS coordinates) are never shared, and the photo can only be loaded through the link while the option is on.
+
+Photos in `JPEG`, `PNG` and `WebP` work. `HEIC`/`HEIF` photos (the iPhone camera default) can't be shown on the link or in PDFs; upload a `JPEG` instead if you want to share it.
 
 ## Renewing, pausing, and disabling
 

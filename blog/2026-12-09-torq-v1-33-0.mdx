@@ -1,0 +1,28 @@
+---
+slug: torq-v1-33-0
+title: "torq v1.33.0: Repair projects and the vehicle photo on shared links"
+date: 2026-12-09T18:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.33.0 lets a public vehicle link show your completed repair projects, with their parts and, if you like, symptom and cause, and puts the vehicle photo on the link and in the history PDF."
+---
+
+A replaced clutch or a fixed leak is often exactly what a buyer or a customer wants to see, and until now a public vehicle link could only show the service history. torq v1.33.0 can add your completed repair projects to the link and show the vehicle's photo on the link and in the history PDF.
+
+{/* truncate */}
+
+## Highlights
+
+- **Repair projects on public links:** turn on **Repair projects** in a link's settings to show each completed project with its date, reading and parts. A second switch adds the symptom and root cause, so it's clear why the work was done. Costs follow the link's **Costs** option; notes, work log and attachments stay private, and so do unfinished projects. See [Public vehicle links](/docs/projects-and-sharing/public-vehicle-links#repair-projects).
+- **Vehicle photo on public links:** a **Vehicle photo** switch shows the photo at the top of the public page and its PDF. torq re-encodes it first, so location and camera details stored in the image file are never shared. See [Vehicle photo](/docs/projects-and-sharing/public-vehicle-links#vehicle-photo).
+- **Photo in the history PDF:** **Export & print** has a **Vehicle photo** option that puts the photo next to make and model in the PDF, for download or email. See [History as PDF](/docs/garage/history-pdf).
+
+All new switches are off for existing links, so nothing you shared before shows more than it did.
+
+## Upgrading
+
+This release has one database migration, which runs automatically on start. As always, [take a backup](/docs/operations/data-and-backups) first, for example with `docker exec torq /torq backup`.
+
+Existing mobile app versions keep working without changes. API users find the additive level 32 changes in the [API Reference](/api/torq-api) and [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#repair-projects-and-vehicle-photo-on-share-links-api-level-32).
+
+Full release notes: [torq v1.33.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.33.0).

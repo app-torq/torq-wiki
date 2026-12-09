@@ -21,7 +21,7 @@ All persistent data resides in `/data` (SQLite database and uploaded files — s
 | **Sessions** | Hashed session/API token, created/last-used/expiry timestamps (`30 days` of inactivity), client IP address, browser User-Agent, and app device name. Users can inspect and revoke these under **Settings → Devices**. |
 | **Vehicle data** | Vehicles (including VIN and license plate if entered), service entries, repair projects, parts, costs, accessories, reminders, notes, tags, and creator account reference |
 | **Uploads** | Photos and PDFs attached to vehicles, service entries, projects, and accessories, ZIP archives on spec sheet entries, plus vehicle cover photos and the instance logo |
-| **Public vehicle links** | Link token, visibility options, who enabled it, and last-opened timestamp (no visitor IP or tracking data) |
+| **Public vehicle links** | Link token, visibility options, who enabled it, and last-opened timestamp (no visitor IP or tracking data). A vehicle photo shared through a link is re-encoded without its EXIF data (such as GPS coordinates). |
 | **Webhook deliveries** | Payload, HTTP status, and endpoint response for the delivery log |
 | **Sent emails** | Recipient address, subject, content, status, and SMTP server response (newest `500` entries retained) |
 | **Reset, confirmation & invitation tokens** | Hashed token, target email address, and expiry timestamp (deleted upon use, replacement, or expiration; links are omitted from the sent-emails log) |
