@@ -1330,6 +1330,12 @@ const sidebar: SidebarsConfig = {
           label: "The vehicle history of a share link as a PDF",
           className: "api-method get",
         },
+        {
+          type: "doc",
+          id: "get-shared-photo",
+          label: "The vehicle photo of a share link",
+          className: "api-method get",
+        },
       ],
     },
   ],

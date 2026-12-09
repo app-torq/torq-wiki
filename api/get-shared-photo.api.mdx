@@ -1,0 +1,72 @@
+---
+id: get-shared-photo
+title: "The vehicle photo of a share link"
+description: "No sign-in needed; answers like GET /shared/{token} for invalid links. The vehicle photo, re-encoded as a JPEG of at most 1600 px on its longer side without EXIF or other metadata. 404 when the link doesn't include the photo, the vehicle has none, or it can't be decoded (HEIC/HEIF); for a valid link that 404 doesn't count as a failed attempt. Use vehicle.photo_url of GET /shared/{token}. API level 32."
+sidebar_label: "The vehicle photo of a share link"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"The vehicle photo of a share link"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/shared/{token}/photo"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+No sign-in needed; answers like GET /shared/\{token\} for invalid links. The vehicle photo, re-encoded as a JPEG of at most 1600 px on its longer side without EXIF or other metadata. 404 when the link doesn't include the photo, the vehicle has none, or it can't be decoded (HEIC/HEIF); for a valid link that 404 doesn't count as a failed attempt. Use vehicle.photo_url of GET /shared/\{token\}. API level 32.
+
+**Operation error codes:** `auth.throttled`, `not_found`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./get-shared-photo.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./get-shared-photo.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./get-shared-photo.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      
