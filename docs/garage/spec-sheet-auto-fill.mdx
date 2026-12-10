@@ -36,6 +36,8 @@ flowchart LR
 3. **Extraction:** Gemini extracts candidate values and cites the exact search result URL.
 4. **Verification:** torq validates every value against the raw source text before pre-filling the form.
 
+Since `v1.33.2`, each user can start `10` spec lookups and `10` service plan lookups per hour, and at most `2` lookups run on the server at the same time. Beyond that, torq answers *Too many attempts* until a slot is free again. This keeps your Tavily credits and Gemini quota from being used up.
+
 ## Values without guessing
 
 A value is kept **only** if its cited source is one of the search results **and** the exact value appears with its unit in that result's text (for example `6,5 Liter` for `6.5 L` or `110 Nm`). Tyre pressure ranges such as `2.2–2.4 bar` only count if written as a range in the source. Everything else stays blank.

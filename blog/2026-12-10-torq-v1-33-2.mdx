@@ -1,0 +1,34 @@
+---
+slug: torq-v1-33-2
+title: "torq v1.33.2: Security fixes"
+date: 2026-12-10T18:00:00+01:00
+authors: [marek]
+tags: [release, security]
+description: "torq v1.33.2 fixes five security issues: limits on password and second-factor checks, limits on spec auto-fill, API token answers that respected their scopes, and reminder emails only to confirmed addresses. Please update."
+---
+
+torq v1.33.2 fixes five security issues found in a review of the code. None of them lets someone without an account into torq, but please update soon, especially if your instance is reachable from the internet or has several users.
+
+{/* truncate */}
+
+## What's fixed
+
+- **Second-factor codes:** one sign-in could test far more than five two-factor codes when they were sent at the same moment. Attempts are now counted before a code is checked. ([GHSA-xg6v-jc55-8pq7](https://github.com/app-torq/torq/security/advisories/GHSA-xg6v-jc55-8pq7))
+- **Changing your password:** wrong current passwords had no limit. They now count towards the same limits as sign-in. ([GHSA-6xfr-gq4q-mfxc](https://github.com/app-torq/torq/security/advisories/GHSA-6xfr-gq4q-mfxc))
+- **Spec auto-fill:** with Tavily and Gemini keys set, any user who could edit a vehicle could use up your API credits. Lookups are now limited per user and per instance. See [Spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill). ([GHSA-wqxx-x2h3-pg4j](https://github.com/app-torq/torq/security/advisories/GHSA-wqxx-x2h3-pg4j))
+- **Scoped API tokens:** a token for sending readings got the vehicle's VIN, plate and reminders in its answers. Answers now contain only what the token's scopes cover. See [Automating torq](/docs/notifications-and-apps/automating-torq). ([GHSA-x852-72m5-wh45](https://github.com/app-torq/torq/security/advisories/GHSA-x852-72m5-wh45))
+- **Reminder emails:** they were also sent to addresses nobody had confirmed, so a user could sign a stranger up for them. They now go only to confirmed addresses. ([GHSA-gm44-xm7m-gcx3](https://github.com/app-torq/torq/security/advisories/GHSA-gm44-xm7m-gcx3))
+
+The release also checks the "local sign-in for administrators only" setting again when a two-factor sign-in completes, and lets each user run only one vehicle sharing attempt at a time.
+
+## Confirm your email address
+
+If you get reminder emails, check **Settings → Email notifications** after updating. Addresses you entered yourself and never confirmed now show a note there and on the other settings pages: click **Send confirmation email** and open the link. Addresses an administrator entered for you count as confirmed already. Confirmation emails now only need email and `TORQ_BASE_URL` to be set up; the password reset switch no longer matters. See [Confirming your email address](/docs/access-and-branding/password-reset#confirming-your-email-address).
+
+## Upgrading
+
+This release has no database migration. As always, [take a backup](/docs/operations/data-and-backups) first, for example with `docker exec torq /torq backup`, then pull `ghcr.io/app-torq/torq:1.33.2` or `:latest`.
+
+Existing mobile app versions keep working without changes. API users find the additive level 33 change and the new limits in [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#confirmed-addresses-for-reminder-emails-api-level-33).
+
+Full release notes: [torq v1.33.2 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.33.2).

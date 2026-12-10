@@ -92,7 +92,7 @@ Store `Bearer torq_pat_...` as `torq_api_token` in `secrets.yaml`, then call `re
   </TabItem>
 </Tabs>
 
-The response returns the updated vehicle and its recalculated reminders. See [`POST /vehicles/{id}/odometer`](/api/quick-update-odometer).
+The response returns the updated vehicle and its recalculated reminders, limited to the token's scopes (since `v1.33.2`): without `reminders:read` the reminder list is empty and `reminder_counts` is zero, and without `vehicles:read` the vehicle shows only its name, type and readings (VIN, plate and technical data are `null`). See [`POST /vehicles/{id}/odometer`](/api/quick-update-odometer).
 
 :::note[Back-dated and decreasing readings]
 Odometer readings are normally non-decreasing. If a sensor occasionally reports a stale or lower value, torq rejects it with `validation.failed` unless you explicitly pass `"allow_decrease": true`.
