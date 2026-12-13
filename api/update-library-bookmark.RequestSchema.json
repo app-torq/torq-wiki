@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"page":{"type":"integer","description":"Page number, from 1; at most the document's page_count once it has been indexed."},"label":{"type":"string","description":"At most 200 characters after trimming."}},"additionalProperties":false,"title":"LibraryBookmarkInput"}}}}}

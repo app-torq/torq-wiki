@@ -1,0 +1,72 @@
+---
+id: upload-library-document
+title: "Upload a PDF to the reference library"
+description: "Multipart form. The fields title, note and vehicle_id must come before the file part; parts after the file are ignored. A document of a vehicle needs library.write on it; a general document (no vehicle_id) needs library.manage. The file is checked for the PDF header (otherwise 415 library.not_pdf) and may be at most library_max_upload_mb (otherwise 413 library.too_large with params.max_mb). The document starts with status queued; its pages are indexed in the background. API level 34."
+sidebar_label: "Upload a PDF to the reference library"
+hide_title: true
+hide_table_of_contents: true
+api: eJztWltvG8cV/isH+xLSWK4k23mhigCK5bRq69iIlbiFZXCHO4fkRLsz65lZUowgoP+h/7C/pDhnZi+8KHKK9qFA/CCTczlz5ly+cxneJ6ZGK7wy+kom06SpSyPkX9XcCru9NEVTofZJmkh0hVU1rUumyZum9KoW1sPC2CqD6xXCQmEpHXjlS0xBG48gtIQ1rlRR4kxJqBrnoTAVwhwXxiJ43lYiEKlz/utALDzafkpYBLXUxqLM4AJkZAnMAkRLHDSidFAGrrONVR7BaFD+HAQsUaMVZb91pM2ArfHe7kposcT2TiWCclCssLhFSbdlzt5dfgcrFBItjIxfod0oh/Dy7OuOijZ+VsvFmGVQiS3MEYSHyjjfrplV4m4W5D2r5ruEXnSEvDGzUtglwkb5FclIVC6jrdV8HLjsLuY8S5AXOi984+Bzgw3Kc1DeQS2W6IJAtcQ7lKA0X2cuitulNY0mEb+7ghLXWMKLl9mNvtHPnr1DWynnlNHTZ88g3xFzDkBLLiwKWCun5qpUfruzbq1wE5e9bW0N0FpjoTASHS8WjV9lC2PnSkrUeQq5xMpkQTxuVhqSPw3vCXg41ImKBteiVJLPyhZClSjzJE3uJt7YzxNRFOhcMk0qrOZo+wmHmEyTIeP9XN1JYbCEZZCkicOiscpvk+nH+6Qw5lbhReNXyfTjp4f0PpmjsGi7kU9pYvFzg85/a+Q2md7zV2VRJlNvG0yTwmhPjje9T6rW107I1yZSeEHDrlhhxZ/8tiauzfxnLMhVe1ofEzLg5FOa1Jbc3Ct0vIN8dLDVeav08sDLz/71j38+Pz2FYiWsKDzazjmtqiqll+cgcSGa0jvwpndZLapgrabxkNVykSUPaUKI8PSZF9FHnp/uHMwUep99mg75RVz/lYOry3PAqvZbMBZMpbyPznyIDnwSi+1pXgkHzn/drbOkU+YblEpcB4qirktVsHme1HKRPPC/ztbYOybsHaTFXedgPg58I0mTPdcYjHSekaTJgWMkbI6uNtoF83h+ekb/7V72lUXhUQ7uQ2uG9/jZ0cIvtcxW3ofW2c0coXBEAS2IWVygRV1gqwgYDbFsnO0xoEhkA5NKo1tESw1GMCNbJv9Wv+BsvvXokjQhHJ0VpuHAyKA6i9Y+83hHg840tsDuw6wWfkXfGJOJtFBlY2nB3JjbStjbjl4R5DybbwNT7XdBk00t+y8RxMOXQugZStV+lFiiP+L5O66jtMcl2sdc62O3IE10U5ZE7VEnYxV0gWiOpdFLQoVzoK2P+BqMRFm2FNyYXe8RbHoUQB6GivoiWDBWLZUWZQ9WfPBAxUdFNND64fz+Oe841C4opMJ8G+ItA+ZpzH2yluSe7Xwp6RZe8c4TRIp5SRcDi4VZauVQApGDkSuE7le/ffVDkHI00Cfl9WGFwzytIGRfWFNNIaAPnbnBuRTrAdlg7l+kC1pJmRqd8AHnlxc/gUO7RssWo6raWIZqVaJrIZxmIvaFQ4NXPXneVVQCp0Y4jalR2iknBVNYGLHcohw5VbGN1kovxylYFJJDSADOECqiK3+BKHs7iARSEMNMCEYtXjeajiKlpl0iiLqw29rTrg7WVYWm8f0AewJnKXo57kJem1cyv3uAc9TUdzHoNwJC49DCZmVASElmOMCFCAabFWpo9K02G03SDGAVxDmAu2OuPgDAY9MDSBxw3SnkONMfiJ0d+CqFIwxja2edB9ZaiO1PnhtTotBHTbsQZYmWc/9iJfRyDyJHR6oV12JhuleNPIKf446viPe/mbOw7xHO4uR/zFqP5sl+QdnmOzF/PEw3LqJjhAonFjPsJFRQhSn+6sQWNivhYUO8b6whlHWIcJhK0U1QFCvoSt7/WjbDpxyG2zD8xF7i7XArjz4JKpeGU9keQ1LAbJnBQZKXwatSoaZM3QrtSuERVJvsUuH+dLb1Du2E1w6ohwqOxCikZLgU5bvdWmPXRznqUQn79Hk/ibLhIBpq7o5vCRU6J5btXS16u51xZTL7FVaosApG1xrla9ZOtEQvlpxrR0slheCdR00Fn+Oy7ha3yXSvhOR0usG+lKRqb2chlZT9qp3S8mDtoMQ83BJKzYM9w1Kh2/S/Lxmohq3Qrww1jWrjQipMYT85iSROWixwXCBTVA+CbGxJy0StTtZnCVFqy+f35Gyt/fdFdGcpolZ/we2BpXxrzYaijkMWXgbfGz354+triFW2A1E6w30eNqXYuvnb5Jok+ENYNIWzjLPqZBoPp4jBWWVCkp5F6hxEB/V8x9zK+/qAtfdhE3hzi5pTJ3j39v01nJCCTkqzVBwCw5hD39ShfXOT8I6bZApkuBm8vqNoHijQHXaZj1eiCzBgcQhgJoldUatronbI7P7i9mrfGVtREA03r4WfZVl2eLnC1Ci5ZRTuF6M3lWTv0XtFNcDkm36Bg1FtcaHuoKM7/tKrQdc8cuAJ8MkFa08pVM+AxKKkBld0Dh6cOGITRhTJiaMpexJlcxXlC9ZNaSYlNbSlCI+E3l2pnIdWgLHWVGRqwWJBlB6tFl6tCQcfOAlZmEGXhUVILHK5aWMD6cXLo6H5h9fvr/k6ZsEiSkGAw3IxWRlHgm2rrUpQKqYFlbvE5eXV38FiLRQ1Z0RxS/K68tS6bKgWmG9ZsBucg6hr3sGQSpxVZs591rqO7T4ya9Q+BsLs2TOI/sXEeGM+dIgcgrswWYdaQn7gWTnH3jXabeuTQYfKUacYyFeNhT+9vrjM4KKuHdPixBWKGLecWrL82T3yPf/I+8PDxUhZwkFOlzFW/cJ3mcK3bN3wB17wTX4OrilWPUwwQmgTqqrO8K6D6eJdrSzGFtiLU5Bi21dWJBlioRCaWr0W14Yaxg0ZGOQnFZ5Eabk8g4vGmyrGz3g72scgRYTcnl85GOVDR8zHEJKvnQNErYLBu/y8T3Fc9BOqOvwKq85F8kMfyaMFcGB0pPnwiXvGf37/9vsgfAEypB2haMnvb0KiQ8q4v+HMhT7eHMaNmySFm5hw8Oosyx4eHvJxCpqsA2prHIEdW0p3B5aORd9YHTvFjRa9laLMYfTy9GycQh5VmVWipHZpnDoNvpyT01gtyhxGX5+ejnfEFK/GFenV5c6RFB25lmdiL8fnrcV3hjNcXTi7yGIRNgs2FMwzzIT2A1VplfDFikm+GGedPgYBPWf0cWzSIYN1NRZqoQrqtwo9SGS77SExyUOR67gQ4xKEOi3KTyGvm3mpCmqRh5Qlh5HQW3YvlBOluYAbkzvmQlZK5z3tPj/JuW8SOOtHQfREe+V1sddNYSmsWOJko+RwXzCw4SNLgApiOqV1kxb3jA5pvN/rPLWgohyIuWk8PRUN52PJUwj9lefqQGi3IUQb6rZUtwgCouroLHo+4leNsj+u9fj9q7cE914yWvUOohcLqm9OU0e/o3pM1EaX2z556a5lCGgidxl8WDGKh/KbX9ocemhqDiCF0RIWovDUu1DW+TQQ3Tf/9vRqISacjHToSsBXlmZDb0lkSozNLt46XrpaiBnvmrXlzYFxO8R82Jc9ez4eWNJN4hBvkl2xPmJJrcBU0ISgByjlYMVS7yLcYO8T+onVhgBrSiqG0bWmMiqM8y48aboUhPeiWHFem8JPV9/HLKFA7RBqKlDGLK4SFx6IQ7OArr0+7Z5JKfrFYJFTXyLIOH4kD6DeTQreeFEG/ziN6PzKVLXw8aWNQPqD8iulIY8ZdZ7GhkPYFqqhNbLGpxTdOqGkgRs+ru9CKUepkVmjDB1F0o+k64PGTedpYecc6T3XQavwlKWhTZxu+aD+QYWC2mh9IcpGGp52e6ngFqQhyVN3KFBbCS1L7BpG66AopdtNm5VxCINcaoCatXHRe3nXNMT7ME/SX1qzySguLEwWk7OcBEB7Oyul11NGFjK/gPIoObsQtZp12+ZbyCmROVHaecrMAupb5dDRpNHxDbfNg0oUnE9RLiulG3hj2t6NdCJqwbpWZH3O7KQMEj0WHhYofGPRZfA+1FlgSsmv6EKHLO8sO8tOYSXWSNo5xmd05ZenL8npUcQMTbjoqqcZV4ds55TextLozdU1VU2SYvFCoY1DXOgb5yuhB4t/DE1jwe828cnw4N1mPzG+71s0v//w4PcfHvxf/vAgVt30tnBSl0JxF4H7IPexbfIxGZh/1zj5lCZU+dH0/f1cOPzRlg8PNPy5QUs/N/hE7Rmr6K0g/NogCfYxaFm9Cu4z4bfnQcfqyA8L+vbSBVcNg+UHzdGdFhA1MPg5M/yeoeLuZUKEmW7afwxMioPGzi03duIHYr6d0tsBFzudmDTySn+J86M77u9D1+jhoVsfph7dEQXYriZlfXp4ePg3ht4aeg==
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Upload a PDF to the reference library"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/library/documents"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Multipart form. The fields title, note and vehicle_id must come before the file part; parts after the file are ignored. A document of a vehicle needs library.write on it; a general document (no vehicle_id) needs library.manage. The file is checked for the PDF header (otherwise 415 library.not_pdf) and may be at most library_max_upload_mb (otherwise 413 library.too_large with params.max_mb). The document starts with status queued; its pages are indexed in the background. API level 34.
+
+**Permission:** `library.write`  
+**Area visibility:** `library.view`  
+**Operation error codes:** `auth.forbidden`, `demo.uploads_locked`, `library.not_pdf`, `library.too_large`, `validation.failed`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./upload-library-document.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./upload-library-document.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

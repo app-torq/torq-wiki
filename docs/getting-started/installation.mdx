@@ -135,6 +135,40 @@ labels:
   </TabItem>
 </Tabs>
 
+## Scanned PDFs: the OCR image
+
+*Available since `v1.34.0`.* The default image has no text recognition, so the pages of scanned PDFs in the [library](/docs/garage/library) can't be searched. For that, torq publishes an opt-in image variant with `tesseract` (English and German) and `pdftoppm`:
+
+| Tag | Content |
+|---|---|
+| `ghcr.io/app-torq/torq:X.Y.Z-ocr` | Release `X.Y.Z` |
+| `ghcr.io/app-torq/torq:latest-ocr` | Latest stable release |
+| `ghcr.io/app-torq/torq:preview-ocr` | Latest release candidate |
+
+It runs the same `/torq` binary with the same `/data` volume and user, so you can switch between the two images at any time. It is about `340` MB instead of under `30` MB. Text recognition stays off until you set `TORQ_OCR=true`:
+
+```yaml title="docker-compose.yml"
+services:
+  torq:
+    image: ghcr.io/app-torq/torq:latest-ocr
+    environment:
+      TORQ_OCR: "true"
+      # TORQ_OCR_LANGUAGES: eng+deu
+```
+
+torq recognises pages without text in the background, one page at a time, with tesseract limited to one thread (about one CPU core while it works) and up to two minutes per page step. On the default image, `TORQ_OCR=true` only logs a warning.
+
+For other languages, build a derived image that installs the tesseract language package and set `TORQ_OCR_LANGUAGES`, e.g. `eng+deu+fra`:
+
+```dockerfile
+FROM ghcr.io/app-torq/torq:X.Y.Z-ocr
+USER root
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends tesseract-ocr-fra \
+ && rm -rf /var/lib/apt/lists/*
+USER 65532:65532
+```
+
 ## Updating torq
 
 Back up `/data` first (see [Data and backups](/docs/operations/data-and-backups)), then pull and recreate the container:
@@ -150,6 +184,6 @@ Database schema migrations run automatically on startup, and torq saves an autom
 
 | Resource | Requirement |
 |---|---|
-| **Disk** | ~30 MB for the image, plus your SQLite database and uploaded photos/PDFs |
+| **Disk** | ~30 MB for the image (~340 MB for the [OCR variant](#scanned-pdfs-the-ocr-image)), plus your SQLite database, uploaded photos/PDFs and library documents |
 | **Memory** | Well under 100 MB of RAM in normal use; an online vehicle catalog update briefly uses up to ~200 MB |
-| **Network** | Runs completely offline; internet access is only needed for webhooks, SMTP email, online catalog updates, or optional spec-sheet auto-fill |
+| **Network** | Runs completely offline; internet access is only needed for webhooks, SMTP email, online catalog updates, optional spec-sheet auto-fill, or the optional WebDAV import |

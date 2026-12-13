@@ -13,8 +13,10 @@ Everything torq stores lives in a single directory: `/data` inside the container
 |---|---|
 | `/data/torq.db` (`+ -wal, -shm`) | SQLite database in WAL mode |
 | `/data/attachments/` | Uploaded photos, manuals, and invoices |
+| `/data/library/` | PDFs in the [library](/docs/garage/library) (since `v1.34.0`); their page text, captions and bookmarks are in the database |
+| `/data/tmp/` | Temporary files during uploads and text recognition, removed afterwards |
 | `/data/backups/` | Backup archives (`torq-backup-*.tar.gz`, see below) and the automatic database copies taken before each schema upgrade (`torq-NNNNN-*.db`, newest `3` kept) |
-| `/data/secret.key` | Encryption key for 2FA authenticator secrets and SMTP passwords |
+| `/data/secret.key` | Encryption key for 2FA authenticator secrets, SMTP passwords and users' WebDAV app passwords |
 
 Since `v1.21.1`, torq keeps `/data` readable by its own user only (`0700`, database files `0600`) and tightens older installs at start. Back up as root or as the same user.
 
@@ -30,7 +32,7 @@ Never back up `torq.db` alone without `secret.key` (or the entire `/data` volume
 Copying `/data/torq.db` with `cp` or `tar` while torq is writing can produce an incomplete or corrupt database. Let torq write the backup, or stop the container first.
 :::
 
-`torq backup` writes a backup archive while torq keeps running. The archive (`.tar.gz`) holds a consistent snapshot of the database (`torq.db`), the uploads (`attachments/`) and `secret.key`; not older archives and not the pre-upgrade copies.
+`torq backup` writes a backup archive while torq keeps running. The archive (`.tar.gz`) holds a consistent snapshot of the database (`torq.db`), the uploads (`attachments/`), the library files (`library/`, since `v1.34.0`) and `secret.key`; not older archives and not the pre-upgrade copies.
 
 <Tabs>
   <TabItem value="volume" label="Into /data/backups" default>

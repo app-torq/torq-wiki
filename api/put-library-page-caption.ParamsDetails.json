@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer"}},{"name":"page","in":"path","required":true,"description":"Page number, from 1.","schema":{"type":"integer","minimum":1}}]}

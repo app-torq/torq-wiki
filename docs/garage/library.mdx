@@ -1,0 +1,107 @@
+---
+title: Technical Reference Library
+sidebar_label: Library
+description: "Keep workshop manuals, wiring diagrams and service bulletins as PDFs in torq, search their pages in full text, add captions and bookmarks, recognise scanned pages with OCR, and import PDFs from Nextcloud or any WebDAV server."
+---
+
+*Available since `v1.34.0` · Found under **Library** in the navigation.*
+
+The torque spec for that caliper bolt is on page 412 of a 900-page workshop manual, and the wiring diagram for the trailer socket is somewhere in a service bulletin. The library keeps the PDFs you work from in torq and makes every page searchable, so you find the page instead of the file.
+
+## Documents
+
+A library document is a PDF that belongs either to **one vehicle** or to **All vehicles** (a general document, such as a torque table or a fluid chart that applies to the whole garage).
+
+- **Upload PDF** asks for the file, a **Title** (the file name unless you type one), an optional **Note**, and the **Vehicle** it belongs to, or **All vehicles**.
+- Each document shows its vehicle, page count, where it came from (*Uploaded* or *Imported via WebDAV*) and when it was added.
+- **Edit** changes title, note and vehicle; **Download** returns the original file; **Delete** removes the document with its page index, captions and bookmarks.
+- Deleting a vehicle deletes its library documents. General documents stay.
+- Uploads are limited to `200` MB per file by default (`TORQ_LIBRARY_MAX_UPLOAD_MB`, see [Configuration](/docs/getting-started/configuration#library)). This limit is separate from the one for attachments.
+
+The **Vehicle** filter above the list shows all documents, the documents of one vehicle together with the general ones, or **Only for all vehicles**.
+
+### Indexing
+
+After the upload, torq reads the text of every page in the background. The status moves from **Waiting for indexing** to **Indexing…**, and on servers with [text recognition](#scanned-pdfs-and-ocr) through **Recognising text…**, to **Ready**. A document that **Could not be read** says why: the PDF is unreadable, password-protected (remove the password and upload it again), reading it took too long, or its file is missing from the data directory.
+
+**Index again** queues a ready or failed document once more. Indexing that is interrupted by a restart picks up again when torq starts.
+
+torq rebuilds the text from the position of each word on the page, so words are found even in PDFs that contain no space characters (common in LaTeX output and journal layouts), and ligatures and accents are normalised.
+
+## Searching the library
+
+Type at least 2 characters into **Search the library**. Each hit is a page: the document, **Page N**, an excerpt with the match, and a **Caption** badge when the [caption](#captions-and-bookmarks) matched. Opening a hit opens the viewer on that page.
+
+- All words must match, in any order; `"quoted phrases"` match as written.
+- Words match from their beginning (`calip` finds *caliper*), case and accents are ignored. There is no stemming: *bolts* doesn't find *bolt*.
+- The **Vehicle** filter applies to the search too.
+- **Search in documents** limits the search to the documents you tick, for example to the one workshop manual you're working from. None ticked searches all of them.
+- When there are many hits, torq shows the best ones and asks you to refine the search.
+
+Library pages also appear in the [garage search](/docs/garage/search) and the `Ctrl/⌘+K` palette.
+
+## Reading a document
+
+The viewer shows the PDF in the browser and scrolls continuously through all pages. The page field and the address follow the page you're reading, so a link copied from the address bar opens on that page.
+
+- **Previous page** / **Next page**, the page number field, and the `←` / `→` keys jump between pages.
+- **Zoom out**, **Zoom in** (`50 %` to `300 %`), and the percentage button, which returns to **Fit to width**.
+- **Document outline:** when the PDF has an embedded table of contents, its chapters and subchapters appear in a sidebar (beside the document on wide screens, opened from the toolbar on smaller ones). PDFs without an outline show no sidebar.
+- **Highlighting:** a document opened from a search hit highlights the matches on the page. **Highlighting: *term*** next to the pager clears them. Text that came from OCR can't be highlighted, because its position on the page isn't known.
+- Page text can be selected and copied.
+- A page without text shows a hint that the search can't find it, and whether text recognition is available on this server.
+
+### Captions and bookmarks
+
+The **Caption and bookmarks** panel above the document (collapsed until you open it) belongs to the current page:
+
+- **Caption:** one per page, up to `500` characters, such as *rear light wiring, trailer socket*. Captions are searchable right away, so diagrams and scans without text can be found too.
+- **Bookmarks:** any number per page, each with an optional label. The bookmark list jumps to the page.
+
+Captions and bookmarks are shared with everyone who can see the document.
+
+## Scanned PDFs and OCR
+
+A scanned manual is a series of images, so its pages have no text to search. The document list shows how many pages have none (*12 of 340 pages have no text*), and the viewer marks those pages.
+
+- **On servers with text recognition**, **Index again** recognises the text on those pages. The administrator turns it on with the OCR image variant (see [below](#for-administrators)).
+- **Without it**, run the scan through a tool such as [OCRmyPDF](https://ocrmypdf.readthedocs.io) before uploading.
+- Either way, a [caption](#captions-and-bookmarks) makes a page without text findable.
+
+## Importing from Nextcloud or WebDAV
+
+When the administrator has connected a WebDAV server (Nextcloud, ownCloud, OpenCloud or another WebDAV share), PDFs can be copied from there into the library.
+
+1. Under **Settings → Sign-in & security**, enter your **User name** and an **App password** for that server and click **Check and save**. torq checks them with the server before storing them. In Nextcloud, create the app password under **Settings → Security → Devices & sessions**, so you can revoke it on its own.
+2. In the library, click **Import from *Nextcloud / WebDAV*** (the administrator can rename it).
+3. Browse the folders, tick the PDFs (the selection is per folder), choose the vehicle or **All vehicles**, and import.
+
+Each file gets its own result; a file that fails doesn't stop the others. The imports are ordinary library documents marked *Imported via WebDAV* with their path on the server. torq copies them once: the originals stay untouched, and there is no sync.
+
+**Replace** changes the stored credentials, and removing them deletes the user name and password. Removing works even after the administrator has turned the integration off. Documents you already imported stay.
+
+## Who can see and change documents
+
+Four [role permissions](/docs/access-and-branding/roles-and-permissions#library) control the library:
+
+| Permission | Allows |
+|---|---|
+| **See the library** | The Library page, its search, and library hits in the garage search |
+| **Add and edit library documents, page captions and bookmarks** | Per vehicle: upload, import, edit and reindex a vehicle's documents; captions and bookmarks |
+| **Delete library documents** | Per vehicle: delete a vehicle's documents |
+| **Manage library documents for all vehicles** | Garage-wide: the same for general documents |
+
+Documents of vehicles a user can't see stay hidden from them. On upgrade, existing roles get the permissions from related ones: roles that see attachments can see the library, roles that can change or delete repair projects can add, edit and delete documents, and roles that manage repair lists can manage general documents.
+
+:::note[What is never shared]
+Library documents and their page text are never part of [public vehicle links](/docs/projects-and-sharing/public-vehicle-links) or their PDF, the [history PDF](/docs/garage/history-pdf), or the JSON and CSV exports.
+:::
+
+## For administrators
+
+- **Upload limit:** `TORQ_LIBRARY_MAX_UPLOAD_MB` (default `200`).
+- **Text recognition:** run the `-ocr` image variant (`ghcr.io/app-torq/torq:X.Y.Z-ocr`, `:latest-ocr`) and set `TORQ_OCR=true`. See [Installation](/docs/getting-started/installation#scanned-pdfs-the-ocr-image).
+- **WebDAV import:** `TORQ_WEBDAV_INTEGRATION=true` and `TORQ_WEBDAV_ENDPOINT`. See [Configuration](/docs/getting-started/configuration#library).
+- **Storage and backups:** library files live in `/data/library/`, their page index in the database; [backups](/docs/operations/data-and-backups) include both.
+- **Demo mode:** uploads, imports, edits and deletes are off.
+- **API:** `/api/v1/library/…` from API level `34`; see [API and apps](/docs/operations/api-and-apps).

@@ -1,0 +1,73 @@
+---
+id: list-web-dav-files
+title: "Browse your WebDAV account for PDFs to import"
+description: "Lists the folders and PDFs (by name or content type) directly inside path, folders first, then by name, using the caller's stored credentials. Errors: 404 webdav.disabled (integration off), 409 webdav.not_configured (no stored credentials, or they must be entered again), 422 webdav.credentials_invalid (the server rejects them), 422 webdav.path_invalid, 404 not_found (no such folder), 502 webdav.unreachable and 502 webdav.listing_too_large. API level 34."
+sidebar_label: "Browse your WebDAV account for PDFs to import"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Browse your WebDAV account for PDFs to import"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/library/webdav/files"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Lists the folders and PDFs (by name or content type) directly inside path, folders first, then by name, using the caller's stored credentials. Errors: 404 webdav.disabled (integration off), 409 webdav.not_configured (no stored credentials, or they must be entered again), 422 webdav.credentials_invalid (the server rejects them), 422 webdav.path_invalid, 404 not_found (no such folder), 502 webdav.unreachable and 502 webdav.listing_too_large. API level 34.
+
+**Area visibility:** `library.view`  
+**Operation error codes:** `webdav.credentials_invalid`, `webdav.disabled`, `webdav.listing_too_large`, `webdav.not_configured`, `webdav.path_invalid`, `webdav.unreachable`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./list-web-dav-files.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-web-dav-files.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-web-dav-files.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

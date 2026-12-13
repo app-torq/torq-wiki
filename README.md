@@ -37,7 +37,8 @@ The blog announces torq releases, not changes to this site. Its feeds (`/blog/rs
 - A post is short: the highlights in a few sentences each, with links to their docs pages, upgrade notes if any, and a link to the full release notes on GitHub. It doesn't repeat the whole changelog.
 - File name `blog/YYYY-MM-DD-torq-vX-Y-Z.mdx`, title `torq vX.Y.Z: <headline>`, `authors: [marek]`, `tags: [release]` (plus `security` for security fixes), and a `{/* truncate */}` after the first paragraph.
 - The GitHub release notes link back to the post.
-$1
+
+## Local development
 
 Requires Node.js 22 (see `.nvmrc`).
 

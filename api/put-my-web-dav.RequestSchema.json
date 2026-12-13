@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["username","password"],"properties":{"username":{"type":"string","description":"1–200 characters after trimming."},"password":{"type":"string","description":"1–1000 characters; an app password where the server offers them."}},"title":"WebDAVCredentialsInput"}}}}}

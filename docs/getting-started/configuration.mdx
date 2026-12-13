@@ -1,7 +1,7 @@
 ---
 title: Configuration
 sidebar_label: Configuration
-description: "Reference for all torq environment variables: data directory, public URL, trusted reverse proxies, upload limits, backups, SMTP email, single sign-on, the Android app, catalog and spec auto-fill."
+description: "Reference for all torq environment variables: data directory, public URL, trusted reverse proxies, upload limits, backups, SMTP email, single sign-on, the Android app, the library with OCR and WebDAV import, catalog and spec auto-fill."
 ---
 
 All configuration in torq is done through optional environment variables.
@@ -88,6 +88,22 @@ keytool -printcert -jarfile torq.apk        # "SHA256:"
 ```
 
 An invalid value stops torq at startup.
+
+## Library
+
+*Available since `v1.34.0`.* Settings for the [technical reference library](/docs/garage/library).
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `TORQ_LIBRARY_MAX_UPLOAD_MB` | `200` | Per-file upload limit in MB for library PDFs (`1`–`2048`), separate from `TORQ_MAX_UPLOAD_MB` |
+| `TORQ_OCR` | `false` | `true` recognises text on scanned pages. Works only in the [`-ocr` image variant](/docs/getting-started/installation#scanned-pdfs-the-ocr-image); on the default image torq logs a warning and leaves it off |
+| `TORQ_OCR_LANGUAGES` | `eng+deu` | Tesseract languages joined by `+`. The `-ocr` image includes English and German; other languages need a derived image |
+| `TORQ_WEBDAV_INTEGRATION` | `false` | `true` lets users import PDFs from one WebDAV server (Nextcloud, ownCloud, OpenCloud, …). Each user stores their own credentials under **Settings → Sign-in & security**. Off in demo mode |
+| `TORQ_WEBDAV_ENDPOINT` | *(empty)* | Absolute `http(s)` URL of the WebDAV root; `{user}` is replaced with the user's WebDAV user name, e.g. `https://cloud.example.com/remote.php/dav/files/{user}/`. Required when the integration is on |
+| `TORQ_WEBDAV_LABEL` | `Nextcloud / WebDAV` | Name of the server on the import button and in the settings |
+| `TORQ_WEBDAV_CA_FILE` | *(empty)* | PEM file with certificates to trust for the WebDAV server in addition to the system's: a private CA or the server's own self-signed certificate. Without it, a server with a self-signed certificate shows as unreachable |
+
+An invalid value, or the WebDAV integration turned on without a valid endpoint, stops torq at startup with a message naming the variable.
 
 ## Vehicle catalog
 

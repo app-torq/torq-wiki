@@ -33,6 +33,8 @@ const sidebars: SidebarsConfig = {
         'garage/accessories',
         'garage/tyre-and-wheel-sets',
         'garage/history-pdf',
+        'garage/reports',
+        'garage/library',
         'garage/importing-data',
       ],
     },

@@ -1,0 +1,74 @@
+---
+id: reindex-library-document
+title: "Index a document's pages again"
+description: "Puts a ready or failed document back into the queue (status queued): its text is extracted again and, where available, pages without text are recognised (OCR). Captions are kept. A document that is queued or being indexed is returned unchanged. Needs library.write on the vehicle, or library.manage for a general document. API level 34."
+sidebar_label: "Index a document's pages again"
+hide_title: true
+hide_table_of_contents: true
+api: eJztWeuP27gR/1cG+nJ2oNVuLukXb3HAXpJrt48kSLaXFtnAosWxxVuJVEjKXp/h/72YIfXwI5dc0U9F82Ejixxy3vOb0S4xDVrhldG3MpklFpWW+Pg3tbDCbl+aoq1R+yRNJLrCqoY2JrPkbesdCLAo5BaMhaVQFUqQcT8sRPEASnsDvkT43GKLMHFe+NaFX3I6A+UdeHz0oBzgo7ei8ChBrITSILRMYVOiRRBroSqxqDCFRqzQwUb50rQ+0AqLYLEwK60cSpi8efFumsELwZw6Xn7AxmdwM3DnS8GXBk6I/wUqvQIWHSUtWfSt1Sih1UUp9AplBq8RpYMqqCbbWOURjGYJ11iqgjg0tt9QCy1WCEtjQcAKNVpR9TxkcPP2FipcYwXPnmf3+l4/efIWba2cU0bPnjyB/OCmHIC23FgUsFZOLVSl/PZg31rhJm570xkV0FpjoTASHW8WrS+zpbELJSXqPIVcYm2ytqmMkG5emeIBZZ6kyeOFN/bzhSgKdC6ZJTXWC7TDgkNMZsn47mGt6QUZbWExkjRxWLRW+W0y+7hLCmMeFN60vkxmHz/t012yQGHR9m8+pUkjrKjRo3VMokVNNyuZpImiCxrhyyRNLH5ulUWZzLxtMU1cUWItktku8duGKbTHFdpkT4dGTlk9F6yeZPYxOdQOu/2JcpJPdJdrjHZEtEu+v/qe/juMkJuiwMajvGb/6F1PdF6XJWlSGO0puma7RDRNpQo22eUvjk7YnQpgFr9g4Q9E/Zh0RxNbjaVo9irw1a+cOeGIWXj78idQwZctLtGiLrDzZJiMfXWaHTHAhogBMOcfXvmKLK0NG3ypKpyz1dLEqV9xvth6dAkZdoXzwrScYDi25zG25xTbtN20tsD+YR5NHTIJHS1U1VrasDDmoRb2oT+vsCg8yvliG5jqfgtabBs5/IhhH34UQs9Rqu5RYoUeT3Wr5DnHOtBDv/6x35Amuq0qOu1Q/3dDCjl0lwVWRq8ceHMNRPqFbAITUVXdCW6aESfBCAOTzlulV7TCZjm3MBjqZPUcx8aqldKiAqIDouOLRyY+q6KR1U/XTwoNZ/ylabWExTZkaKVX13AFC1waG6484zvfenRXTGIBojpDSXxUUrjMTFwh9LCbqwwLGxz0q/r6wKWMbMvKKkSNsLSmnkFILnTnBhdSrEfHBnf/JlvQzq4YfcDFy5ufwaFdo2WPUXVjLBVXutxdA9aN3/JKTG3h0hBVX73vNhoBiABnMaGlvXFSMIWFCest6pFLkW21Vno1TY9xA9/ehfI3qHLwg3hACmJc6WDS1ZxW01UBPHTvUBd2S6l5eOVVjab1wwuOBC5hejXt9GV8iXajXPC5o4Rz1tUPc9DvTAitQwub0oCQktxwlBdiMtiUqKHVD9psNGkzJKugzlG6OxfqowR4bnmUEkdc9wY5z/QHYucgfVXCUQ5jb2ebB9a6FDvcvDCmQqHPunYhqgot1GILAYod3jE5AWSEK3tA9k1obNrzFfP97+Ys0H2Bs7j4H7M2ZPPkGJjv+R8xtxRt5c/gkBgYGRDHEYJzkAgt4xL/dGILGwLGG+J9Yw1lWYcIp0iJJEFRlND3Dv81NMO3nJbb8PortMTbKSm//WpSeWk85cchh6SA2SqDtaiUDCLGXAUvKoWaWhcrtKuER1A+ZDCFlXRfR1tv0V7w3tHpAaGTGoWUnC5F9fZAjqMY3Udc/A33/SyqlouoZf/s+ZZQo3Ni1clq0dvtXCw92vlvsELoOjhd55Sv2DrRE71YMZSOnkoGwUePmrqBAOAfcJvMjvqLNFkTl0OfQa3AwUbqN4ZdB33Hyd5R/3FKEvqQE5pxJ9ATfWtHQB1Fjb401EM3xgVAS8U7uYz3XnYR7S53Su4vY6fNDREV6qCb1lZEIxp1uX6a0LFdu/Se4qdz6aFp6o0vGvVX3J4Y/0drNlRIHLI+Mnht9MWfXt0BRQ46auMrZ0BjLDElCokW/nlxR0p5FzbN4GnWdVvhcioCoQ8j5c3j6VwXR/1bz1zpfXPC2vtABN48oGY0BG/fvL+DS9L5ZWVWiqtaeOfQtw3jL7hPmOI+mQH5YgavHqlAhxNIhkPmo0gkAOcgzurMJLErGnVHp50ye7y5E+0nY2uqi0HyRvh5lmWnwhWmQcldfpAvFmTqst6j94pg/cUPwwYHk8biUj1Cf+70W0WDvt93YbghuPskVDQwILGoaBwS/Z1fXjhiEyZUnImjGQcHAbSavNO6Ga3wWKPrLvjNlKtHpZyHToGxfVTkasFjQVQerRZerSm17RlXLA1rOmYO4oRY5A7SxoHBs+dnq+27V+/vWByzZBWlIMBhtbwojSPFdg1ULQhdaUEdLHH58vZfYLERylLqKx5IX7c8/2kJ3i+2rNgNLkA0DVNwliTOarMgtC6aJk5oyK1R+1jbsidPIMYXH8aE+Tggcgjhwsc61BLyk8jKuZyu0W67mOwHVNp4oFg1Fv786uZlBjdN4/gsxqJQxFLk1Ir1z+GRH8VHPlweBCNjCQc5CWOs+pVlmcGP7N3wR97wQ34Nri3KIU1whtAmNEq9490F18XHRtGojmoHPLsCKbZDs0SaIRYKoWFBQHBtHniyRokmv6zxMmrL5RnctN7UsSRG6YiOkxQd5I7iysEkHwdiPoWApw4uEI0KDu/y6wG1uBgn1Ej4Eus+RPLTGMmjB3Ctc2T58MQTxr+8f/M6KF+ADEgi9CH57j5gFzLG7p7BCD3eJyfA4j5J4T5iCN6dZdl+v8+nKWjyDmiscZTs2FN6GVg7YVoZh3utFoOXosxh8vzq6TSFPJoyq0W1NLaOS1chlnMKGqtFlcPkD1dX0wM1RdG4ybx9eXClNn7O7Tkf9nx63Xl87zjj3YWzyyz2VfPgQ8E9w0qYKFDjVQtflHzks2nW22NUo3POPo5dOoBS12ChlqoAbyjxDdi0Jw9YIw99q+PeirsKGp4oP4O8aReVKmgoGlBIDhOhtxxeKC+U5p5sSuGYC1krnQ9nD5Aj51FI4Gx4C2I4dDBeX3vdDFbCihVebJQc0wUHK0okoMEYLqQKYjqlfRdd3jM6IHN/NEzqkopyIBam5VH4eD12MYXQ33kG/EK7DWW0sW0r9YAgIJqO7rqGOIiuhuv6yfyR6N2BR8Pnzryj6sWKisd950AKL/pTz6na6Go7gJdeLEOJJnKXwYeSs3joqOvWkZge2oYLSGG0hKUoPI0jlHU+DYceu393e70UFwxG+uxKia+qzIaGveRKnJtdlDoKXS/FnKnmXcdy4twOMR+PWp9+Px150n3iEO+TQ7V+wZM6halgCUHfDJSDkrXeV7gR7VfsExsIAdZU1N+i61xlUhjnXUqFCl0KwntRlAxyU/j59nVECQVqh9BQzzFldVW49EAcmiX0o/QZhOQXql8sFjmNGoKO4yNFAI1jUvDGiyrEx1XMzi9M3QgfP45Qkv6gfKk05BFR52mcIQSy0OCskS0+o+rWKyUN3PB1w2CJvwzVZh2+Glkk+0gSHzRu+kgLlAssDFmvM3jK2tAmLnd80EigRkGTsaG3ZCdVK20sDlrBLUhDmqeBTzitFFpW2M+A1sFQSndEm9I4hBGWGmXNxrgYvUw1C/U+rJP2V9ZsMqoLS5NFcJaTAoi299JrcjIVm4j+oxmhC9GoeU+22EJOQOZSaecJmYWsb5VDR4tGh+TR46AKBeMpwrJSulE0pp1sZBPRCLa1Iu9z5gAySPRYeFii8K1Fl8H70GeBqQgX+FLogPKeZk+zKyjFGsk65/iMofz86jkFPYqI0ISLoXpF+D/6OcHb2Br9/faOuiZJtXip0MZX3Lsb52uhR5t5qsr4IbSJ37n4uZM/iB4j4t0wbvn/x9j//Y+xsTMlJV82FfkDzXBpVrCLc4aP3XyDPKWbNCRpMuOPX92w4VOaULdE23e7hXD4D1vt9/T6c4uWPsl+otmHVWRiHkhI5ehZJrOlqBz+hhtO3sVEN4UvcdyNKvR2NJdJ0jiIUTLZf9qnScCFo1FR+JY6IjmZLx7MX2hgQNOrk/nIA89H4gMdf5afg4FGxxv9pZHRWYrdLgxf9vt+f1j6IkUUsZecJNjv9/8GK1HMsA==
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Index a document's pages again"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/library/documents/{id}/reindex"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Puts a ready or failed document back into the queue (status queued): its text is extracted again and, where available, pages without text are recognised (OCR). Captions are kept. A document that is queued or being indexed is returned unchanged. Needs library.write on the vehicle, or library.manage for a general document. API level 34.
+
+**Permission:** `library.write`  
+**Area visibility:** `library.view`  
+**Operation error codes:** `auth.forbidden`, `demo.uploads_locked`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./reindex-library-document.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./reindex-library-document.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./reindex-library-document.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

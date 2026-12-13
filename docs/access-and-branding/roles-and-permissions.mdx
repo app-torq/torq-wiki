@@ -4,7 +4,7 @@ sidebar_label: Roles and permissions
 description: "Role-based access in torq: custom roles, view and edit rights per vehicle, hiding fields such as costs or notes, and sharing vehicles with other users."
 ---
 
-*Available since `v1.11.0` · Field visibility (`*.view`) since `v1.13.0` · User-initiated sharing since `v1.14.0`.*
+*Available since `v1.11.0` · Field visibility (`*.view`) since `v1.13.0` · User-initiated sharing since `v1.14.0` · Library permissions since `v1.34.0`.*
 
 Multiple people can share one torq garage without everyone seeing or changing everything. Administrators configure per role what users may change, which vehicles they can access, and which sections or fields of a vehicle are visible.
 
@@ -47,6 +47,7 @@ On vehicles a user can access, the role's **Sees** permissions control which are
 | **See notes** | Notes on service entries and accessories, project procedure notes, and [work log](/docs/projects-and-sharing/work-log) entry notes (entry dates, durations, and total time stay visible) |
 | **See attachments** | Photos and files on service entries, spec entries, projects, and accessories (the vehicle cover photo stays visible) |
 | **See VIN and license plate** | VIN and license plate across screens, exports, and emails |
+| **See the library** | The [Library](/docs/garage/library) page, its search, and library hits in the garage search |
 
 :::note[Rules for visibility and editing]
 - **Changing requires seeing:** A role cannot edit an area it cannot see. Enabling **Add and edit service entries** automatically enables **See the Service Logbook**; unticking a *See* permission unticks its matching edit permissions.
@@ -74,6 +75,8 @@ Apply to vehicles where the user has **Edit** access:
 - Delete projects
 - Add and edit accessories (including documents and photos)
 - Delete accessories
+- Add and edit library documents, page captions and bookmarks (a vehicle's [library](/docs/garage/library) documents)
+- Delete library documents
 - Manage the [public vehicle link](/docs/projects-and-sharing/public-vehicle-links) (only allowed to expose costs, VIN, license plate, accessories, tyre sets or repair projects if the role can see them)
 - Share own vehicles with other users
 - Export and print the vehicle history
@@ -83,9 +86,23 @@ Apply to vehicles where the user has **Edit** access:
 - Add vehicles
 - Manage service categories
 - Manage project priorities and tags
+- Manage library documents for all vehicles (the general documents in the [library](/docs/garage/library))
 - Update the vehicle catalog online
 
 Users, roles, webhooks, email server, and instance settings are always restricted to **Administrator**.
+
+### Library
+
+*Since `v1.34.0`.* When upgrading to `v1.34.0`, existing roles get the library permissions from related ones, so nobody loses or gains much by surprise:
+
+| Existing permission | New permission |
+|---|---|
+| **See attachments** | **See the library** |
+| **Add and edit projects** | **Add and edit library documents, page captions and bookmarks** |
+| **Delete projects** | **Delete library documents** |
+| **Manage project priorities and tags** | **Manage library documents for all vehicles** |
+
+The built-in **Member** role gets all four. A user who can't see a vehicle never sees its library documents; general documents are visible to everyone with **See the library**.
 
 ## Vehicle access scoping
 
