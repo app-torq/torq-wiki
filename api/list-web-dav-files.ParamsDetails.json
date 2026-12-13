@@ -1,0 +1,1 @@
+{"parameters":[{"name":"path","in":"query","description":"Folder relative to the account's root, without leading slash; empty or omitted for the root.","schema":{"type":"string"}}]}

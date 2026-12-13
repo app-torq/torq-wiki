@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer"}},{"name":"download","in":"query","description":"1 serves the file as a download (Content-Disposition: attachment).","schema":{"type":"string","enum":["1"]}}]}

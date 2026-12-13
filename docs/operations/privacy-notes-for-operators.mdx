@@ -21,6 +21,8 @@ All persistent data resides in `/data` (SQLite database and uploaded files — s
 | **Sessions** | Hashed session/API token, created/last-used/expiry timestamps (`30 days` of inactivity), client IP address, browser User-Agent, and app device name. Users can inspect and revoke these under **Settings → Devices**. |
 | **Vehicle data** | Vehicles (including VIN and license plate if entered), service entries, repair projects, parts, costs, accessories, reminders, notes, tags, and creator account reference |
 | **Uploads** | Photos and PDFs attached to vehicles, service entries, projects, and accessories, ZIP archives on spec sheet entries, plus vehicle cover photos and the instance logo |
+| **Library** | [Library](/docs/garage/library) PDFs with title, note, who added them, the WebDAV path they were imported from, their page text, captions and bookmarks. Never part of public vehicle links, the history PDF or the JSON/CSV exports |
+| **WebDAV accounts** | Per user who connects one: the WebDAV user name and the app password (encrypted with `secret.key`, never shown again), and when they were last verified |
 | **Public vehicle links** | Link token, visibility options, who enabled it, and last-opened timestamp (no visitor IP or tracking data). A vehicle photo shared through a link is re-encoded without its EXIF data (such as GPS coordinates). |
 | **Webhook deliveries** | Payload, HTTP status, and endpoint response for the delivery log |
 | **Sent emails** | Recipient address, subject, content, status, and SMTP server response (newest `500` entries retained) |
@@ -32,7 +34,7 @@ Failed sign-in attempts are rate-limited per IP and per username **in memory onl
 ## Browser storage & cookies
 
 - **One session cookie:** `torq_session` (`HttpOnly`, `SameSite=Lax`, `Secure` over HTTPS, `30 days` sliding expiry). Strictly necessary for authentication; no other cookies are set.
-- **Local storage:** Stores two non-personal UI preferences (`torq.installHint.dismissed` and `torq.repairs.view`). The PWA caches only the app shell for offline startup — never any vehicle or user data.
+- **Local storage:** Stores non-personal UI preferences only (`torq.installHint.dismissed`, `torq.repairs.view`, `torq.repairs.sort`, `torq.servicePlanCard.expanded`, and `torq.readingCharts.collapsed` for the folded charts on the Reports page). The PWA caches only the app shell for offline startup — never any vehicle or user data.
 - **Zero third-party assets:** No external fonts, analytics, trackers, or ads are loaded by the web app.
 
 ## Outbound network requests
@@ -44,6 +46,7 @@ torq never phones home, checks for updates, or reports telemetry. Outbound reque
 | **[Webhooks](/docs/notifications-and-apps/notifications-and-webhooks)** | Sends reminder/digest messages (vehicle name, maintenance item, instance name) to administrator-configured endpoints (Discord, ntfy, Gotify, Home Assistant, or custom URL). |
 | **[Email](/docs/notifications-and-apps/email-notifications)** | Sends reminders, summaries, reset links, and invitations via your configured SMTP server (contains recipient email, vehicle name, license plate if role allows, maintenance item, instance name). |
 | **[Catalog update](/docs/garage/vehicle-catalog)** | When triggered by an admin, downloads public vehicle data from KBA, GitHub, and RDW. No user or vehicle data is sent. |
+| **[WebDAV import](/docs/garage/library#importing-from-nextcloud-or-webdav)** | Only with `TORQ_WEBDAV_INTEGRATION=true`: torq connects to the one server in `TORQ_WEBDAV_ENDPOINT`, never to an address a user types, and follows no redirects. It sends the user's WebDAV user name and app password to list folders and download the PDFs they pick. Listings are limited to 4 MiB, files to the library upload limit. |
 | **[Spec sheet auto-fill](/docs/garage/spec-sheet-auto-fill)** | Only when `TAVILY_API_KEY` and `GEMINI_API_KEY` are set and a user clicks the button: sends make, model, chassis code, year, engine, and HSN/TSN to Tavily and Google Gemini; looking up service plan intervals also sends the names of the vehicle's service categories. No personal data. |
 
 ## User rights & deletion

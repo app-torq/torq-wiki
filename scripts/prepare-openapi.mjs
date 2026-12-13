@@ -16,6 +16,7 @@ const TAG_ORDER = [
   {name: 'Tyres & Accessories', description: 'Tyre and wheel sets, swaps, tread depth, and vehicle accessories.'},
   {name: 'Reports, Search & Import', description: 'Dashboard, garage search, cost reports, history exports, and data import.'},
   {name: 'Attachments', description: 'File and photo uploads linked to records.'},
+  {name: 'Library', description: 'Reference library: PDF documents, page search, captions, bookmarks, and WebDAV import.'},
   {name: 'Notifications & Webhooks', description: 'Outbound webhooks and email notification settings.'},
   {name: 'Users & Roles', description: 'Garage user accounts, invitations, roles, and vehicle access.'},
   {name: 'Public Sharing', description: 'Unauthenticated public vehicle share links.'},
@@ -30,6 +31,7 @@ function tagForPath(p) {
   if (p.startsWith('/users') || p.startsWith('/roles')) return 'Users & Roles';
   if (p.startsWith('/webhooks') || p.startsWith('/settings/email')) return 'Notifications & Webhooks';
   if (p.startsWith('/attachments')) return 'Attachments';
+  if (p.startsWith('/library')) return 'Library';
   if (p.startsWith('/reminders') || p.includes('/service-plan')) return 'Reminders & Service Plan';
   if (p.startsWith('/service-logs') || p.startsWith('/service-categories') || p.includes('/service-item-defaults')) {
     return 'Service Logbook';

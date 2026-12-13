@@ -56,6 +56,7 @@ Within `/api/v1`, changes are strictly additive: existing fields, routes, and er
 | `31` | `v1.32.0` | [Tyre set](/docs/garage/tyre-and-wheel-sets) files (`POST /tyre-sets/{id}/attachments`), `wheels_cost_cents` and `total_cents` on tyre sets, `service_log_id` on swaps, `instance.markdown` for [Markdown in notes](/docs/garage/formatting-notes) |
 | `32` | `v1.33.0` | [Repair projects and vehicle photo on public links](/docs/projects-and-sharing/public-vehicle-links#repair-projects) (`include_repairs`, `include_repair_diagnosis`, `include_photo`, `repairs` and `vehicle.photo_url` in the public record, `GET /shared/{token}/photo`), `include_photo` on the [history PDF](/docs/garage/history-pdf) and its email |
 | `33` | `v1.33.2` | `instance.email_confirmation`; [reminder emails](/docs/notifications-and-apps/email-notifications) only to confirmed addresses |
+| `34` | `v1.34.0` | [Library](/docs/garage/library) (`/library/documents` with file, pages, captions, bookmarks and reindex; `/library/search` with `document_id` and `general`; `/library/webdav/files` and `/library/webdav/import`; `/me/webdav`), the `library` kind in [`/search`](/docs/garage/search#api) (only when requested), `instance.library_max_upload_mb`, `instance.ocr`, `instance.webdav`, and the `library.*` permissions |
 
 ## Units in the API
 

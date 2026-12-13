@@ -32,6 +32,18 @@ Labels, dates, numbers, currency and units follow **your** preferences, exactly 
 The PDF never shows more than you see in the app. If your [role](/docs/access-and-branding/roles-and-permissions) hides costs, notes, attachments, VIN and license plate, or the service logbook or repairs, they are left out of the PDF too, whatever you tick.
 :::
 
+## Accessible PDF
+
+*Since `v1.34.0`.* The PDF is a tagged PDF that passes the PDF/UA-1 check of [veraPDF](https://verapdf.org), so screen readers read it in order and can move through it by headings:
+
+- the vehicle is the main heading; each part (profile, key specifications, service plan, service logbook, repairs, accessories, tyre sets, tyre swaps) is a section with its own heading, and each entry has a heading with its date, reading, title and amount;
+- parts and items are lists, and the vehicle profile is a table with the label as row header;
+- the document language is the language the PDF is written in, and PDF viewers show a title instead of the file name: the vehicle followed by *· Vehicle history report* (German: *· Fahrzeughistorie*), for example *VW Golf · Vehicle history report*;
+- the vehicle photo and the logo have a text alternative (*Photo of the vehicle: …*, *Logo: …*);
+- page footers, page numbers and dividing lines are marked as decoration and skipped.
+
+The layout is the same as before, and the text can still be copied.
+
 ## Sending it to yourself by email
 
 With [email](/docs/notifications-and-apps/email-notifications) set up, **Send by email** mails the PDF to your own confirmed address, with the same options as the download. Forward it from your mailbox to a buyer or workshop.

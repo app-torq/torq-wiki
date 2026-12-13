@@ -1,0 +1,74 @@
+---
+id: put-library-page-caption
+title: "Set or clear a page's caption"
+description: "An empty caption clears it. The caption is searchable at once (GET /library/search, match caption). The page must be within the document's page_count: 404 not_found otherwise, 409 library.not_indexed while the document hasn't been indexed yet (page_count 0). Needs library.write on the vehicle, or library.manage for a general document. API level 34."
+sidebar_label: "Set or clear a page's caption"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "put api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Set or clear a page's caption"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/library/documents/{id}/pages/{page}/caption"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+An empty caption clears it. The caption is searchable at once (GET /library/search, match caption). The page must be within the document's page_count: 404 not_found otherwise, 409 library.not_indexed while the document hasn't been indexed yet (page_count 0). Needs library.write on the vehicle, or library.manage for a general document. API level 34.
+
+**Permission:** `library.write`  
+**Area visibility:** `library.view`  
+**Operation error codes:** `auth.forbidden`, `demo.uploads_locked`, `library.not_indexed`, `validation.failed`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./put-library-page-caption.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./put-library-page-caption.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./put-library-page-caption.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

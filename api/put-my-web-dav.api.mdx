@@ -1,0 +1,70 @@
+---
+id: put-my-web-dav
+title: "Store your WebDAV credentials"
+description: "Checks the credentials with the configured WebDAV server first and stores them only when it accepts them; the password is stored encrypted. Rejected credentials answer 422 webdav.credentials_invalid, a server that can't be reached (network error, timeout, redirect, server error) 502 webdav.unreachable. Repeated failed checks answer 429 auth.throttled with params.retry_after_s. API level 34."
+sidebar_label: "Store your WebDAV credentials"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "put api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Store your WebDAV credentials"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/me/webdav"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Checks the credentials with the configured WebDAV server first and stores them only when it accepts them; the password is stored encrypted. Rejected credentials answer 422 webdav.credentials_invalid, a server that can't be reached (network error, timeout, redirect, server error) 502 webdav.unreachable. Repeated failed checks answer 429 auth.throttled with params.retry_after_s. API level 34.
+
+**Operation error codes:** `auth.throttled`, `demo.accounts_locked`, `validation.failed`, `webdav.credentials_invalid`, `webdav.disabled`, `webdav.unreachable`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./put-my-web-dav.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./put-my-web-dav.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,72 @@
+---
+id: import-web-dav-file
+title: "Import a PDF from your WebDAV account into the library"
+description: "Downloads one file with the caller's stored credentials and adds it like an upload: a document of a vehicle needs library.write on it, a general document (no vehicle_id) library.manage. The file is checked for the PDF header (otherwise 415 library.not_pdf) and may be at most library_max_upload_mb (otherwise 413 library.too_large with params.max_mb). The document has source webdav and source_path set to path, and starts with status queued. Other errors as for GET /library/webdav/files. API level 34."
+sidebar_label: "Import a PDF from your WebDAV account into the library"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Import a PDF from your WebDAV account into the library"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/library/webdav/import"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Downloads one file with the caller's stored credentials and adds it like an upload: a document of a vehicle needs library.write on it, a general document (no vehicle_id) library.manage. The file is checked for the PDF header (otherwise 415 library.not_pdf) and may be at most library_max_upload_mb (otherwise 413 library.too_large with params.max_mb). The document has source webdav and source_path set to path, and starts with status queued. Other errors as for GET /library/webdav/files. API level 34.
+
+**Permission:** `library.write`  
+**Area visibility:** `library.view`  
+**Operation error codes:** `auth.forbidden`, `demo.uploads_locked`, `library.not_pdf`, `library.too_large`, `validation.failed`, `webdav.credentials_invalid`, `webdav.disabled`, `webdav.not_configured`, `webdav.path_invalid`, `webdav.unreachable`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./import-web-dav-file.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./import-web-dav-file.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

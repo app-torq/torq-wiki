@@ -1,0 +1,33 @@
+---
+slug: torq-v1-34-0
+title: "torq v1.34.0: A searchable library for your manuals"
+date: 2026-12-13T18:00:00+01:00
+authors: [marek]
+tags: [release, security]
+description: "torq v1.34.0 keeps workshop manuals and wiring diagrams as PDFs you can search page by page, with OCR for scans and import from Nextcloud, charts distance and operating hours on the Reports page, and makes the history PDF accessible to screen readers."
+---
+
+The torque spec you need is usually on one page of a manual with several hundred. torq v1.34.0 adds a library that keeps your workshop manuals, wiring diagrams and service bulletins next to your vehicles and searches every page of them. The Reports page now charts distance and operating hours over time, and the history PDF can be read with a screen reader.
+
+{/* truncate */}
+
+## Highlights
+
+- **Technical reference library:** upload PDFs for one vehicle or for all of them, then search their pages. A hit opens the page with the matches highlighted. Captions and bookmarks make diagrams findable and mark the pages you return to, and the viewer scrolls through the document, zooms, and follows the PDF's own chapters. Scanned manuals can be searched with the optional OCR image, and PDFs can be imported from Nextcloud or any WebDAV server. See [Library](/docs/garage/library).
+- **Distance and operating hours over time:** the Reports page charts the odometer and hour meter readings of the period, as a running total or per day, week, month or year, with an optional trend line that shows the average rate. See [Reports](/docs/garage/reports#distance-and-operating-hours-over-time).
+- **Accessible history PDF:** the history PDF is now a tagged PDF that passes the PDF/UA-1 check, with headings, lists and tables that screen readers can follow. It looks the same as before. See [History as PDF](/docs/garage/history-pdf#accessible-pdf).
+
+## Security
+
+The image is built with Go 1.27.5, which fixes six vulnerabilities in Go's standard library (GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051, GO-2026-7052). Some of them are in code torq uses, such as file uploads, so please update. No configuration change is needed.
+
+## Upgrading
+
+This release has database migrations, which run automatically on start. As always, [take a backup](/docs/operations/data-and-backups) first, for example with `docker exec torq /torq backup`. Backups now include the library files.
+
+- **Roles:** existing roles get the new library permissions from related ones: roles that see attachments can see the library, and roles that edit or delete repair projects can do the same with library documents. Adjust them under **Settings → Roles** if you want it otherwise. See [Roles and permissions](/docs/access-and-branding/roles-and-permissions#library).
+- **OCR and WebDAV are opt-in:** text recognition needs the `-ocr` image variant and `TORQ_OCR=true` ([Installation](/docs/getting-started/installation#scanned-pdfs-the-ocr-image)); the WebDAV import needs `TORQ_WEBDAV_INTEGRATION` and `TORQ_WEBDAV_ENDPOINT` ([Configuration](/docs/getting-started/configuration#library)).
+
+Existing mobile app versions keep working without changes. API users find the additive level 34 changes in the [API Reference](/api/torq-api) and [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#reference-library-api-level-34).
+
+Full release notes: [torq v1.34.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.34.0).

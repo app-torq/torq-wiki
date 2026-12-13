@@ -1,0 +1,1 @@
+{"parameters":[{"name":"vehicle_id","in":"query","description":"Only this vehicle's documents, plus the general ones. A vehicle the caller can't see leaves only the general documents.","schema":{"type":"integer"}},{"name":"general","in":"query","description":"true returns only the general documents (and wins over vehicle_id).","schema":{"type":"boolean"}}]}

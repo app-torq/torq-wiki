@@ -1,0 +1,45 @@
+---
+title: Reports
+sidebar_label: Reports
+description: "The torq Reports page: maintenance and repair spending per period and vehicle, cost per distance or hour, and charts of distance driven and operating hours over time with trend lines."
+---
+
+*Found under **Reports** in the navigation · Distance and operating-hours charts since `v1.34.0`.*
+
+The Reports page answers two questions for the whole garage or one vehicle: what did maintenance cost, and how much was the vehicle used?
+
+## Filters
+
+- **Vehicle:** **All vehicles** or one vehicle.
+- **Period:** **This year**, **Last year**, **Last 12 months**, **All time**, or **Custom** with a start and end date.
+
+Both filters apply to everything on the page, the charts included.
+
+## Spending
+
+The tiles show the **Total spent**, the **Distance driven** or **Operating hours**, and the cost per distance or per hour (for [hours-only vehicles](/docs/garage/hour-meters)). Below them, the spending is broken down by source (routine service, self-repair projects, accessories, tyres) and by type (parts, fluids and consumables, other), and per vehicle in a table.
+
+Roles without **See costs** don't see amounts; roles without **See reports and the vehicle history** don't see the page (see [Roles and permissions](/docs/access-and-branding/roles-and-permissions)).
+
+## Distance and operating hours over time
+
+*Since `v1.34.0`.* The section at the end of the page charts the [odometer readings](/docs/garage/odometer-readings) and [hour meter readings](/docs/garage/hour-meters) in the period. It shows even when there were no costs. Click its heading to fold it away; the browser remembers the choice, and no readings are loaded while it is folded.
+
+### The charts
+
+- **Distance:** one line per vehicle with an odometer, starting at 0 at its first reading in the period, with a marker per reading and straight lines between them. The tooltip shows the date, the odometer reading and the distance since the start of the period. There is no summed line for the garage, since every vehicle is read on different days.
+- **Operating hours:** the same for each hour meter, shown only when a vehicle in the selection has one. Hours-only vehicles appear only here; vehicles with both appear in both charts in the same colour.
+
+### Controls
+
+- **Cumulative / Per period:** the running total, or grouped bars with the distance or hours per day, week, month or year and vehicle. Values at the period boundaries are interpolated between the neighbouring readings; the first and last bar count from the first and to the last reading in the period, and periods outside the readings have no bar.
+- **Interval:** **Day**, **Week** (weeks start on Monday and are labelled *Week of …*), **Month**, **Year**, or **Automatic**, which picks days up to a month, weeks up to about six months, months up to about three years, and years beyond, and shows which one it picked. In the cumulative view the interval only changes the axis labels. An interval that would produce more than about 1,100 bars (days over five years) can't be selected.
+- **Trend line** (cumulative view): a dashed line from the first to the last reading. The legend shows the average rate for the interval, for example *≈ 1,250 km/month*.
+
+### Good to know
+
+- **Units:** a single vehicle uses its own odometer unit, the whole garage your distance unit (see [Units and formats](/docs/garage/units-and-formats)). Hours are never converted.
+- **Corrections count:** deleted readings are left out and corrected readings use the corrected value.
+- **Limit:** at most `500` readings per vehicle in the period, the newest ones. A note under the chart says when older readings were left out; choose a shorter period to see them.
+- **Keyboard and screen readers:** each chart is one tab stop. `←` / `→` move between readings or periods, `↑` / `↓` switch vehicles, `Home` / `End` jump to the ends, and the tooltip is announced.
+- The charts use the existing reading endpoints of the API (`GET /vehicles/{id}/odometer-readings`, `GET /hour-meters/{id}/readings`).
