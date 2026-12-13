@@ -1,0 +1,70 @@
+---
+title: Inspections
+sidebar_label: Inspections
+description: "Record periodic technical inspections such as TÜV/HU, MOT, §57a, NCT or a state inspection in torq, with results, defects, reports, and a reminder before the next one is due."
+---
+
+*Available since `v1.35.0` · Found on the vehicle's **Inspections** tab once inspections are switched on.*
+
+Most vehicles have to pass a periodic technical inspection: TÜV/HU in Germany, the MOT in the UK, §57a in Austria, the NCT in Ireland, a state inspection in many US states. torq records each inspection with its result and defects, keeps the report, and reminds you before the next one is due.
+
+torq has no built-in country rules: you name the inspection and set its interval yourself.
+
+## Switching inspections on
+
+Inspections are **off** for every vehicle until you switch them on: open the vehicle, choose **Edit vehicle**, and tick **Inspections**. The vehicle then gets an **Inspections** tab.
+
+Switching them off again hides the tab and the reminders, but keeps the recorded inspections.
+
+## Inspection types
+
+Start with **Add inspection type**:
+
+| Field | Notes |
+|---|---|
+| **Name** | The name the inspection has where you live, such as *TÜV/HU* or *MOT* |
+| **Interval (months)** | 1 to 120 months, for example `24` for TÜV/HU on most cars |
+| **Remind days before** | When the reminder becomes *due soon*, 0 to 365 days before the next due date (default `30`) |
+
+A vehicle can have several types, for example the main inspection and a separate emissions test. Each type shows its latest inspection and its next due date.
+
+Deleting a type deletes its inspections with their defects, files and odometer readings. Repair projects created from defects stay.
+
+## Recording an inspection
+
+**Record inspection** asks for:
+
+- **Inspection type**, **Date**, and **Odometer**. The odometer raises the vehicle's odometer like a service entry and shows in the [reading history](/docs/garage/odometer-readings) as **Inspection**; change it in the inspection.
+- **Result:** **Passed**, **Passed with defects**, or **Failed**.
+- **Defects:** one line each. **Create repair project** on a defect turns it into a planned repair project that shows where it came from (*From inspection …*). This needs the permission to add and edit projects as well.
+- **Notes**.
+- **Next due:** the date plus the type's interval. Change it when the next date is different, for example for a re-inspection a month after a failed one.
+
+After saving, open the inspection to attach the inspection report and photos under **Reports and photos**. Like all files, they follow the role's **See attachments** permission.
+
+## Reminders
+
+Each inspection type gets a [reminder](/docs/garage/reminders) from the **Next due** date of its latest inspection. It appears once the first inspection of that type is recorded.
+
+- It turns **Due soon** the set number of days before the date and **Overdue** after it, on the dashboard, in the reminders list, and in [webhook](/docs/notifications-and-apps/notifications-and-webhooks) and [email](/docs/notifications-and-apps/email-notifications) notifications, like every other reminder.
+- It follows the inspections: it can be paused, but not edited, deleted, or marked done. **Record inspection** on the reminder opens the vehicle's **Inspections** tab.
+- While inspections are switched off for the vehicle, its inspection reminders are hidden and don't notify.
+
+## What isn't recorded
+
+Inspections record the technical inspection only. Fees, insurance, registration and road tax aren't part of it. Inspections aren't shown on [public vehicle links](/docs/projects-and-sharing/public-vehicle-links), in the history export or in the [history PDF](/docs/garage/history-pdf); they are in every [backup](/docs/operations/data-and-backups).
+
+## Permissions
+
+| Permission | Allows |
+|---|---|
+| **Switch inspections** | Turning inspections on or off for a vehicle the user may edit |
+| **See inspections** | Seeing the **Inspections** tab |
+| **Record inspections** | Adding and changing inspection types, inspections, defects and files |
+| **Delete inspections** | Deleting inspections and inspection types |
+
+See [Roles and permissions](/docs/access-and-branding/roles-and-permissions#fuel-tools-condition-and-inspections).
+
+## API
+
+`PUT /vehicles/{id}/inspection-tracking`, `/vehicles/{id}/inspection-types`, `/inspection-types/{id}`, `/vehicles/{id}/inspections`, `/inspections/{id}` with `/attachments`, and `POST /inspection-defects/{id}/repair` (API level 37). Inspection reminders carry `inspection_type_id`. See the [API Reference](/api/torq-api).

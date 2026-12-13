@@ -95,6 +95,8 @@ docker start torq
 
 Each vehicle's **History** tab can be printed, downloaded as a [PDF](/docs/garage/history-pdf) (since `v1.20.0`), or exported as **JSON** or **CSV** (useful for archiving or handing over to a buyer). New CSV columns are always appended at the end so existing column positions remain stable (`hour_meter` and `hours` from `v1.7.0`, `vehicle_type` from `v1.8.0`). When a [shop name](/docs/access-and-branding/shop-name-and-logo) is configured, CSV exports begin with an `instance` row and JSON exports include `instance.name`.
 
+The history exports cover service entries, projects, accessories and readings. [Fill-ups](/docs/garage/fuel-logging), [condition reports](/docs/garage/condition-reports), [inspections](/docs/garage/inspections) and the [tool inventory](/docs/projects-and-sharing/tool-inventory) aren't part of them; a [backup](#creating-backups) contains everything, their photos and files included.
+
 ## Upgrading
 
 1. Read the [release notes](https://github.com/app-torq/torq/releases) — the **Upgrading** section notes whether a release includes database migrations.

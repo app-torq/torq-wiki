@@ -1,0 +1,81 @@
+---
+title: Fuel Logging and Fuel Economy
+sidebar_label: Fuel logging
+description: "Log fill-ups in torq to keep the odometer current, track what you spend on fuel, and see fuel economy between full tanks in L/100 km, km/L or mpg."
+---
+
+*Available since `v1.35.0` · Found on the vehicle's **Fuel** tab once fuel logging is switched on.*
+
+Log a fill-up at the pump and torq keeps the odometer current, adds the cost to the vehicle's spending, and works out the fuel economy from one full tank to the next.
+
+## Switching fuel logging on
+
+Fuel logging is **off** for every vehicle until you switch it on: open the vehicle, choose **Edit vehicle**, and tick **Fuel logging**. The vehicle then gets a **Fuel** tab. Leave it off for equipment you don't refuel by hand, such as a trailer.
+
+Switching it off again hides the tab, but keeps the fill-ups: switch it back on and they are all there. While it is off, no fill-ups can be logged.
+
+## The Fuel tab
+
+- **Summary cards:** **Average economy**, **Spent on fuel**, **Fuel added**, and **Distance measured**, with the number of fill-ups.
+- **Economy over time:** a chart with the economy of every measured fill-up. With the keyboard, `←` / `→` step through the fill-ups.
+- **Fill-ups:** the list with date, odometer, amount, price, total and economy. Partial fill-ups are marked **Partial**, and a fill-up whose predecessor wasn't logged is marked **Previous fill-up not logged**.
+
+## Logging a fill-up
+
+**Log fill-up** asks for:
+
+| Field | Notes |
+|---|---|
+| **Date** | Today by default; can't be in the future |
+| **Odometer** | Optional, but needed for economy. The current odometer is shown under the field |
+| **Amount** | The fuel you put in |
+| **Price per L** / **Price per gal** and **Total** | Type the price per unit and torq calculates the total, or type only the total if that's all you know |
+| **Full tank** | Ticked by default. Economy is measured from one full tank to the next |
+| **Missed a fill-up before this** | Tick it when you forgot to log one; no economy is calculated across the gap |
+| **Notes** | For example the station, fuel grade, or trip |
+
+A fill-up with an odometer raises the vehicle's odometer like a service entry does, and appears in the [reading history](/docs/garage/odometer-readings) as **Fill-up**. To change that reading, edit the fill-up on the **Fuel** tab. Deleting a fill-up deletes its reading too.
+
+## How economy is calculated
+
+```mermaid
+flowchart LR
+    A["Full tank\n10,000 km"] --> B["Partial\n10,300 km\n20 L"]
+    B --> C["Full tank\n10,700 km\n25 L"]
+    C --> D["45 L over 700 km\n= 6.4 L/100 km"]
+```
+
+- Economy is measured **only between two full fill-ups**: all the fuel added after the first one, the closing full fill-up included, over the distance between them.
+- A **partial** fill-up has no figure of its own; its fuel counts toward the next full one.
+- There is **no figure** across a fill-up marked **Missed a fill-up before this**, across a fill-up without an odometer, or when the odometer doesn't go up.
+- Fill-ups are put in odometer order, so it doesn't matter in which order you enter them.
+- The **Average economy** is the total fuel divided by the total distance of all measured spans, not the average of the single figures. It needs at least two full fill-ups with an odometer.
+
+Vehicles tracked only by [hour meter](/docs/garage/hour-meters) have no odometer: they log amounts and costs, without economy.
+
+## Units
+
+- **Amounts** are shown in litres or US gallons, following your fluids unit, and prices per litre or per gallon.
+- **Fuel economy** has its own preference under **Settings → Preferences**: **L/100 km**, **km/L**, **mpg (US)** or **mpg (UK)**. Administrators set the default for new users under **Settings → Instance → Defaults for new users**. The Metric, US and UK presets don't change it.
+
+See [Units and formats](/docs/garage/units-and-formats).
+
+## Costs and reports
+
+Fill-ups count toward the vehicle's spending: the [Reports page](/docs/garage/reports) shows **Fuel** as its own category in the breakdown by source. Fill-ups still count there after fuel logging is switched off again.
+
+## Permissions
+
+| Permission | Allows |
+|---|---|
+| **Switch fuel logging on and off** | Turning fuel logging on or off for a vehicle the user may edit |
+| **See fill-ups and fuel economy** | Seeing the **Fuel** tab |
+| **Log and edit fill-ups** | Logging fill-ups and changing them |
+| **Delete fill-ups** | Deleting fill-ups and the readings they recorded |
+
+Without **See costs**, prices, totals and the fuel spending are hidden. See [Roles and permissions](/docs/access-and-branding/roles-and-permissions#fuel-tools-condition-and-inspections).
+
+## Good to know
+
+- Fill-ups aren't part of the history export, the [history PDF](/docs/garage/history-pdf) or [public vehicle links](/docs/projects-and-sharing/public-vehicle-links). They are in every [backup](/docs/operations/data-and-backups).
+- API: `GET`/`POST /vehicles/{id}/fill-ups`, `PUT`/`DELETE /fill-ups/{id}` and `PUT /vehicles/{id}/fuel-logging` (API level 35). Values are metric (`volume_ml`, `odometer_km`, `*_cents`). See the [API Reference](/api/torq-api).

@@ -1,1 +1,1 @@
-{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"caption":{"type":"string"}},"additionalProperties":false}}}}}
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"caption":{"type":"string"},"phase":{"type":"string","description":"API level 37. before or after; only on condition report finding photos, otherwise validation.failed with validation.invalid on phase."}},"additionalProperties":false}}}}}

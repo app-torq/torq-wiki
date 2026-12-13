@@ -1,0 +1,74 @@
+---
+id: replace-inspection
+title: "Replace an inspection"
+description: "Replaces every field; next_due_date is stored as sent (null or omitted: none). Defects listed with their id keep it and their repair project, defects not listed are deleted, and those without an id are added. Replaces its odometer reading and moves the reminders of its type (and of its former type). Notes the caller's role doesn't see keep their stored value. 409 inspections.tracking_off while the vehicle's inspection_tracking is off. API level 37."
+sidebar_label: "Replace an inspection"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "put api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Replace an inspection"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/inspections/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Replaces every field; next_due_date is stored as sent (null or omitted: none). Defects listed with their id keep it and their repair project, defects not listed are deleted, and those without an id are added. Replaces its odometer reading and moves the reminders of its type (and of its former type). Notes the caller's role doesn't see keep their stored value. 409 inspections.tracking_off while the vehicle's inspection_tracking is off. API level 37.
+
+**Permission:** `inspections.write`  
+**Area visibility:** `inspections.view`  
+**Operation error codes:** `validation.failed`, `inspections.tracking_off`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./replace-inspection.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./replace-inspection.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./replace-inspection.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

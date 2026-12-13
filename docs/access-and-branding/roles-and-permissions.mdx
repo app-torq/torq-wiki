@@ -4,7 +4,7 @@ sidebar_label: Roles and permissions
 description: "Role-based access in torq: custom roles, view and edit rights per vehicle, hiding fields such as costs or notes, and sharing vehicles with other users."
 ---
 
-*Available since `v1.11.0` · Field visibility (`*.view`) since `v1.13.0` · User-initiated sharing since `v1.14.0` · Library permissions since `v1.34.0`.*
+*Available since `v1.11.0` · Field visibility (`*.view`) since `v1.13.0` · User-initiated sharing since `v1.14.0` · Library permissions since `v1.34.0` · Fuel, tool, condition report and inspection permissions since `v1.35.0`.*
 
 Multiple people can share one torq garage without everyone seeing or changing everything. Administrators configure per role what users may change, which vehicles they can access, and which sections or fields of a vehicle are visible.
 
@@ -40,7 +40,10 @@ On vehicles a user can access, the role's **Sees** permissions control which are
 |---|---|
 | **See the Service Logbook** | Service Logbook menu, tab, and entries |
 | **See self-repair projects** | Repair projects board, list, and entries |
+| **See condition reports** | [Condition](/docs/garage/condition-reports) tab, its reports and findings |
 | **See accessories** | [Accessories](/docs/garage/accessories) tab and entries |
+| **See fill-ups and fuel economy** | [Fuel](/docs/garage/fuel-logging) tab, fill-ups, and fuel in the cost report |
+| **See inspections** | [Inspections](/docs/garage/inspections) tab and recorded inspections |
 | **See reminders** | Reminders tab, dashboard due items, and reminder emails |
 | **See reports and the vehicle history** | Cost report and vehicle History tab |
 | **See costs** | Prices, totals, cost types, and the cost report |
@@ -48,6 +51,7 @@ On vehicles a user can access, the role's **Sees** permissions control which are
 | **See attachments** | Photos and files on service entries, spec entries, projects, and accessories (the vehicle cover photo stays visible) |
 | **See VIN and license plate** | VIN and license plate across screens, exports, and emails |
 | **See the library** | The [Library](/docs/garage/library) page, its search, and library hits in the garage search |
+| **See the tool inventory** | The [Tools](/docs/projects-and-sharing/tool-inventory) page and the inventory tools on repair projects |
 
 :::note[Rules for visibility and editing]
 - **Changing requires seeing:** A role cannot edit an area it cannot see. Enabling **Add and edit service entries** automatically enables **See the Service Logbook**; unticking a *See* permission unticks its matching edit permissions.
@@ -73,8 +77,16 @@ Apply to vehicles where the user has **Edit** access:
 - Manage reminders
 - Add and edit projects (including parts, [work log](/docs/projects-and-sharing/work-log), status, photos, and new tags)
 - Delete projects
+- Write condition reports (including findings, photos and measurements; turning a finding into a project also needs *Add and edit projects*)
+- Delete condition reports
 - Add and edit accessories (including documents and photos)
 - Delete accessories
+- Log and edit fill-ups
+- Delete fill-ups
+- Switch fuel logging on and off
+- Record inspections (including inspection types, defects and files)
+- Delete inspections
+- Switch inspections
 - Add and edit library documents, page captions and bookmarks (a vehicle's [library](/docs/garage/library) documents)
 - Delete library documents
 - Manage the [public vehicle link](/docs/projects-and-sharing/public-vehicle-links) (only allowed to expose costs, VIN, license plate, accessories, tyre sets or repair projects if the role can see them)
@@ -87,6 +99,8 @@ Apply to vehicles where the user has **Edit** access:
 - Manage service categories
 - Manage project priorities and tags
 - Manage library documents for all vehicles (the general documents in the [library](/docs/garage/library))
+- Add and edit tools and their storage (the [tool inventory](/docs/projects-and-sharing/tool-inventory))
+- Delete tools and storage
 - Update the vehicle catalog online
 
 Users, roles, webhooks, email server, and instance settings are always restricted to **Administrator**.
@@ -103,6 +117,22 @@ Users, roles, webhooks, email server, and instance settings are always restricte
 | **Manage project priorities and tags** | **Manage library documents for all vehicles** |
 
 The built-in **Member** role gets all four. A user who can't see a vehicle never sees its library documents; general documents are visible to everyone with **See the library**.
+
+### Fuel, tools, condition and inspections
+
+*Since `v1.35.0`.* When upgrading to `v1.35.0`, existing roles get the new permissions from related ones:
+
+| Existing permission | New permission |
+|---|---|
+| **See the Service Logbook** | **See fill-ups and fuel economy**, **See inspections** |
+| **Add and edit service entries** | **Log and edit fill-ups**, **Record inspections** |
+| **Delete service entries** | **Delete fill-ups**, **Delete inspections** |
+| **Edit vehicles** | **Switch fuel logging on and off**, **Switch inspections** |
+| **See self-repair projects** | **See condition reports** |
+| **Add and edit projects** | **Write condition reports**, **See the tool inventory**, **Add and edit tools and their storage** |
+| **Delete projects** | **Delete condition reports**, **Delete tools and storage** |
+
+The built-in **Viewer** also gets **See the tool inventory**. Fuel logging and inspections stay switched off on every vehicle until someone with the switch permission turns them on.
 
 ## Vehicle access scoping
 

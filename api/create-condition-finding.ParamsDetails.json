@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer"}},{"name":"area","in":"path","required":true,"description":"A condition report area: body_paint, interior, underbody_rust, leaks, tyres or brakes; 404 not_found for others (API level 37).","schema":{"type":"string"}}]}
