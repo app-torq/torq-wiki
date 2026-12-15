@@ -1,0 +1,31 @@
+---
+slug: torq-v1-35-0
+title: "torq v1.35.0: Fuel, tools and the condition of your vehicle"
+date: 2026-12-16T00:30:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.35.0 logs fill-ups with fuel economy between full tanks, keeps a tool inventory down to the drawer with QR labels and links to repair projects, and adds condition reports and periodic inspections such as TÜV/HU or MOT with a reminder before the next one is due."
+---
+
+torq v1.35.0 covers more of what happens around the maintenance: log fill-ups to see your fuel economy, keep track of where each tool lives, and record the condition of a vehicle and its periodic inspections, such as TÜV/HU or MOT, with a reminder before the next one is due.
+
+{/* truncate */}
+
+## Highlights
+
+- **Fuel logging and fuel economy:** switch on fuel logging for a vehicle and log fill-ups at the pump. torq keeps the odometer current, counts fuel in the cost report, and measures the economy from one full tank to the next, in L/100 km, km/L or mpg. Partial fill-ups and a forgotten one don't spoil the figures. See [Fuel logging](/docs/garage/fuel-logging).
+- **Tool inventory:** record where each tool lives, from the garage down to the drawer, with toolboxes laid out like the real thing. Find a tool by name or size (`10 mm`, `3/8`), note who you lent it to, and print QR labels for drawers that open them in torq. Repair projects show which of the tools they need you already own, and where. See [Tool inventory](/docs/projects-and-sharing/tool-inventory).
+- **Condition reports:** walk around the vehicle and rate body and paint, interior, underbody, leaks, tyres and brakes, with photos. Findings get before and after photos and can become repair projects; tread depth and brake wear are charted over time, and two reports can be compared side by side. See [Condition reports](/docs/garage/condition-reports).
+- **Inspections:** record periodic technical inspections with their result, defects and report. You name the inspection and its interval, since every country has its own, and torq reminds you before the next one is due, on the dashboard and by webhook or email. See [Inspections](/docs/garage/inspections).
+
+## Upgrading
+
+This release has database migrations, which run automatically on start. As always, [take a backup](/docs/operations/data-and-backups) first, for example with `docker exec torq /torq backup`.
+
+- **Off until you switch them on:** fuel logging and inspections are off for every vehicle. Turn them on per vehicle under **Edit vehicle**.
+- **Fuel economy unit:** everyone starts with `L/100 km`. If you think in mpg, change it under **Settings → Preferences**; administrators set the default for new users under **Settings → Instance**.
+- **Roles:** existing roles get the new permissions from related ones: fuel and inspections from the service log permissions, condition reports and tools from the repair project permissions, and the switches from **Edit vehicles**. The built-in Viewer can see the tool inventory. Adjust them under **Settings → Roles** if you want it otherwise. See [Roles and permissions](/docs/access-and-branding/roles-and-permissions#fuel-tools-condition-and-inspections).
+
+Existing mobile app versions keep working without changes; the app's scanner doesn't recognise the new storage labels yet, but any phone camera opens them. API users find the additive levels 35 to 37 in the [API Reference](/api/torq-api) and [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#fuel-logging-api-level-35).
+
+Full release notes: [torq v1.35.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.35.0).

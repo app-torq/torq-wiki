@@ -1,0 +1,74 @@
+---
+id: create-repair-from-defect
+title: "Create a repair project from a defect"
+description: "Creates a planned repair project on the defect's vehicle with the garage's default priority: the description, shortened to 120 characters at a word boundary, is its title, and the full description its symptom; the defect links to it. Needs repairs.write on the vehicle as well (403 auth.forbidden). 409 inspections.defect_has_repair when the defect already has a project. 409 inspections.tracking_off while the vehicle's inspection_tracking is off. The response's repair is the same as GET /repairs/{id}. API level 37."
+sidebar_label: "Create a repair project from a defect"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a repair project from a defect"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/inspection-defects/{id}/repair"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Creates a planned repair project on the defect's vehicle with the garage's default priority: the description, shortened to 120 characters at a word boundary, is its title, and the full description its symptom; the defect links to it. Needs repairs.write on the vehicle as well (403 auth.forbidden). 409 inspections.defect_has_repair when the defect already has a project. 409 inspections.tracking_off while the vehicle's inspection_tracking is off. The response's repair is the same as GET /repairs/\{id\}. API level 37.
+
+**Permission:** `inspections.write`  
+**Area visibility:** `inspections.view`  
+**Operation error codes:** `auth.forbidden`, `inspections.defect_has_repair`, `inspections.tracking_off`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./create-repair-from-defect.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-repair-from-defect.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-repair-from-defect.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

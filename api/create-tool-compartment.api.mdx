@@ -1,0 +1,72 @@
+---
+id: create-tool-compartment
+title: "Add a compartment to a unit's grid"
+description: "The compartment must lie within the unit's grid (otherwise validation.out_of_bounds on col or row) and must not overlap another compartment of the unit (otherwise tools.cells_taken on col). An unknown unit_id is validation.invalid_choice on unit_id. API level 36."
+sidebar_label: "Add a compartment to a unit's grid"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Add a compartment to a unit's grid"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/tool-compartments"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The compartment must lie within the unit's grid (otherwise validation.out_of_bounds on col or row) and must not overlap another compartment of the unit (otherwise tools.cells_taken on col). An unknown unit_id is validation.invalid_choice on unit_id. API level 36.
+
+**Permission:** `tools.write`  
+**Area visibility:** `tools.view`  
+**Operation error codes:** `validation.failed`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-tool-compartment.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-tool-compartment.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

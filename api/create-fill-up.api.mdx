@@ -1,0 +1,74 @@
+---
+id: create-fill-up
+title: "Record a fuel fill-up"
+description: "A fill-up with an odometer value records an odometer reading (source fuel_fill_up) and raises the vehicle's odometer when it is higher. 409 fuel.logging_off while the vehicle's fuel_logging is off. Vehicles without an odometer ignore odometer_km. API level 35."
+sidebar_label: "Record a fuel fill-up"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Record a fuel fill-up"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/vehicles/{id}/fill-ups"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+A fill-up with an odometer value records an odometer reading (source fuel_fill_up) and raises the vehicle's odometer when it is higher. 409 fuel.logging_off while the vehicle's fuel_logging is off. Vehicles without an odometer ignore odometer_km. API level 35.
+
+**Permission:** `fuel.write`  
+**Area visibility:** `fuel.view`  
+**Operation error codes:** `validation.failed`, `fuel.logging_off`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./create-fill-up.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-fill-up.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-fill-up.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,74 @@
+---
+id: create-inspection-type
+title: "Add an inspection type"
+description: "Types are the user's own (for example TÜV/HU, MOT or §57a); torq knows no national rules. 409 inspections.type_name_taken when the vehicle has a type of that name (compared case-insensitively). 409 inspections.tracking_off while the vehicle's inspection_tracking is off. API level 37."
+sidebar_label: "Add an inspection type"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Add an inspection type"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/vehicles/{id}/inspection-types"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Types are the user's own (for example TÜV/HU, MOT or §57a); torq knows no national rules. 409 inspections.type_name_taken when the vehicle has a type of that name (compared case-insensitively). 409 inspections.tracking_off while the vehicle's inspection_tracking is off. API level 37.
+
+**Permission:** `inspections.write`  
+**Area visibility:** `inspections.view`  
+**Operation error codes:** `validation.failed`, `inspections.tracking_off`, `inspections.type_name_taken`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./create-inspection-type.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-inspection-type.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-inspection-type.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,74 @@
+---
+id: delete-inspection-type
+title: "Delete an inspection type"
+description: "Deletes its inspections with their defects, files and odometer readings, and its reminder; repair projects made from its defects stay. The vehicle's current odometer is not lowered. 409 inspections.tracking_off while the vehicle's inspection_tracking is off. API level 37."
+sidebar_label: "Delete an inspection type"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "delete api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Delete an inspection type"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/inspection-types/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Deletes its inspections with their defects, files and odometer readings, and its reminder; repair projects made from its defects stay. The vehicle's current odometer is not lowered. 409 inspections.tracking_off while the vehicle's inspection_tracking is off. API level 37.
+
+**Permission:** `inspections.delete`  
+**Area visibility:** `inspections.view`  
+**Operation error codes:** `inspections.tracking_off`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./delete-inspection-type.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./delete-inspection-type.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./delete-inspection-type.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

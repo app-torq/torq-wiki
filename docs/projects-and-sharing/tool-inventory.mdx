@@ -1,0 +1,88 @@
+---
+title: Tool Inventory
+sidebar_label: Tool inventory
+description: "Keep track of your tools in torq: locations, toolboxes, cabinets and drawers laid out like the real thing, tools lent and borrowed, search by size, tools for repair projects, and printable QR labels for every drawer."
+---
+
+*Available since `v1.35.0` · Found under **Tools** in the navigation.*
+
+Which drawer is the 10 mm deep socket in, and did you lend the torque wrench to someone? The tool inventory records where each tool lives, from the room down to the drawer, and tells a repair project which of its tools you already own.
+
+## Storage in three levels
+
+```mermaid
+flowchart LR
+    L["Location\nGarage"] --> U["Unit\nRed toolbox, 2 × 6"]
+    U --> C1["Compartment\nDrawer 1"]
+    U --> C2["Compartment\nDrawer 2–3"]
+    U --> T0["Tools on the unit\n(pegboard)"]
+    C1 --> T1["Tools"]
+```
+
+| Level | Examples | What you set |
+|---|---|---|
+| **Location** | Garage, Basement, Van | Name, notes |
+| **Unit** | A toolbox, cabinet, shelving, wall or pegboard | Name, kind (**Toolbox**, **Cabinet**, **Shelving**, **Wall / pegboard**, **Other**), and a layout of **Columns** × **Rows** (1 to 50 each) |
+| **Compartment** | A drawer, shelf or bin | Name, kind (**Drawer**, **Shelf**, **Bin**, **Other**), and the cells of the unit's grid it covers: column, row, width and height |
+
+The unit page draws the grid like the real toolbox: a wide bottom drawer covers two columns, a tall cabinet door several rows. Click a compartment to see its tools, or an empty cell to add a compartment there.
+
+## Tools
+
+A tool has a **Name** (required) and optionally:
+
+- **Category**: free text, with the categories you've already used as suggestions;
+- **Power source**: **Manual**, **Battery**, **Corded**, **Air**, or **Hydraulic**;
+- **Size** and **Standard**: metric sizes in `mm` or `m`, SAE sizes in inches, also as fractions like `3/8` or `1 1/4`, or in feet;
+- **Brand**, **Model number**, **Voltage**, **Material**, and **Notes**.
+
+Its **Place** is a compartment, the unit itself (for a pegboard or a tool hanging on the side), or **Not stored**.
+
+### Lent, borrowed, missing
+
+A tool's **Status** is **Available**, **Lent** (to someone), **Borrowed** (from someone), or **Missing**. Lent and borrowed need the person; the date is optional. The status shows wherever the tool is listed, and the overview filters by it.
+
+## The overview
+
+**Tools** shows your locations with their units as cards. Reorder locations and units with the move buttons.
+
+The search finds tools by name, category, brand, model number, material, notes, or size (`10 mm`, `3/8`). Each result shows where the tool is, for example *Garage › Red box › Drawer 3*.
+
+## Moving and deleting
+
+- A unit can move to another location, and a compartment to another unit; their tools move with them.
+- Deleting a location, unit or compartment deletes the levels below it. The tools inside are kept as **Not stored**, so nothing is lost.
+- Deleting a tool removes it from any repair project that needs it.
+
+## Tools for repair projects
+
+A repair project's **From your tool inventory** section links tools from the inventory with **Add from inventory**. Each linked tool shows where it is (*You already own this — Garage › Red box › Drawer 3*) or its status if it's lent or missing. The tool's page lists the projects that need it. The free-text **Special tools** field stays for tools you don't own yet.
+
+## QR labels
+
+Stick a label on a drawer and your phone opens that drawer in torq.
+
+- **Print label** on any location, unit or compartment prints one label. **Print labels** on a unit or location prints a sheet for it and everything in it; untick the labels you don't need.
+- Sizes: **Small** (2.5 cm, for drawer fronts), **Medium** (4 cm), and **Large** (7 cm, with the name and place).
+- Paper: **A4** or **Letter**, with cut lines. The print dialog can also save the sheet as a PDF.
+
+The code holds the normal torq address of that storage, built from the address you have torq open under, like [vehicle QR codes](/docs/projects-and-sharing/qr-codes#target-address). Any phone camera opens it; signing in and roles apply. Labels keep working after renaming or moving, and a deleted storage shows *This storage no longer exists*. The [mobile app's](/docs/mobile/qr-and-export) scanner doesn't recognise storage labels yet; use the phone camera.
+
+## Permissions
+
+The tool inventory belongs to the whole garage, not to one vehicle.
+
+| Permission | Allows |
+|---|---|
+| **See the tool inventory** | Seeing **Tools** and the inventory tools on repair projects |
+| **Add and edit tools and their storage** | Adding, changing, moving and reordering tools, locations, units and compartments |
+| **Delete tools and storage** | Deleting them |
+
+Linking inventory tools to a repair project is part of editing the project and needs **Add and edit projects** on that vehicle, plus **See the tool inventory**.
+
+See [Roles and permissions](/docs/access-and-branding/roles-and-permissions#fuel-tools-condition-and-inspections).
+
+## Good to know
+
+- The inventory is in every [backup](/docs/operations/data-and-backups). It isn't part of vehicle history exports, the garage search, or public links.
+- API: `/tool-storage`, `/tool-locations`, `/tool-units`, `/tool-compartments`, `/tools`, `/tool-categories`, and `PUT /repairs/{id}/tools` (API level 36). Sizes are stored in `mm` (`size_mm`). See the [API Reference](/api/torq-api).

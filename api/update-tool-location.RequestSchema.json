@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","description":"API level 36. Omitted fields stay as they are.","properties":{"name":{"type":"string","description":"1 to 200 characters."},"notes":{"type":"string","description":"Up to 2000 characters."}},"additionalProperties":false,"title":"ToolLocationPatch"}}}}}

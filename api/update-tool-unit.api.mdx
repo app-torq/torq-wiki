@@ -1,0 +1,74 @@
+---
+id: update-tool-unit
+title: "Change or move a storage unit"
+description: "Omitted fields stay as they are. A new location_id moves the unit with its compartments and tools, last in the new location. A grid too small for the unit's compartments answers 409 tools.layout_too_small with params.compartments listing the names of the compartments in the way. API level 36."
+sidebar_label: "Change or move a storage unit"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "patch api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Change or move a storage unit"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"patch"}
+  path={"/tool-units/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Omitted fields stay as they are. A new location_id moves the unit with its compartments and tools, last in the new location. A grid too small for the unit's compartments answers 409 tools.layout_too_small with params.compartments listing the names of the compartments in the way. API level 36.
+
+**Permission:** `tools.write`  
+**Area visibility:** `tools.view`  
+**Operation error codes:** `validation.failed`, `tools.layout_too_small`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./update-tool-unit.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./update-tool-unit.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./update-tool-unit.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,74 @@
+---
+id: create-inspection
+title: "Record an inspection"
+description: "An inspection with an odometer value records an odometer reading (source inspection) and raises the vehicle's odometer when it is higher; vehicles without an odometer ignore odometer_km. Without next_due_date the next due date is the inspection date plus the type's interval. The type's reminder follows its latest inspection (by inspection_date, then id): it has that inspection's next due date, and there is none when that inspection has no next due date. 409 inspections.tracking_off while the vehicle's inspection_tracking is off. API level 37."
+sidebar_label: "Record an inspection"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Record an inspection"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/vehicles/{id}/inspections"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+An inspection with an odometer value records an odometer reading (source inspection) and raises the vehicle's odometer when it is higher; vehicles without an odometer ignore odometer_km. Without next_due_date the next due date is the inspection date plus the type's interval. The type's reminder follows its latest inspection (by inspection_date, then id): it has that inspection's next due date, and there is none when that inspection has no next due date. 409 inspections.tracking_off while the vehicle's inspection_tracking is off. API level 37.
+
+**Permission:** `inspections.write`  
+**Area visibility:** `inspections.view`  
+**Operation error codes:** `validation.failed`, `inspections.tracking_off`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./create-inspection.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-inspection.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-inspection.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

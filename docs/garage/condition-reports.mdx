@@ -1,0 +1,66 @@
+---
+title: Condition Reports
+sidebar_label: Condition reports
+description: "Walk around a vehicle in torq: rate body, interior, underbody, leaks, tyres and brakes, record findings with before and after photos, track tread and brake wear, and compare two reports."
+---
+
+*Available since `v1.35.0` · Found on the vehicle's **Condition** tab.*
+
+A condition report is a walk-around: how the paint looks, where rust starts, whether anything leaks, how much tread and brake pad is left. Do one before winter, before selling, or after buying, and compare it with the last one to see what changed.
+
+## Writing a report
+
+**New report** on the **Condition** tab asks for:
+
+- **Date** and **Odometer**. The odometer raises the vehicle's odometer like a service entry and shows in the [reading history](/docs/garage/odometer-readings) as **Condition report**; change it in the report.
+- An optional **Title** (for example *Before winter*) and **Notes**. Without a title, the report is called *Condition report of* its date.
+- The six **areas**: **Body and paint**, **Interior**, **Underbody and rust**, **Leaks**, **Tyres**, and **Brakes**. Each has a rating (**Good**, **Fair**, **Poor**, or **Not checked**), a note, and photos. Photos must be images.
+- **Measurements** (see below).
+
+The list shows each report with its ratings at a glance (*3 good, 1 fair*) and how many findings are still open.
+
+## Findings
+
+Inside an area, **Add finding** records one thing to deal with, such as *Rust starting at rear wheel arch, left*.
+
+- A finding has a description, photos, and a **Fixed** toggle (**Mark fixed** / **Not fixed**).
+- Photos are marked **Before** or **After**. New photos are *Before* while the finding is open and *After* once it is marked fixed; you can switch this before adding them.
+- **Create repair project** turns a finding into a planned repair project: the finding becomes its title and symptom, and its photos are copied. The finding links to the project, and the project shows where it came from (*From condition report of …*). This needs the permission to add and edit projects as well.
+
+Deleting a finding or a report never deletes repair projects created from it.
+
+## Measurements
+
+| Measurement | Where |
+|---|---|
+| **Tread depth** | Per wheel (front left, front right, rear left, rear right); front and rear on motorcycles |
+| **Pad thickness** | Front and rear brakes |
+| **Disc thickness** | Front and rear brakes |
+
+Values are shown in `mm` or inches, following your small-length unit (see [Units and formats](/docs/garage/units-and-formats)).
+
+The **Wear** card charts the measurements over all reports, once at least two reports have a value. With the keyboard, `←` / `→` step through the reports.
+
+## Comparing two reports
+
+**Compare** picks two reports and shows them side by side, the older on the left and the newer on the right:
+
+- per area, whether it got **Better**, **Worse**, or stayed **Unchanged** (an area that is *Not checked* in either report is **Not comparable**), with notes and photos;
+- findings, with a **New** badge on those that weren't in the older report;
+- measurement differences, and the distance driven between the two.
+
+## Permissions
+
+| Permission | Allows |
+|---|---|
+| **See condition reports** | Seeing the **Condition** tab |
+| **Write condition reports** | Creating and changing reports, findings and photos |
+| **Delete condition reports** | Deleting reports |
+
+On upgrade, roles get these from the matching repair project permissions. See [Roles and permissions](/docs/access-and-branding/roles-and-permissions#fuel-tools-condition-and-inspections).
+
+## Good to know
+
+- Condition reports aren't part of the history export, the [history PDF](/docs/garage/history-pdf) or [public vehicle links](/docs/projects-and-sharing/public-vehicle-links). They and their photos are in every [backup](/docs/operations/data-and-backups).
+- For periodic technical inspections such as TÜV/HU or MOT, use [Inspections](/docs/garage/inspections) instead.
+- API: `/vehicles/{id}/condition-reports`, `/condition-reports/{id}` with its area findings and photos, and `/condition-findings/{id}` (API level 37). Measurements are in `mm`. See the [API Reference](/api/torq-api).

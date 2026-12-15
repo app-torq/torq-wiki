@@ -6,7 +6,7 @@ description: "Update a vehicle's odometer in torq, see its reading history, and 
 
 *Correcting and deleting readings since `v1.22.0` · Found on the vehicle’s **Overview**.*
 
-Every vehicle keeps a **reading history**: the initial odometer, your manual updates, and the readings that come with service entries, completed projects and reminders marked as done. The current odometer, distance-based reminders, the cost per distance in the cost report and the [distance charts](/docs/garage/reports#distance-and-operating-hours-over-time) all build on it.
+Every vehicle keeps a **reading history**: the initial odometer, your manual updates, and the readings that come with service entries, completed projects, reminders marked as done, [fill-ups](/docs/garage/fuel-logging), [condition reports](/docs/garage/condition-reports) and [inspections](/docs/garage/inspections). The current odometer, distance-based reminders, the cost per distance in the cost report and the [distance charts](/docs/garage/reports#distance-and-operating-hours-over-time) all build on it.
 
 ## Updating the odometer
 
@@ -19,7 +19,7 @@ A typo in a manual update can be fixed from the reading history. Each row shows 
 | Source | What you can do |
 |---|---|
 | **Initial**, **Manual update**, **Check done** (reminder) | **Correct** the value or date, or **Delete** it, with the buttons on the row |
-| **Service entry**, **Repair completed** | Follow the link to the service entry or project and change the odometer there, so the record and its reading always match |
+| **Service entry**, **Repair completed**, **Fill-up**, **Condition report**, **Inspection** | Follow the link to the record and change the odometer there, so the record and its reading always match. A fill-up's link opens the **Fuel** tab |
 
 After a change, the current odometer is worked out again from the readings that are left: the newest manual update or initial value, or a higher reading recorded after it. If that lowers the current odometer, torq asks first. The last remaining reading can't be deleted; correct it instead.
 
