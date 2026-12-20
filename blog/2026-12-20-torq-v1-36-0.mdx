@@ -1,0 +1,31 @@
+---
+slug: torq-v1-36-0
+title: "torq v1.36.0: Damage map, per-axle tyres, spare wheel, and separate brake logging"
+date: 2026-12-20T18:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.36.0 adds an interactive vehicle damage map for body damage, rust and leaks, per-axle tyre mounting and a spare wheel record, separate Brake Pads and Brake Rotors categories, Catalan translations, and clearer proxy upload errors."
+---
+
+torq v1.36.0 adds a visual damage map on a five-view vehicle outline, lets you mount tyre sets per axle and record the spare wheel, splits brake pads and rotors into separate service categories, and adds Catalan as a third interface language.
+
+{/* truncate */}
+
+## Highlights
+
+- **Damage map on a vehicle outline:** under **Condition → Damage map**, tap a five-view outline of your car or motorcycle (top, left, right, front, rear) to place markers for **damage**, **rust**, or **leaks**, with notes and photos. Move marks, mark them fixed, filter by kind, and link them directly to findings from your condition reports. See [Condition reports](/docs/garage/condition-reports#damage-map).
+- **Per-axle tyre mounting and spare wheel:** tyre swaps now let you mount a set on the **Front axle**, **Rear axle**, or **Both axles** so mixed tyre setups can be tracked with separate brands, costs, tread history, and mileage — with the axle shown across the set list, vehicle timeline, history PDF, and public links. Each vehicle also gets its own **Spare wheel** record (full-size, space-saver with max speed, or none). See [Tyre and wheel sets](/docs/garage/tyre-and-wheel-sets).
+- **Brake pads and brake rotors separately:** the combined *Brake Pads/Rotors* category is replaced by **Brake Pads** and **Brake Rotors**, each with front/rear/both axle selection so one service entry can record pads and rotors with their own brand, part numbers, and cost. Choosing **Brake Rotors** automatically adds a matching **Brake Pads** item, and **Same as last time** suggests parts per category and axle. See [Filling in service entries](/docs/garage/filling-in-service-entries#brake-pads-and-brake-rotors).
+- **Catalan and community translations:** torq is now available in **Catalan** alongside English and German under **Settings → Preferences** and on public links and invitations. Missing text in community languages falls back to English. See [Units and formats](/docs/garage/units-and-formats#language) and [Help translate torq](/docs/intro#help-translate-torq).
+- **Clearer errors behind reverse proxies:** if a reverse proxy rejects a large upload (`413`) or returns `502`/`504`, torq now shows *"The request is too large."* or the server-problem message instead of a generic error. See [Upload size limits behind a proxy](/docs/getting-started/installation#upload-size-limits-behind-a-proxy).
+
+## Upgrading
+
+This release has database migrations, which run automatically on start. As always, [take a backup](/docs/operations/data-and-backups) first, for example with `docker exec torq /torq backup`.
+
+- **Brake Pads/Rotors:** the old combined category is archived. Logged items keep it and those entries stay editable; existing reminders and service-plan intervals move to **Brake Pads**, and until you log a new entry under **Brake Pads** or **Brake Rotors**, the latest **Brake Pads/Rotors** entry counts as the last brake service.
+- **Tyre swaps:** existing swaps count as **Both axles**, so nothing changes for single-set vehicles.
+
+Existing mobile app versions keep working without changes. API users find additive level 38 in the [API Reference](/api/torq-api) and [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#brake-pads-and-rotors-api-level-38).
+
+Full release notes: [torq v1.36.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.36.0).

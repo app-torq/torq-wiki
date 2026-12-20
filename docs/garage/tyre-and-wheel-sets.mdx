@@ -1,9 +1,9 @@
 ---
 title: Tyre and wheel sets
-description: Track summer, winter, and all-season tyre sets, seasonal swaps, distance driven, DOT age, and per-wheel tread depth.
+description: Track summer, winter, and all-season tyre sets, per-axle and seasonal swaps, distance driven, DOT age, tread depth, and the vehicle's spare wheel.
 ---
 
-Swapping summer and winter wheels is a twice-a-year workbench job in many regions, and a tyre's remaining tread depth and production age decide when it is time to replace a set. Each vehicle has its own **Tyres** tab to keep track of every set you own.
+Swapping summer and winter wheels is a twice-a-year workbench job in many regions, and a tyre's remaining tread depth and production age decide when it is time to replace a set. Each vehicle has its own **Tyres** tab to keep track of every set you own and the vehicle's spare wheel.
 
 ## Managing tyre sets
 
@@ -23,17 +23,41 @@ A tyre set belongs to one vehicle and stores:
 - A **service entry** in the **Tires** category records work done on the vehicle: fitting, balancing, a puncture repair, with its labour cost and invoice.
 - A **swap** records which set went on or came off, and can point at the service entry it was done in (see below). That way a workshop swap is logged once, with its cost in the Service Logbook, and nothing is counted twice.
 
-## Seasonal swaps and distance driven
+## Seasonal swaps, per-axle setups, and distance driven
 
-Click **Mount** on any stored set to swap it onto the vehicle with a date, odometer or hour-meter reading, and optional notes (such as a rotation pattern or lug torque check). Whatever set was previously mounted is automatically unmounted at the same date and reading.
+Click **Mount** on any stored set to swap it onto the vehicle with a date, odometer or hour-meter reading, and optional notes (such as a rotation pattern or lug torque check).
+
+Since `v1.36.0`, a swap also has an **Axle** selector — **Both axles** (the default), **Front axle**, or **Rear axle** — so mixed setups can be recorded: for example, two tyres of one model on the rear and two of another on the front, each as its own set with its own brand and model, cost, tread history, and mileage.
+
+- One set per axle can be mounted at a time. Mounting on one axle unmounts only the set on that axle; mounting on **Both axles** unmounts whatever is on either axle (unmounting two sets creates two history entries).
+- Unmounting a set that is on one axle leaves the other axle's set mounted.
+- A set counts mileage while it is on any axle: **Distance driven** sums every completed mounted stint plus the current stint up to the vehicle's current odometer reading.
+- The set list, set detail, swap history, vehicle timeline (*· Front axle* / *· Rear axle*), PDF, printable history, and public links show the axle (for example *Mounted · front axle*). Swaps on both axles look as before.
+- Existing swaps count as **Both axles**, so nothing changes for single-set vehicles. Rotating tyres between axles is not tracked; staggered sizes within one set still use the **Front** and **Rear** size and DOT fields.
 
 If a workshop did the swap, or you want to keep the receipt for valve stems and balancing weights, log a **Tires** service entry first, then pick it under **Service entry** when you record (or edit) the swap. The swap history then links to that entry. Only people who can see the Service Logbook see or change the link; deleting the service entry removes the link but keeps the swap.
 
-You can also **Unmount** the currently mounted set without mounting another (for example when a vehicle is stored on jack stands).
+You can also **Unmount** a currently mounted set without mounting another (for example when a vehicle is stored on jack stands).
 
 - **Mounted status** is derived directly from the swap history, so editing or deleting a swap keeps the active set accurate.
-- **Distance driven** sums every completed mounted stint plus the current stint up to the vehicle's current odometer reading.
 - Every swap appears in the vehicle's **History** tab alongside services, repair projects, and accessories.
+
+## Spare wheel
+
+*Available since `v1.36.0` · Found under **Tyres** → **Spare wheel**.*
+
+A vehicle's spare wheel has its own record rather than being a tyre set — it has no axles, mileage, or swaps.
+
+- **Kind:** **Full-size**, **Space-saver (temporary)**, or **None** (repair kit / run-flat tyres), so "no spare" can be recorded explicitly.
+- **Tyre:** brand, model, size, `WWYY` DOT code with the same age cues (6+ / 10+ years) as tyre sets, and optional tread depth.
+- **Wheel:** steel, alloy, or other, and wheel size.
+- **Carried:** trunk well, under the vehicle, tailgate, roof, or other.
+- **Pressure** and, for a space-saver, **max speed** (shown in the vehicle's distance unit).
+- **Purchase date and cost** (optional; counts under tyres in the vehicle cost report), **last checked** date, and **notes**.
+
+When the kind is **None**, only purchase details, last checked date, and notes are kept.
+
+The spare wheel appears in the history PDF, printable history, JSON/CSV export, and on public vehicle links that include tyres (without cost and notes).
 
 ## Tread depth over time
 
@@ -46,11 +70,11 @@ Log dated tread depth measurements against any set with an optional odometer or 
 
 ## Front & rear axle in the Service Logbook
 
-When logging a **Tires** or **Brake Pads/Rotors** entry in the Service Logbook, an **Axle** selector defaults to **Front & rear**. Switch it to **Front** or **Rear** for single-axle work, or click **Split front / rear** to log different tyres, pads, part numbers, and costs for the front and rear axles in the same service entry.
+When logging a **Tires**, **Brake Pads**, or **Brake Rotors** entry in the Service Logbook, an **Axle** selector defaults to **Front & rear**. Switch it to **Front** or **Rear** for single-axle work, or click **Split front / rear** to log different tyres, pads, rotors, part numbers, and costs for the front and rear axles in the same service entry.
 
 ## Permissions, exports, and public links
 
-- **Role permissions:** `tyres.view`, `tyres.write`, and `tyres.delete` control access to the **Tyres** tab and tyre swaps in History. Existing roles that already had accessory permissions receive the matching tyre permissions automatically.
+- **Role permissions:** `tyres.view`, `tyres.write`, and `tyres.delete` control access to the **Tyres** tab (including the spare wheel) and tyre swaps in History. Existing roles that already had accessory permissions receive the matching tyre permissions automatically.
 - **Files:** uploading to a tyre set needs `tyres.write`; seeing its files needs `tyres.view` and `attachments.view`.
-- **Exports:** Vehicle JSON, CSV, and PDF exports include tyre sets (with latest tread depth, DOT, tyres and wheels costs, total, and attached files) and swap history. The PDF shows the split as *Tyres … · Wheels …* when a wheels cost is set.
-- **Public vehicle links:** Enable **Tyre sets** in a vehicle's share settings to include sets and swaps on the public link. Costs, notes and files are never exposed on public links.
+- **Exports:** Vehicle JSON, CSV, and PDF exports include tyre sets (with mounted axle, latest tread depth, DOT, tyres and wheels costs, total, and attached files), swap history (with axle), and the spare wheel. The PDF shows the split as *Tyres … · Wheels …* when a wheels cost is set.
+- **Public vehicle links:** Enable **Tyre sets** in a vehicle's share settings to include sets, swaps (with axle), and the spare wheel on the public link. Costs, notes and files are never exposed on public links.

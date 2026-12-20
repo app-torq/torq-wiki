@@ -20,7 +20,14 @@ This happens only when you choose a category. Opening an existing entry for edit
 
 When the vehicle has an earlier entry with the same category, the item shows **Same as last time** together with that entry's date, brand and quantity. Click it to fill the item's empty fields from that entry. It works without a service plan.
 
-"Last time" is the entry with the latest service date; on the same date the higher odometer reading wins. When you edit an entry, the button offers the most recent *other* entry.
+"Last time" is the entry with the latest service date; on the same date the higher odometer reading wins. For categories with an **Axle** selector (**Tires**, **Brake Pads**, **Brake Rotors**), suggestions match per category and axle (an entry for both axles counts for front and rear as well). When you edit an entry, the button offers the most recent *other* entry.
+
+## Brake pads and brake rotors
+
+*Since `v1.36.0`.* The combined **Brake Pads/Rotors** category is replaced by two built-in categories — **Brake Pads** and **Brake Rotors** — each with **Front**, **Rear**, or **Front & rear** axle selection. That way a single service entry can record pads and rotors for the same axle with their own brand, part numbers, and cost.
+
+- Choosing **Brake Rotors** automatically adds a **Brake Pads** item for the same axle (you can remove it if you didn't replace the pads).
+- **Upgrading from earlier versions:** **Brake Pads/Rotors** is archived. Previously logged items keep it and those entries remain editable. Existing reminders and service-plan intervals on it move to **Brake Pads**, and until you log the first new entry under **Brake Pads** or **Brake Rotors**, the latest **Brake Pads/Rotors** entry counts as the last brake service.
 
 ## Who gets the values
 
@@ -30,4 +37,4 @@ The spec sheet hint under fluid categories (capacity and specification from the 
 
 ## API
 
-API level 25 adds `GET /api/v1/vehicles/{id}/service-item-defaults` (with an optional `exclude_service_log_id`) and an optional `parts` object on service plan items. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#service-item-defaults-api-level-25).
+API level 25 adds `GET /api/v1/vehicles/{id}/service-item-defaults` (with an optional `exclude_service_log_id`) and an optional `parts` object on service plan items; API level 38 adds `last_by_axle` and `axle` on defaults plus the `brake_pads` and `brake_rotors` categories. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#service-item-defaults-api-level-25).

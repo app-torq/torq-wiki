@@ -36,10 +36,10 @@ export const faqJsonLd = {
     },
     {
       '@type': 'Question',
-      name: 'Why do large photo or PDF uploads fail with HTTP 413?',
+      name: 'Why do large photo or PDF uploads fail with "The request is too large." or HTTP 413?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Either the file exceeds TORQ_MAX_UPLOAD_MB (default 25 MB) or your reverse proxy (for example Nginx client_max_body_size) is rejecting large request bodies before they reach torq.',
+        text: 'Either the file exceeds TORQ_MAX_UPLOAD_MB (default 25 MB; TORQ_LIBRARY_MAX_UPLOAD_MB for library PDFs) or your reverse proxy (for example Nginx client_max_body_size, which defaults to 1 MB) is rejecting large request bodies before they reach torq, leaving torq logs empty.',
       },
     },
     {
@@ -97,8 +97,9 @@ Common issues when self-hosting torq and how to resolve them.
 
 ## Large photo or PDF uploads fail (`413` error)
 
-- **Cause:** Either `TORQ_MAX_UPLOAD_MB` (default `25`) is smaller than the file, or your reverse proxy's body size limit (such as Nginx's default `1 MB` `client_max_body_size`) is blocking the request before it reaches torq.
-- **Fix:** Increase `client_max_body_size` in Nginx (or equivalent in your proxy) and adjust `TORQ_MAX_UPLOAD_MB` if needed.
+- **Symptom:** Uploading a photo, attachment, or library PDF shows *"The request is too large."* (or the server-problem message if the proxy returns `502`/`504`), and torq's logs show nothing for the request.
+- **Cause:** Either the file exceeds `TORQ_MAX_UPLOAD_MB` (default `25 MB`; `TORQ_LIBRARY_MAX_UPLOAD_MB`, default `100 MB`, for [library](/docs/garage/library) PDFs), or your reverse proxy is rejecting the request body before it reaches torq (for example Nginx's default `1 MB` `client_max_body_size`).
+- **Fix:** Raise the proxy's request body limit above torq's upload limits — e.g. `client_max_body_size 32M;` (or `110M` for library PDFs) in Nginx, `buffering.maxRequestBodyBytes` in Traefik if configured, or `request_body { max_size ... }` in Caddy if configured — and adjust `TORQ_MAX_UPLOAD_MB` / `TORQ_LIBRARY_MAX_UPLOAD_MB` if needed. See [Upload size limits behind a proxy](/docs/getting-started/installation#upload-size-limits-behind-a-proxy).
 
 ## Rollback fails with a database schema error
 

@@ -1,0 +1,74 @@
+---
+id: put-tyre-spare-wheel
+title: "Record or replace a vehicle's spare wheel"
+description: "Creates the vehicle's spare wheel (201) or replaces all its fields (200). Kind none clears the tyre and wheel details and keeps cost, check date and notes; max_speed_kmh is kept only for a space_saver. Purchase cost and notes that the caller's role doesn't see keep their stored values. Since API level 38."
+sidebar_label: "Record or replace a vehicle's spare wheel"
+hide_title: true
+hide_table_of_contents: true
+api: eJztWv1uG8cRf5XB/dGIxvFEyUqaUkUAJXZbtWhiWErcwDJ4y7shb8O73cvunihGINB36Bv2SYqZ3fugKNmykxYooH9sam8/Zna+fjszt5Gu0QgntTrPo2lUN+5yY/CiFgbfFIhlFEc52szImuZE0+gbg8KhBVcgXGMhsxI/s2BpAaxpBRwcT45GoA0YrEuRoQVRliCdhYXEMrc0YTJK4G9S5aC0QshKFMZv6TYGQag87JWjE7K0PLJCrC1k2roYsgKzFeTC+clKO7SnUImbma0R89mqKkBaWGHtQKtyAwttQBCZGc6suEaTwKvGZIWwyFv224ArhGNaMlGWaD6zYHSJkGu06jMHFpFJoSnSgHXaYA7XomzQJnAhVYZw9uocSrzGEp5/mVypK/Xs2Ss0lbRWajV99gxS4tMmayMdpgA04cyggGtp5VyW0m0Gs64lrsOk71ppARqjDWQ6R8tTr0Upc/6ULIQsMU+jOLoZO21+HossQ2ujaVRhNUfTf7CI0TTqT+m/1B253QQmNooji1ljpNtE07e3Uab1SuJZ44po+vbdNr6N5igMmm7kXRzVwogKHRrLS5So6FSZR3EkaftauCKKI4M/N9JgHk2daTCObFZgJaLpbeQ2Na9QDpdooi1tSrPRuq91vqEpdxdnWjlUjj6Jui5lxldz+JMlhm7399bznzBze9p+SWqgq7pEh7tK/ur7S7BYCeVkZkdT0JV0DvNWx2kmqzXm9yrFDr9vo5VUeURXZcgenURLtPFoT6N1RqrlHo2LpixnVv6C8VC/yQDZuA6U9pRPySCFNLCSjs2zUeNFSbpO4h2dwkCFpOI/ZlmhZYagXYFmLS0m0TaO5kY8hq7va3Aajo4nkBXCiIwU4LS9FDbIVesBeNtK51j+9tvSzTx21y9OHrlprt2H93xZ1W5DN30yzuVSOnjz5scf2WRhLV0Ba8QVTI7+/c9/ff4cDryR5drNwuWP3keAMyjyWVX1VLyNVBOsWzVlSdq0S86EDppAVcHBQNJGqCW+9yhW+Jk/pD+s4/n+w6xDLGPy/JqvgDVo5+BdFXsEBR8lyMdqR6m9Z/gI1pxp1CqGRuVoFApXxEBBaikcxmC0XvxqfmuD1jYGZ3NhPkLAZ3N9jTDhUNZ4K5nAXJiPlPdOFB0e3/rfh84nTT6ZTGBVHRb3nrkbjvnUYURm1kNQnlFsf69QFtpUwkXTiGfepeVb7UAqDuOLxjUGd3enkD/LUDn7MQxOSLKVNrjDndJqpnApnLzumBS2BQZk6bpxDDJ8kPV6J4gAQjGYzz6gfp/CKUOZRzvTyWSyazAPMMG7tkxs40jkuaSdRPlqELgWorQYR066ko7eBZTnqm5ctN3S8oA1GMqMGcoQ/3tIJuJwb2utrOfpeDKh/3ZZee3RZk6h9ZOj/zAmc9Ccse/ZD83Djx9EEWcPIeUhJCAMoRBqNO3smO4bhMfEFh2HcnFToo3BrkVtSR05EEAhSVKb0V1cwSArbDfjPxhTtDG8DbohSvq4NgguO85/xw8PPOcdf3XXgdy16futcN8iWh2Oo4yfHPlMEG1Nnbd/7AlF5vehxZ0LuPf7/xRn3Q8HH4ZVDyOjR4ObS1Yg+QueAjIm+URAs4NjXnx3CbXReZPxe4RhjTb+gE+FKJeszDnWriCfVlW/MQA5BZpM1qfYtgxm2uTkMz4SZfzJIILDGwe2yQrylF8kn//15ugLeHl5cvypyOJNgQZBOnq6WqfXmE/h8Wjjvcx9IqQ4V6S5JN92A5LLXJhfhxQuaBGUsiILWbQPc/AGJRUjiMDOogNTpLD2V4GEX48AdnMGpKJS0TO8MQZVtoFGSWdjyHSj6DEorDf6NkDzKoO1Nq6V1n8bHrwhdaCzfeA58HmZ4J5GsBYW6DAIh30MePDvm3uxwY7TvmejHZrHTlYsnIFvf+Sa7UMw4z2fXgcoEUDI8eRoH0z4LNcTlnjCEk9Y4glLPGGJJyzxhCWesMQHsUSOC9GUbh9PnIWCTQJUUbBOuMZ6N0fJOv+J/7RiA2sqQK1ROVgbrZanXHLaz5UAVYFEVkBXwvvN4Aqfsh8T/fAH1hJt+0t59INa8EJzDaWvbcWAyTKBvZRQAt+UkgwOnBHKllQIlI6VxRdgPgykXqEZ89zB7r6eRtd4f2ZrL2puQ3XrEef9wBVC9kFc6GzpzqFCa8Wy5dWgM5uZWDg0s/eQQmUur3StZr5k6WzDoFhyMu2SXcbv4IxLgNrQ2ndxhDcOFVX3fEluhZtoeqdaGEdc0+yrhlTc25lI1cN+1qCKuDdzUE28u8BXFfdWDHOC3ZJ7c4NUDKzQFTrUrwkUUkFxGh0GrGYPb2W+PWSnNV6HqrZFc91WJBtT0nRRy8Pro4g2bGucF2QurQb3lc5O1qKWf8PNnqy/Nnpt0YBFZjqBb7Ua//nlJYSqJZXErQZFkYuUoUCRo4F/jC+J99d+0hSOkrZE6g8nR+2Lp3RHs7A7471B0bUjrnCu3iPtwi8Cp1eoYGF0Ba++u7iEQ9G44rDUS6kIBfgxi66pfbHqKuIVVxHDCEzg5Q3BM78D8bBLfGCJGGCXQ/R4IolcUctL2m2f2LuTW9b+1Dps5rwWbpYkyT5zma4xZzjs+QuRg2LmBTon1dLC+Kt+goWD2uBC3kC37+ixrEFXjA89A2Q4lDZXAwJyzEqKlUGteXBsiUw4IIBKFE3ZBmIwWEmCZnZKX2ISQ6vBPDLiYFFK6lYIFxjAAPUhBI0FUTo0iqsR1mfpyfe/7svlL28EFbT7AnPvjcOzoR8Ir4V+wEPagf8mrN//2eP0yS7W7qcMoXE/2iPcfmwXZ072MOJkD71Fx5Pjk/Hk9+PjPzzwNqRFe4Bod1lALIOXkVQLzaoaPC2JkmTM72ETmiSef3lv98DrlxeXrA96wToWE0LFcjEutCXNDBKGShBeVIKecyTmF+c/tuDKGZGtSOHOGc03FnOYb1gz1zgHUde8gqMKUVbpuSyRxkPvCfkFpEYF7zmfPYPgoHgzXpgOPUoK3t/wthZVDumea0oZflyj2bROzRuBtPxgIGenDfzl5dmLBM7q2rfwePCdhdBt5ZIVmP1LesfBpP3hnjHSdmEhJWa0kb8wL1P4mt0D/JEnfJWe+kdU52fZxSoNeOOM6Cz30ts+3tSS2o0o1sLzCeRiYzsMSjdDJGRCwRzB4LVeYe4fT5AeVngYbsumCZw1TlcBQgTuaB17edrI3nFMFg7SoSdLR1AJJZa7B4haeo9h09Me5dngaKRa0tVUnY9J951MGjSAsYElyftf3J/y14vvvvWXLyD3yIsx6EF6e+WxHgnj9orBG/282o+/V1EMVwFz8ewkSbbbbTqKQZF20LPeUrRgTel44Nsx6BqjIKXIkzRK9FqKeQoHJ5OjUQxpEGVSiZJQe/g08c4wJaMxSpQpHHw+mYx2rimwRmgAzl/sHKm0my10o/xmJ1QP9xrfKc5wdmbNImEAo5Yzr0NePf0XbeRSqlklbSVcVvCWz0dJJ48BlknZfdvwgCMQb2vM5EJmVIcVaoDlu+Uej6X8akAL60JDJTbcnQbSTSGtm3kpszSG1CO1FA6E2rB5YT6WijTQcEdeKvJKqrTfuwdmKRC08JT1oyD6TXvhdeDFTmEpjFjieC3z4brQAOV9LGNe7yqI6JjmjVu/p5V/yQz6Cfl361SkBTHXjUvgbOe7b84jMYWePKHsmjzaULalXCEICKKjs04hNNmV/XGtxd9lvd2Q9XOhzVzmOapOvIPwzxfV52Vz4US3631XzT0QHfrr2NLkaAJ1Cbwp2Iuz9KBqrOO8bVNzAMm0ymEhMqcNLKShnkje9K76t6dXCzFmNNd5V3J8ZUmJoVNu0GTfbAPXgelqIWa8ata+8PaU2yKmw+Tz0fFooElXkUW8inav9QFNai9MekkI6oeUFgq+9S7CDdZ+QD7hwSX22zcPOEMS+zRDDMI5kRUVee0Yfjj/NsCsDJVFqOmNNuLrKnHhgCjUC+j6EaZtxx9HvxAsUsqn+DsOP9tsZgxOO1F6+5gE7/yNrmrhQuMnOek30hVSQRqeJCk1vFIPjV/mH4TXyBKfUnTrLiX21PBx3SOabtFgpa8x9225JJ+c2AeF687S/Mo5Zpqk1wo8Dp2x4XNLB7XzViiUVMv+Lc5KKpeKOmS6W8EN5JpufqX02u9WCJWXCI2iIRV6ZwkJhEXrQluEAZYaeM1a22C9vGrq473/Tre/NHqdUFxY6CSAs5QugNZ2WnoaEqOsft7L+wxbKmo565bNN5ASkDmUyjpCZt7rG2nR0kdK1bOVtTioRMF4ih4DeW4H1hi3vJFMRC1Y1pKrL3oHMuToMHOwQEG9PNRR7B+qoEvCBa4QyqO8o+QomUAhrpGkcx+dwZRPJidTLu0EhEZZOjbVCT2ggp4TvA1vy7+fX9KzM6dYvJBowhDnOrR1lVCDya85MTzo9t5xhIMC1V1wfNtnqp56yv+fesrDe44KFod1KSTnHziDchsSL2/bIhmlbqZcKRzmXt7FEb19aN7t7VxY/N6U2y0N/9ygobbyd5TxMVLM6bX19jbKpaXfedda9qAmHbwObmsED5HaZm7UZpCLomImp59kHm3fbePIo7xBcuwbf8b40pcv24V7OdY+k3XGKP29c4epq1ffk9nNQz97xfnSyAjqyad/mUbNLHM6isduo1KoZSOWNNdvyW15e0mqFSepwg9i6t5b2MkqtTdC/xJT9664vfUZsO22m+8/PbgiXGx333QL2+32P13gnLw=
+sidebar_class_name: "put api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Record or replace a vehicle's spare wheel"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/vehicles/{id}/spare-wheel"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Creates the vehicle's spare wheel (201) or replaces all its fields (200). Kind none clears the tyre and wheel details and keeps cost, check date and notes; max_speed_kmh is kept only for a space_saver. Purchase cost and notes that the caller's role doesn't see keep their stored values. Since API level 38.
+
+**Permission:** `tyres.write`  
+**Area visibility:** `tyres.view`  
+**Operation error codes:** `validation.failed`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./put-tyre-spare-wheel.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./put-tyre-spare-wheel.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./put-tyre-spare-wheel.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

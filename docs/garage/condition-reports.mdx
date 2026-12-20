@@ -1,8 +1,10 @@
 ---
 title: Condition Reports
 sidebar_label: Condition reports
-description: "Walk around a vehicle in torq: rate body, interior, underbody, leaks, tyres and brakes, record findings with before and after photos, track tread and brake wear, and compare two reports."
+description: "Walk around a vehicle in torq: rate body, interior, underbody, leaks, tyres and brakes, mark damage, rust and leaks on a vehicle outline, record findings with photos, track wear, and compare reports."
 ---
+
+import ZoomableImage from '@site/src/components/ZoomableImage';
 
 *Available since `v1.35.0` · Found on the vehicle's **Condition** tab.*
 
@@ -49,18 +51,39 @@ The **Wear** card charts the measurements over all reports, once at least two re
 - findings, with a **New** badge on those that weren't in the older report;
 - measurement differences, and the distance driven between the two.
 
+## Damage map
+
+*Available since `v1.36.0` · Found under **Condition** → **Damage map**.*
+
+The damage map puts visual markers for body damage, rust, and leaks directly onto an outline of the vehicle (car or motorcycle; one outline per vehicle type for all body styles) in five views: **top**, **left side**, **right side**, **front**, and **rear**. Each view tab shows its number of open marks.
+
+<ZoomableImage
+  src="/img/screenshot-damage-map.webp"
+  alt="Vehicle damage map showing marks for damage, rust and leaks on a vehicle outline"
+  width={1360}
+  height={820}
+  loading="lazy"
+  decoding="async"
+  className="torq-screenshot"
+/>
+
+- **Placing a mark:** tap or click anywhere on the outline to place a mark. Choose its kind — **damage**, **rust**, or **leak** (each drawn with its own colour and symbol) — and add an optional note and photos (images only).
+- **Editing, moving, and fixing:** open any mark from the outline or from the list below it to edit its details, move it (**Move**, then tap the new spot), mark it **Fixed**, or delete it. Fixed marks stay hidden unless **Show fixed** is turned on, when they are drawn faded. The list below the outline can be filtered by kind.
+- **Linking to condition findings:** a mark can link to a finding from any of the vehicle's condition reports. The mark then shows the finding, its report, and its repair project (if any), and the finding in the report shows **On the damage map**. From a finding, **Mark on damage map** opens the map to place a mark already linked to it (with the note and kind suggested from the finding). Deleting a report or a finding keeps its marks on the map without the link.
+- **Per vehicle:** the map belongs to the vehicle, not to a single report, and keeps its marks across reports and vehicle type changes. Up to `500` marks per vehicle.
+
 ## Permissions
 
 | Permission | Allows |
 |---|---|
-| **See condition reports** | Seeing the **Condition** tab |
-| **Write condition reports** | Creating and changing reports, findings and photos |
-| **Delete condition reports** | Deleting reports |
+| **See condition reports** | Seeing the **Condition** tab and the damage map |
+| **Write condition reports** | Creating and changing reports, findings, damage marks and photos |
+| **Delete condition reports** | Deleting reports and damage marks |
 
 On upgrade, roles get these from the matching repair project permissions. See [Roles and permissions](/docs/access-and-branding/roles-and-permissions#fuel-tools-condition-and-inspections).
 
 ## Good to know
 
-- Condition reports aren't part of the history export, the [history PDF](/docs/garage/history-pdf) or [public vehicle links](/docs/projects-and-sharing/public-vehicle-links). They and their photos are in every [backup](/docs/operations/data-and-backups).
+- Condition reports and the damage map aren't part of the history export, the [history PDF](/docs/garage/history-pdf), the vehicle timeline, or [public vehicle links](/docs/projects-and-sharing/public-vehicle-links). They and their photos are in every [backup](/docs/operations/data-and-backups).
 - For periodic technical inspections such as TÜV/HU or MOT, use [Inspections](/docs/garage/inspections) instead.
-- API: `/vehicles/{id}/condition-reports`, `/condition-reports/{id}` with its area findings and photos, and `/condition-findings/{id}` (API level 37). Measurements are in `mm`. See the [API Reference](/api/torq-api).
+- API: `/vehicles/{id}/condition-reports`, `/condition-reports/{id}` with its area findings and photos, and `/condition-findings/{id}` (API level 37); `/vehicles/{id}/damage-marks`, `/damage-marks/{id}`, `/damage-marks/{id}/attachments`, and `/vehicles/{id}/condition-findings` (API level 38). Measurements are in `mm`. See the [API Reference](/api/torq-api).
