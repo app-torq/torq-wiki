@@ -5,7 +5,7 @@
 openapi: "3.1.0"
 info:
   title: torq API
-  version: "37"
+  version: "38"
   description: |-
     The REST API of torq, a self-hosted vehicle maintenance and DIY repair tracker. It is used by the web app and the torq mobile app.
 
@@ -777,7 +777,7 @@ paths:
     post:
       operationId: startOIDC
       summary: Start a sign-in, link or invitation acceptance through the single sign-on provider
-      description: "Web app only (API level 20): answers where to send the browser and sets a short-lived cookie that ties the flow to this browser. The provider then sends the browser to GET /auth/oidc/callback. purpose is sign_in, link (needs the session cookie) or invitation (with the invitation link's token and the chosen username and display name). locale (en or de) is the language for an account created on sign-in."
+      description: "Web app only (API level 20): answers where to send the browser and sets a short-lived cookie that ties the flow to this browser. The provider then sends the browser to GET /auth/oidc/callback. purpose is sign_in, link (needs the session cookie) or invitation (with the invitation link's token and the chosen username and display name). locale (a language code, as the user's locale) is the language for an account created on sign-in."
       x-torq-access: public
       security: []
       requestBody:
@@ -1726,7 +1726,7 @@ paths:
                   description: Require a second factor for this user.
                 locale:
                   type: string
-                  description: "Language of the account and the invitation mail: en or de. Defaults to the administrator's."
+                  description: "Language of the account and the invitation mail, as the user's locale. Defaults to the administrator's."
                 vehicles:
                   type: array
                   description: Vehicles to assign, as in PUT /users/{id}/vehicle-access.
@@ -3791,6 +3791,7 @@ paths:
     put:
       operationId: replaceServiceLog
       summary: Replace a service logbook entry
+      description: "Items may keep an archived category the entry already has (API level 38), so entries logged with a since-archived category stay editable; other archived categories answer service_log.category_archived."
       x-torq-access: member
       x-torq-see: service_logs.view
       x-torq-permission: service_logs.write
@@ -4100,7 +4101,7 @@ paths:
     get:
       operationId: getServiceItemDefaults
       summary: "Values to fill a new service entry item with (API level 25)"
-      description: "Per service category, the parts of the vehicle's service plan item (plan) and of its most recent service entry item with that category (last; latest by service_date, then odometer_km, then entry ID). Only categories with plan parts or such an entry item are listed, ordered by category ID. The plan's parts are included without reminders.view. Costs, cost type and notes (also the plan's) are never included."
+      description: "Per service category, the parts of the vehicle's service plan item (plan) and of its most recent service entry item with that category (last; latest by service_date, then odometer_km, then entry ID). Only categories with plan parts or such an entry item are listed, ordered by category ID. last_by_axle (API level 38) holds the most recent item per axle, for filling front and rear items separately. The plan's parts are included without reminders.view. Costs, cost type and notes (also the plan's) are never included."
       x-torq-access: member
       x-torq-see: service_logs.view
       x-torq-permission: service_logs.write
@@ -5935,6 +5936,86 @@ paths:
           description: Deleted.
         default:
           $ref: "#/components/responses/Error"
+  "/vehicles/{id}/spare-wheel":
+    get:
+      operationId: getTyreSpareWheel
+      summary: Get a vehicle's spare wheel
+      description: "The vehicle's spare wheel, or null when none is recorded. Since API level 38."
+      x-torq-access: member
+      x-torq-see: tyres.view
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - spare_wheel
+                properties:
+                  spare_wheel:
+                    oneOf:
+                      - $ref: "#/components/schemas/TyreSpareWheel"
+                      - type: "null"
+        default:
+          $ref: "#/components/responses/Error"
+    put:
+      operationId: putTyreSpareWheel
+      summary: Record or replace a vehicle's spare wheel
+      description: "Creates the vehicle's spare wheel (201) or replaces all its fields (200). Kind none clears the tyre and wheel details and keeps cost, check date and notes; max_speed_kmh is kept only for a space_saver. Purchase cost and notes that the caller's role doesn't see keep their stored values. Since API level 38."
+      x-torq-access: member
+      x-torq-see: tyres.view
+      x-torq-permission: tyres.write
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TyreSpareWheelInput"
+      x-torq-error-codes:
+        - validation.failed
+      responses:
+        "200":
+          description: Replaced.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TyreSpareWheelResponse"
+        "201":
+          description: Created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TyreSpareWheelResponse"
+        default:
+          $ref: "#/components/responses/Error"
+    delete:
+      operationId: deleteTyreSpareWheel
+      summary: Delete a vehicle's spare wheel
+      description: "Answers not_found when none is recorded. Since API level 38."
+      x-torq-access: member
+      x-torq-see: tyres.view
+      x-torq-permission: tyres.delete
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "204":
+          description: Deleted.
+        default:
+          $ref: "#/components/responses/Error"
   "/vehicles/{id}/tyre-swaps":
     get:
       operationId: listTyreSwaps
@@ -6666,6 +6747,219 @@ paths:
                     $ref: "#/components/schemas/Repair"
                   finding:
                     $ref: "#/components/schemas/ConditionFinding"
+        default:
+          $ref: "#/components/responses/Error"
+  "/vehicles/{id}/condition-findings":
+    get:
+      operationId: listConditionFindingRefs
+      summary: List the findings of a vehicle's condition reports
+      description: "Every finding of the vehicle's condition reports with its report and area, for linking a damage mark: newest report first (report_date, then id, descending), then in area display order, then in the order the findings were added. API level 38."
+      x-torq-access: member
+      x-torq-see: condition_reports.view
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ConditionFindingRef"
+        default:
+          $ref: "#/components/responses/Error"
+  "/vehicles/{id}/damage-marks":
+    get:
+      operationId: listDamageMarks
+      summary: List a vehicle's damage marks
+      description: "The marks of the vehicle's damage map, newest first, with their linked findings and photos. API level 38."
+      x-torq-access: member
+      x-torq-see: condition_reports.view
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/DamageMark"
+        default:
+          $ref: "#/components/responses/Error"
+    post:
+      operationId: createDamageMark
+      summary: Add a mark to a vehicle's damage map
+      description: "A vehicle has at most 500 marks (409 damage_marks.limit_reached). API level 38."
+      x-torq-access: member
+      x-torq-see: condition_reports.view
+      x-torq-permission: condition_reports.write
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DamageMarkInput"
+      x-torq-error-codes:
+        - validation.failed
+        - damage_marks.limit_reached
+      responses:
+        "201":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - damage_mark
+                properties:
+                  damage_mark:
+                    $ref: "#/components/schemas/DamageMark"
+        default:
+          $ref: "#/components/responses/Error"
+  "/damage-marks/{id}":
+    get:
+      operationId: getDamageMark
+      summary: Get a damage mark
+      description: "With its linked finding and photos. API level 38."
+      x-torq-access: member
+      x-torq-see: condition_reports.view
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - damage_mark
+                properties:
+                  damage_mark:
+                    $ref: "#/components/schemas/DamageMark"
+        default:
+          $ref: "#/components/responses/Error"
+    put:
+      operationId: replaceDamageMark
+      summary: Replace a damage mark
+      description: "Replaces the view, position, kind, note, fixed state and linked finding; omitted optional fields take their defaults. Photos stay. API level 38."
+      x-torq-access: member
+      x-torq-see: condition_reports.view
+      x-torq-permission: condition_reports.write
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DamageMarkInput"
+      x-torq-error-codes:
+        - validation.failed
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - damage_mark
+                properties:
+                  damage_mark:
+                    $ref: "#/components/schemas/DamageMark"
+        default:
+          $ref: "#/components/responses/Error"
+    delete:
+      operationId: deleteDamageMark
+      summary: Delete a damage mark
+      description: "Deletes its photos; a linked finding stays. API level 38."
+      x-torq-access: member
+      x-torq-see: condition_reports.view
+      x-torq-permission: condition_reports.delete
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/id"
+      responses:
+        "204":
+          description: Deleted.
+        default:
+          $ref: "#/components/responses/Error"
+  "/damage-marks/{id}/attachments":
+    post:
+      operationId: uploadDamageMarkPhoto
+      summary: Add a photo to a damage mark
+      description: "Images only (415 attachment.not_image). Needs attachments.view as well. The photo is listed in the mark's attachments and deleted with the mark. API level 38."
+      x-torq-access: member
+      x-torq-see: condition_reports.view
+      x-torq-permission: condition_reports.write
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/id"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                caption:
+                  type: string
+                file:
+                  type: string
+                  description: "JPEG, PNG, WebP or HEIC; at most max_upload_mb."
+                  contentMediaType: application/octet-stream
+      x-torq-error-codes:
+        - demo.uploads_locked
+        - attachment.not_image
+      responses:
+        "201":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - attachment
+                properties:
+                  attachment:
+                    $ref: "#/components/schemas/Attachment"
         default:
           $ref: "#/components/responses/Error"
   "/vehicles/{id}/inspection-tracking":
@@ -9401,6 +9695,7 @@ components:
         - retired
         - notes
         - mounted
+        - mounted_axle
         - distance_km
         - latest_tread
         - tread_count
@@ -9458,6 +9753,11 @@ components:
           type: string
         mounted:
           type: boolean
+        mounted_axle:
+          type:
+            - string
+            - "null"
+          description: "all, front or rear (API level 38): the axles the set is mounted on, all for both; null when not mounted."
         distance_km:
           type:
             - integer
@@ -9549,6 +9849,177 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/TyreSet"
+    TyreSpareWheel:
+      type: object
+      description: "A vehicle's spare wheel (API level 38): one per vehicle, not a tyre set (no axles, swaps or tread history)."
+      required:
+        - id
+        - vehicle_id
+        - kind
+        - brand
+        - model
+        - size
+        - dot
+        - tread_mm
+        - wheel_type
+        - wheel_size
+        - location
+        - pressure_bar
+        - max_speed_kmh
+        - purchase_date
+        - purchase_cost_cents
+        - last_checked_on
+        - notes
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: integer
+        vehicle_id:
+          type: integer
+        kind:
+          type: string
+          description: "full_size, space_saver or none (no spare: repair kit or run-flat tyres). Since API level 38."
+        brand:
+          type: string
+        model:
+          type: string
+        size:
+          type: string
+          description: Tyre size; empty for kind none.
+        dot:
+          type: string
+          description: "4-digit WWYY DOT production code or empty."
+        tread_mm:
+          type:
+            - number
+            - "null"
+          description: Tread depth in mm.
+        wheel_type:
+          type:
+            - string
+            - "null"
+          description: "steel, alloy or other; null when not recorded."
+        wheel_size:
+          type: string
+          description: "Free text such as 6.5Jx16 ET42."
+        location:
+          type:
+            - string
+            - "null"
+          description: "Where it is stowed: trunk, underneath, tailgate, roof or other; null when not recorded."
+        pressure_bar:
+          type:
+            - number
+            - "null"
+          description: Inflation pressure in bar.
+        max_speed_kmh:
+          type:
+            - integer
+            - "null"
+          description: Speed limit of a space saver in km/h; null for other kinds.
+        purchase_date:
+          type:
+            - string
+            - "null"
+          format: date
+        purchase_cost_cents:
+          type:
+            - integer
+            - "null"
+          description: "Purchase cost in minor currency units, counted as tyres in the cost report; null without costs.view."
+        last_checked_on:
+          type:
+            - string
+            - "null"
+          format: date
+          description: When the spare (or repair kit) was last checked.
+        notes:
+          type: string
+          description: Empty without notes.view.
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    TyreSpareWheelResponse:
+      type: object
+      required:
+        - spare_wheel
+      properties:
+        spare_wheel:
+          $ref: "#/components/schemas/TyreSpareWheel"
+    TyreSpareWheelInput:
+      type: object
+      description: "The complete spare wheel (PUT semantics): omitted fields are cleared. Since API level 38."
+      required:
+        - kind
+      properties:
+        kind:
+          type: string
+          description: "full_size, space_saver or none (no spare: repair kit or run-flat tyres); validation.invalid_choice otherwise."
+        brand:
+          type: string
+          description: Up to 120 characters; cleared for kind none.
+        model:
+          type: string
+          description: Up to 120 characters; cleared for kind none.
+        size:
+          type: string
+          description: Up to 64 characters; cleared for kind none.
+        dot:
+          type: string
+          description: "Empty or 4-digit WWYY code with week 01–53 (tyres.dot_invalid); cleared for kind none."
+        tread_mm:
+          type:
+            - number
+            - "null"
+          description: "0–50 mm (validation.range); cleared for kind none."
+        wheel_type:
+          type:
+            - string
+            - "null"
+          description: "steel, alloy or other (validation.invalid_choice); cleared for kind none."
+        wheel_size:
+          type: string
+          description: Up to 60 characters; cleared for kind none.
+        location:
+          type:
+            - string
+            - "null"
+          description: "trunk, underneath, tailgate, roof or other (validation.invalid_choice); cleared for kind none."
+        pressure_bar:
+          type:
+            - number
+            - "null"
+          description: "Above 0 and up to 10 bar (validation.range); cleared for kind none."
+        max_speed_kmh:
+          type:
+            - integer
+            - "null"
+          description: "1–400 km/h (validation.range); kept only for kind space_saver."
+        purchase_date:
+          type:
+            - string
+            - "null"
+          format: date
+          description: Not in the future.
+        purchase_cost_cents:
+          type:
+            - integer
+            - "null"
+          description: "0 or more (validation.non_negative); kept as stored without costs.view."
+        last_checked_on:
+          type:
+            - string
+            - "null"
+          format: date
+          description: Not in the future.
+        notes:
+          type: string
+          description: "Up to 10000 characters; kept as stored without notes.view."
+      additionalProperties: false
     TyreSwap:
       type: object
       description: A tyre mount, swap, or unmount event for a vehicle (API level 27).
@@ -9559,6 +10030,7 @@ components:
         - mounted_set_name
         - unmounted_set_id
         - unmounted_set_name
+        - axle
         - swapped_on
         - odometer_km
         - hour_meter_id
@@ -9583,6 +10055,9 @@ components:
             - "null"
         unmounted_set_name:
           type: string
+        axle:
+          type: string
+          description: "all, front or rear (API level 38): the axle the set was mounted on or unmounted from; all for both axles. Swaps recorded before API level 38 are all."
         swapped_on:
           type: string
           format: date
@@ -9625,6 +10100,10 @@ components:
           type:
             - integer
             - "null"
+          description: "Omitted or null on create fills it in from what is mounted when swapped_on is on or after the latest recorded swap; see axle."
+        axle:
+          type: string
+          description: "all, front or rear (API level 38): the axle the set is mounted on or unmounted from; omitted or empty means all (both axles), other values answer validation.invalid_choice. Several sets can be mounted at once, one per axle, and each accrues distance while it is on any axle. On create without unmounted_set_id and with swapped_on on or after the latest recorded swap: mounting a set fills unmounted_set_id with the set it displaces on those axles (tyres.already_mounted when it is already on all of them); when mounting on all displaces two sets (different sets front and rear), an unmount of the rear set on the rear axle is recorded first with the same date, readings and service entry, then the requested swap with unmounted_set_id set to the front set, and only the requested swap is returned. On create, an unmount without mounted_set_id and with axle all narrows axle to the one axle the unmounted set is on, if it is on only one. PUT stores the axle as given, keeps the stored axle when axle is omitted, and fills nothing in."
         swapped_on:
           type: string
           format: date
@@ -10184,6 +10663,135 @@ components:
         fixed:
           type: boolean
           description: "Defaults to false on create; unchanged when omitted on PUT."
+      additionalProperties: false
+    ConditionFindingRef:
+      type: object
+      description: "A condition report finding with its report and area, as the damage map links it (API level 38)."
+      required:
+        - id
+        - report_id
+        - report_date
+        - report_title
+        - area
+        - description
+        - fixed
+        - repair_log_id
+      properties:
+        id:
+          type: integer
+        report_id:
+          type: integer
+        report_date:
+          type: string
+          format: date
+        report_title:
+          type: string
+          description: May be empty.
+        area:
+          type: string
+          description: "body_paint, interior, underbody_rust, leaks, tyres or brakes."
+        description:
+          type: string
+        fixed:
+          type: boolean
+          description: The finding's own fixed state.
+        repair_log_id:
+          type:
+            - integer
+            - "null"
+          description: "The repair project made from the finding; null when there is none or it was deleted."
+    DamageMark:
+      type: object
+      description: "A mark on a vehicle's damage map (API level 38)."
+      required:
+        - id
+        - vehicle_id
+        - view
+        - x
+        - y
+        - kind
+        - note
+        - fixed
+        - finding_id
+        - finding
+        - attachments
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: integer
+        vehicle_id:
+          type: integer
+        view:
+          type: string
+          description: "The outline view the mark is on: top, left, right, front or rear."
+        x:
+          type: number
+          description: "Horizontal position on the view's drawing, 0 (left edge) to 1 (right edge)."
+        y:
+          type: number
+          description: "Vertical position on the view's drawing, 0 (top edge) to 1 (bottom edge)."
+        kind:
+          type: string
+          description: "damage, rust or leak."
+        note:
+          type: string
+        fixed:
+          type: boolean
+          description: The mark's own fixed state, independent of a linked finding's.
+        finding_id:
+          type:
+            - integer
+            - "null"
+          description: "The linked condition report finding; null when there is none or it (or its report) was deleted."
+        finding:
+          description: The linked finding; null when there is none.
+          oneOf:
+            - $ref: "#/components/schemas/ConditionFindingRef"
+            - type: "null"
+        attachments:
+          type: array
+          description: The mark's photos; empty without attachments.view.
+          items:
+            $ref: "#/components/schemas/Attachment"
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    DamageMarkInput:
+      type: object
+      description: "API level 38. Field errors: view, x, y, kind, note and finding_id."
+      required:
+        - view
+        - x
+        - y
+        - kind
+      properties:
+        view:
+          type: string
+          description: "top, left, right, front or rear (validation.invalid_choice)."
+        x:
+          type: number
+          description: "0 to 1 (validation.required, validation.range)."
+        y:
+          type: number
+          description: "0 to 1 (validation.required, validation.range)."
+        kind:
+          type: string
+          description: "damage, rust or leak (validation.invalid_choice)."
+        note:
+          type: string
+          description: "Up to 2000 characters (validation.length); default empty."
+        fixed:
+          type: boolean
+          description: Defaults to false.
+        finding_id:
+          type:
+            - integer
+            - "null"
+          description: "A finding of one of this vehicle's condition reports (validation.invalid otherwise); null or omitted for none."
       additionalProperties: false
     RepairOrigin:
       type: object
@@ -11584,7 +12192,7 @@ components:
             type: integer
         by_source:
           type: object
-          description: "routine_service_cents, self_repair_cents, since API level 15 accessories_cents (since API level 21 less accessory_refunds_cents), since API level 27 tyres_cents, and since API level 35 fuel_cents (fill-ups' total cost, also counted in by_cost_type.other_cents)."
+          description: "routine_service_cents, self_repair_cents, since API level 15 accessories_cents (since API level 21 less accessory_refunds_cents), since API level 27 tyres_cents (since API level 38 including the spare wheel), and since API level 35 fuel_cents (fill-ups' total cost, also counted in by_cost_type.other_cents)."
           additionalProperties:
             type: integer
         by_vehicle:
@@ -11851,6 +12459,9 @@ components:
           description: "Seasonal tyre swap history for the vehicle (API level 27); omitted when empty or without tyres.view."
           items:
             $ref: "#/components/schemas/HistoryTyreSwap"
+        spare_wheel:
+          $ref: "#/components/schemas/HistorySpareWheel"
+          description: "The vehicle's spare wheel. Since API level 38; omitted when none is recorded or without tyres.view."
         vehicle:
           $ref: "#/components/schemas/HistoryVehicle"
     HistoryPlanItem:
@@ -12028,6 +12639,7 @@ components:
         - purchase_date
         - retired
         - mounted
+        - mounted_axle
         - distance_km
         - latest_tread
         - attachments
@@ -12076,6 +12688,11 @@ components:
           type: boolean
         mounted:
           type: boolean
+        mounted_axle:
+          type:
+            - string
+            - "null"
+          description: "all, front or rear (API level 38): the axles the set is mounted on, all for both; null when not mounted."
         distance_km:
           type:
             - integer
@@ -12092,6 +12709,82 @@ components:
           description: API level 31. The set's photos and PDFs; empty when attachments are left out.
           items:
             $ref: "#/components/schemas/HistoryAttachment"
+    HistorySpareWheel:
+      type: object
+      description: "The vehicle's spare wheel (API level 38). Values are metric."
+      required:
+        - kind
+        - brand
+        - model
+        - size
+        - dot
+        - tread_mm
+        - wheel_type
+        - wheel_size
+        - location
+        - pressure_bar
+        - max_speed_kmh
+        - purchase_date
+        - last_checked_on
+      properties:
+        kind:
+          type: string
+          description: "full_size, space_saver or none (no spare: repair kit or run-flat tyres)."
+        brand:
+          type: string
+        model:
+          type: string
+        size:
+          type: string
+          description: Tyre size; empty for kind none.
+        dot:
+          type: string
+          description: "4-digit WWYY DOT production code or empty."
+        tread_mm:
+          type:
+            - number
+            - "null"
+          description: Tread depth in mm.
+        wheel_type:
+          type:
+            - string
+            - "null"
+          description: "steel, alloy or other; null when not recorded."
+        wheel_size:
+          type: string
+        location:
+          type:
+            - string
+            - "null"
+          description: "Where it is stowed: trunk, underneath, tailgate, roof or other; null when not recorded."
+        pressure_bar:
+          type:
+            - number
+            - "null"
+          description: Inflation pressure in bar.
+        max_speed_kmh:
+          type:
+            - integer
+            - "null"
+          description: Speed limit of a space saver in km/h; null for other kinds.
+        purchase_date:
+          type:
+            - string
+            - "null"
+          format: date
+        purchase_cost_cents:
+          type:
+            - integer
+            - "null"
+          description: Only when costs are included.
+        last_checked_on:
+          type:
+            - string
+            - "null"
+          format: date
+        notes:
+          type: string
+          description: Only when notes are included.
     HistoryTyreSwap:
       type: object
       required:
@@ -12100,6 +12793,7 @@ components:
         - mounted_set_name
         - unmounted_set_id
         - unmounted_set_name
+        - axle
         - swapped_on
         - odometer_km
         - meter_readings
@@ -12118,6 +12812,9 @@ components:
             - "null"
         unmounted_set_name:
           type: string
+        axle:
+          type: string
+          description: "all, front or rear (API level 38): the axle the set was mounted on or unmounted from; all for both axles. Swaps recorded before API level 38 are all."
         swapped_on:
           type: string
         odometer_km:
@@ -14080,6 +14777,7 @@ components:
         - purchase_date
         - retired
         - mounted
+        - mounted_axle
         - distance_km
         - latest_tread
       properties:
@@ -14115,6 +14813,11 @@ components:
           type: boolean
         mounted:
           type: boolean
+        mounted_axle:
+          type:
+            - string
+            - "null"
+          description: "all, front or rear (API level 38): the axles the set is mounted on, all for both; null when not mounted."
         distance_km:
           type:
             - integer
@@ -14123,6 +14826,74 @@ components:
           oneOf:
             - $ref: "#/components/schemas/PublicTyreTread"
             - type: "null"
+    PublicTyreSpareWheel:
+      type: object
+      description: "The vehicle's spare wheel on a public link (API level 38): never purchase cost or notes."
+      required:
+        - kind
+        - brand
+        - model
+        - size
+        - dot
+        - tread_mm
+        - wheel_type
+        - wheel_size
+        - location
+        - pressure_bar
+        - max_speed_kmh
+        - purchase_date
+        - last_checked_on
+      properties:
+        kind:
+          type: string
+          description: "full_size, space_saver or none (no spare: repair kit or run-flat tyres)."
+        brand:
+          type: string
+        model:
+          type: string
+        size:
+          type: string
+          description: Tyre size; empty for kind none.
+        dot:
+          type: string
+          description: "4-digit WWYY DOT production code or empty."
+        tread_mm:
+          type:
+            - number
+            - "null"
+          description: Tread depth in mm.
+        wheel_type:
+          type:
+            - string
+            - "null"
+          description: "steel, alloy or other; null when not recorded."
+        wheel_size:
+          type: string
+        location:
+          type:
+            - string
+            - "null"
+          description: "Where it is stowed: trunk, underneath, tailgate, roof or other; null when not recorded."
+        pressure_bar:
+          type:
+            - number
+            - "null"
+          description: Inflation pressure in bar.
+        max_speed_kmh:
+          type:
+            - integer
+            - "null"
+          description: Speed limit of a space saver in km/h; null for other kinds.
+        purchase_date:
+          type:
+            - string
+            - "null"
+          format: date
+        last_checked_on:
+          type:
+            - string
+            - "null"
+          format: date
     PublicTyreSwap:
       type: object
       required:
@@ -14130,6 +14901,7 @@ components:
         - mounted_set_name
         - unmounted_set_id
         - unmounted_set_name
+        - axle
         - swapped_on
         - odometer_km
         - hours
@@ -14146,6 +14918,9 @@ components:
             - "null"
         unmounted_set_name:
           type: string
+        axle:
+          type: string
+          description: "all, front or rear (API level 38): the axle the set was mounted on or unmounted from; all for both axles. Swaps recorded before API level 38 are all."
         swapped_on:
           type: string
           format: date
@@ -14273,6 +15048,11 @@ components:
           description: "Empty unless the owner included tyres; never notes. API level 27."
           items:
             $ref: "#/components/schemas/PublicTyreSwap"
+        spare_wheel:
+          description: "The vehicle's spare wheel; null unless the owner included tyres and one is recorded. Since API level 38."
+          oneOf:
+            - $ref: "#/components/schemas/PublicTyreSpareWheel"
+            - type: "null"
         formats:
           $ref: "#/components/schemas/Formats"
           description: The instance defaults, for showing values to a visitor.
@@ -15325,6 +16105,7 @@ components:
               - service_category_id
               - plan
               - last
+              - last_by_axle
             properties:
               service_category_id:
                 type: integer
@@ -15338,6 +16119,26 @@ components:
                   - $ref: "#/components/schemas/ServiceItemLast"
                   - type: "null"
                 description: "The most recent other service entry item with this category, or null."
+              last_by_axle:
+                type: object
+                description: "API level 38. The most recent other service entry item with this category per axle, latest as for last. front and rear count items for that axle, for both axles or without an axle; both counts items for both axles or without an axle. Each is null without such an item."
+                required:
+                  - front
+                  - rear
+                  - both
+                properties:
+                  front:
+                    oneOf:
+                      - $ref: "#/components/schemas/ServiceItemLast"
+                      - type: "null"
+                  rear:
+                    oneOf:
+                      - $ref: "#/components/schemas/ServiceItemLast"
+                      - type: "null"
+                  both:
+                    oneOf:
+                      - $ref: "#/components/schemas/ServiceItemLast"
+                      - type: "null"
     ServiceItemParts:
       type: object
       description: "What was used for a service item: brand, specification, amount and part numbers. API level 25."
@@ -15371,6 +16172,7 @@ components:
       description: "The parts of a service entry item with the entry it belongs to. API level 25."
       required:
         - aftermarket_part_number
+        - axle
         - brand
         - oem_part_number
         - odometer_km
@@ -15383,6 +16185,11 @@ components:
       properties:
         aftermarket_part_number:
           type: string
+        axle:
+          type:
+            - string
+            - "null"
+          description: "both, front or rear (API level 38): which axle the item applies to, or null."
         brand:
           type: string
         oem_part_number:
@@ -15718,6 +16525,7 @@ components:
           type:
             - string
             - "null"
+          description: "Key of a built-in category (show its translated name), null for custom ones. Since API level 38 brake_pads and brake_rotors replace brake_pads_rotors, which is archived: items logged with it keep it."
         custom_name:
           type:
             - string
@@ -16106,6 +16914,9 @@ components:
           type: string
         entity_id:
           type: integer
+        axle:
+          type: string
+          description: "Since API level 38, tyre_swap only: the axle the swap mounted or unmounted the set on: all (both axles), front or rear."
         odometer_recorded:
           type: boolean
           description: False for entries of a vehicle without an odometer, and for accessory entries without a reading; odometer_km is then 0.
@@ -16269,7 +17080,7 @@ components:
           type: integer
         locale:
           type: string
-          description: en or de.
+          description: "Language code of the user's interface, webhook and email text. Every server has en and de and can ship more (for example ca); the list grows without a new API level. Show a code you don't know as en."
         number_format:
           type: string
           description: "point or comma: the decimal separator."

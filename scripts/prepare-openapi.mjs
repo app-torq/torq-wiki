@@ -13,11 +13,11 @@ const TAG_ORDER = [
   {name: 'Reminders & Service Plan', description: 'Maintenance reminders and owner-manual service plans.'},
   {name: 'Service Logbook', description: 'Scheduled maintenance log entries and service categories.'},
   {name: 'Self-Repair Projects', description: 'DIY repair projects, work logs, priorities, and tags.'},
-  {name: 'Tyres & Accessories', description: 'Tyre and wheel sets, swaps, tread depth, and vehicle accessories.'},
+  {name: 'Tyres & Accessories', description: 'Tyre and wheel sets, swaps, tread depth, spare wheel, and vehicle accessories.'},
   {name: 'Reports, Search & Import', description: 'Dashboard, garage search, cost reports, history exports, and data import.'},
   {name: 'Attachments', description: 'File and photo uploads linked to records.'},
   {name: 'Fuel', description: 'Fill-ups, fuel economy, and the per-vehicle fuel logging switch.'},
-  {name: 'Condition & Inspections', description: 'Condition reports with areas, findings and measurements; inspection types, inspections, and defects.'},
+  {name: 'Condition & Inspections', description: 'Condition reports with areas, findings, measurements and damage map; inspection types, inspections, and defects.'},
   {name: 'Tool Inventory', description: 'Tools and their storage: locations, units, compartments, and tools needed by repair projects.'},
   {name: 'Library', description: 'Reference library: PDF documents, page search, captions, bookmarks, and WebDAV import.'},
   {name: 'Notifications & Webhooks', description: 'Outbound webhooks and email notification settings.'},
@@ -36,14 +36,14 @@ function tagForPath(p) {
   if (p.startsWith('/attachments')) return 'Attachments';
   if (p.startsWith('/library')) return 'Library';
   if (p.includes('/fill-ups') || p.includes('/fuel-logging')) return 'Fuel';
-  if (p.includes('/condition-') || p.includes('/inspection')) return 'Condition & Inspections';
+  if (p.includes('/condition-') || p.includes('/inspection') || p.includes('/damage-marks')) return 'Condition & Inspections';
   if (p.startsWith('/tool') || p === '/repairs/{id}/tools') return 'Tool Inventory';
   if (p.startsWith('/reminders') || p.includes('/service-plan')) return 'Reminders & Service Plan';
   if (p.startsWith('/service-logs') || p.startsWith('/service-categories') || p.includes('/service-item-defaults')) {
     return 'Service Logbook';
   }
   if (p.startsWith('/repairs') || p.startsWith('/repair-')) return 'Self-Repair Projects';
-  if (p.includes('/tyre') || p.startsWith('/tyre-sets') || p.includes('/accessories') || p.startsWith('/accessories')) {
+  if (p.includes('/tyre') || p.startsWith('/tyre-sets') || p.includes('/spare-wheel') || p.includes('/accessories') || p.startsWith('/accessories')) {
     return 'Tyres & Accessories';
   }
   if (p.startsWith('/dashboard') || p.startsWith('/search') || p.startsWith('/reports') || p.startsWith('/import') || p.includes('/history')) {

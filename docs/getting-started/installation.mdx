@@ -135,6 +135,16 @@ labels:
   </TabItem>
 </Tabs>
 
+### Upload size limits behind a proxy
+
+If a reverse proxy rejects an upload before it reaches torq, the browser shows *"The request is too large."* (on HTTP `413`) or the server-problem message (on a proxy `502`/`504`), while torq's own logs stay empty because the request never reaches it.
+
+Set your proxy's body limit above torq's upload limits (`TORQ_MAX_UPLOAD_MB`, default `25 MB`, and `TORQ_LIBRARY_MAX_UPLOAD_MB`, default `100 MB`, if you use the [library](/docs/garage/library)):
+
+- **Nginx:** `client_max_body_size` (defaults to `1M`; set e.g. `32M` or `110M`).
+- **Traefik:** unlimited by default; if you use the `buffering` middleware, raise `maxRequestBodyBytes`.
+- **Caddy:** unlimited by default; if you configure `request_body`, raise `max_size`.
+
 ## Scanned PDFs: the OCR image
 
 *Available since `v1.34.0`.* The default image has no text recognition, so the pages of scanned PDFs in the [library](/docs/garage/library) can't be searched. For that, torq publishes an opt-in image variant with `tesseract` (English and German) and `pdftoppm`:

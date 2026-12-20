@@ -312,7 +312,7 @@ torq.example.com {
 }
 ```
 
-Already running Nginx, Traefik or Nginx Proxy Manager? Point it at torq's port `8080` instead; see [Installation](/docs/getting-started/installation#behind-a-reverse-proxy) for examples. If you raise `TORQ_MAX_UPLOAD_MB`, raise the proxy's request size limit too.
+Already running Nginx, Traefik or Nginx Proxy Manager? Point it at torq's port `8080` instead; see [Installation](/docs/getting-started/installation#behind-a-reverse-proxy) for examples. Make sure the proxy's request body limit is higher than torq's upload limits (`TORQ_MAX_UPLOAD_MB`, default `25 MB`, and `TORQ_LIBRARY_MAX_UPLOAD_MB` for library PDFs) — Nginx defaults to `1 MB`, which causes uploads to fail with *"The request is too large."* while torq's logs stay empty. See [Troubleshooting](/docs/operations/troubleshooting#large-photo-or-pdf-uploads-fail-413-error).
 
   </TabItem>
 </Tabs>

@@ -164,3 +164,6 @@ vite.config.ts.timestamp-*
 
 # Generated intermediate OpenAPI file (rebuilt by npm run gen-api-docs)
 openapi/openapi.prepared.yaml
+
+# Security audit output
+.audit-results/

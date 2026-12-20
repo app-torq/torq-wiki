@@ -1018,6 +1018,24 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "get-tyre-spare-wheel",
+          label: "Get a vehicle's spare wheel",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "put-tyre-spare-wheel",
+          label: "Record or replace a vehicle's spare wheel",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "delete-tyre-spare-wheel",
+          label: "Delete a vehicle's spare wheel",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
           id: "list-tyre-swaps",
           label: "List a vehicle's tyre swap history",
           className: "api-method get",
@@ -1264,6 +1282,48 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "create-repair-from-finding",
           label: "Create a repair project from a finding",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "list-condition-finding-refs",
+          label: "List the findings of a vehicle's condition reports",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "list-damage-marks",
+          label: "List a vehicle's damage marks",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "create-damage-mark",
+          label: "Add a mark to a vehicle's damage map",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "get-damage-mark",
+          label: "Get a damage mark",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "replace-damage-mark",
+          label: "Replace a damage mark",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "delete-damage-mark",
+          label: "Delete a damage mark",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "upload-damage-mark-photo",
+          label: "Add a photo to a damage mark",
           className: "api-method post",
         },
         {
