@@ -4,13 +4,27 @@ sidebar_label: QR scanner & export
 description: "Scan printed torq vehicle QR labels directly inside torq mobile and export vehicle maintenance histories as PDF, CSV, or JSON."
 ---
 
+import ZoomableImage from '@site/src/components/ZoomableImage';
+
 ## Scanning torq QR codes
 
 If you print and stick [torq QR code labels](/docs/projects-and-sharing/qr-codes) inside your engine bay, fuel door, or tool chest, you can scan them directly inside torq mobile:
 
-1. Tap the **QR code icon** in the top-right corner of the **Today** or **Vehicles** tab.
+1. Tap the **QR code icon** in the top-right corner of the **Today** or **Vehicles** tab (or open **QR Scanner** from the side menu).
 2. Grant camera permission if prompted.
-3. Point the camera at a torq QR label.
+3. Point the camera at a torq QR label (toggle the **Flashlight** button in dark garages or engine bays).
+
+<div style={{maxWidth: '280px', margin: '1.25rem 0'}}>
+  <ZoomableImage
+    src="/img/mobile/qr-scanner.webp"
+    alt="torq mobile QR code scanner with viewfinder and flashlight toggle"
+    width={540}
+    height={1200}
+    loading="lazy"
+    decoding="async"
+    className="torq-screenshot"
+  />
+</div>
 
 ### What happens on scan
 
