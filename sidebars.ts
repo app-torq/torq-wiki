@@ -39,6 +39,7 @@ const sidebars: SidebarsConfig = {
         'garage/reports',
         'garage/library',
         'garage/importing-data',
+        'garage/selling-a-vehicle',
       ],
     },
     {

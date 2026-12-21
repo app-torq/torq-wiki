@@ -1,41 +1,55 @@
 ---
 title: "Importing Data"
 sidebar_label: Importing data
-description: "Restore or move a vehicle from a torq JSON export, or import maintenance history from LubeLogger, Hammond, or a generic CSV."
+description: "Restore or move a vehicle from a torq JSON export or handover package, or import maintenance history and fill-ups from LubeLogger, Hammond, or a CSV."
 ---
 
-*Available since `v1.27.0`.*
+*Available since `v1.27.0` · Fill-ups and handover packages since `v1.37.0`.*
 
-Years of maintenance history often live in another tracker or a spreadsheet. torq can import records from **LubeLogger**, **Hammond**, or a **generic CSV**, and restore or move a complete vehicle from **torq's own JSON export**.
+Years of maintenance history often live in another tracker or a spreadsheet. torq can import records from **LubeLogger**, **Hammond**, or a **generic CSV**, and restore or move a complete vehicle from **torq's own JSON export** or a **handover package**.
 
 Open the import wizard from the **Import** button on the Vehicles page, or **Import records** on a vehicle's overview page.
 
-## torq JSON export
+## torq export or handover package {/* #torq-json-export */}
 
-Use a `torq.vehicle-history/v1` JSON file (downloaded from a vehicle's export menu) to move a vehicle to another torq server or restore it from a backup.
+Use a `torq.vehicle-history/v1` JSON file (downloaded from a vehicle's export menu) to move a vehicle to another torq server or restore it from a backup. Since `v1.37.0` the same tab also takes the ZIP of a [handover package](/docs/garage/selling-a-vehicle#handover-package) as it is, for example from the previous owner. The 10 MB limit then applies to the history file inside, not to the ZIP.
 
 - Always creates a **new vehicle** so specs, hour meters, and service plans never collide with an existing one.
 - Restores vehicle details, hour meters, structured technical specs, custom spec entries, the service plan, service log entries, completed repair projects (including parts, torque specs, fault codes, and work log), and accessories.
+- Fill-ups are restored too, with their odometer readings (since `v1.37.0`; exports from older versions don't contain them). [Fuel logging](/docs/garage/fuel-logging) is switched on if it was on for the exported vehicle and your role may switch it. Otherwise the fill-ups are imported, fuel logging stays off, and the preview says so.
+- Names of service items are kept (since `v1.37.0`).
 - Built-in service categories match across English and German exports. Unknown category names create custom categories if your role has `categories.manage`, otherwise they fall back to **Other**.
-- File attachments are listed as metadata only in JSON exports and are not restored; the preview tells you how many were skipped.
+- File attachments are listed as metadata only in JSON exports and are not restored; the preview tells you how many were skipped. The documents in a handover package aren't imported either; they stay in the ZIP.
+- Condition reports and inspections are not part of the export.
 
 ## LubeLogger, Hammond, and generic CSV
 
 Import historical entries into an existing vehicle:
 
-- **LubeLogger:** presets for Service Records (into the Service Logbook), Repair Records (into the Self-Repair Log as completed projects), and Upgrade Records (into Accessories).
-- **Hammond:** supports Hammond / `hammond-modern` JSON exports (with a vehicle selector when the file contains multiple vehicles) as well as a Hammond CSV preset.
+- **LubeLogger:** presets for Service Records (into the Service Logbook), Repair Records (into the Self-Repair Log as completed projects), and Upgrade Records (into Accessories). Since `v1.37.0` its fuel CSV is imported as [fill-ups](#fill-ups).
+- **Hammond:** supports Hammond / `hammond-modern` JSON exports (with a vehicle selector when the file contains multiple vehicles) as well as a Hammond CSV preset. Since `v1.37.0` its fuel records are imported as [fill-ups](#fill-ups).
 - **Generic CSV:** supports comma- and semicolon-delimited files, UTF-8 with or without BOM, and an interactive column mapper for date, odometer, description, category, cost, notes, brand, specification, and part numbers.
 
 Before anything is saved, the preview lets you:
 
 - Choose the file's **distance unit** (km or mi); miles are converted to kilometres before saving.
+- Choose what fuel **amounts are in**, when the file contains fill-ups: litres, US gallons or UK gallons.
 - Review and adjust the **record type** (Service Logbook, Self-Repair Log, Accessory, or Skip) and **service category** per row. Common descriptions are auto-matched to service categories — including **Brake Pads** (*Bremsbeläge*) and **Brake Rotors** (*Bremsscheiben*) — with a configurable fallback (defaulting to **Other**).
 - Spot and skip **potential duplicates** already on the vehicle with one click.
 
-### Fuel and compliance records are skipped
+### Fill-ups
 
-torq focuses on maintenance and DIY repairs and does not track fuel fill-ups or compliance items (taxes, insurance, registration, inspection/TÜV/MOT, tolls). Fuel CSVs and fuel or compliance rows are skipped on purpose and counted in the preview.
+*Since `v1.37.0`.* A LubeLogger fuel CSV and the fuel records of a Hammond JSON or CSV export become fill-ups in the vehicle's [fuel log](/docs/garage/fuel-logging). torq recognises a fuel CSV by its columns, whichever LubeLogger format is selected.
+
+- **Imported:** date, odometer, amount, total cost, full tank, missed fill-up before, and notes. LubeLogger's tags are added to the notes.
+- **Worked out by torq:** the price per litre, from the total and the amount, and the fuel economy. LubeLogger's own fuel economy column is ignored.
+- **Check the amount unit:** torq starts with your own fluids unit, whatever the file was written in. Set **Amounts are in** to the unit you used in the old tracker, UK gallons included.
+- **Duplicates:** a fill-up counts as a potential duplicate when the vehicle already has one with the same date, amount and odometer.
+- **Fuel logging is off on the vehicle:** importing switches it on if your role may do that, and the preview says so. Otherwise the fuel records are skipped, and the preview says why.
+
+### Records that are skipped
+
+Compliance records (taxes, insurance, registration, inspection/TÜV/MOT, tolls) are skipped on purpose and counted in the preview, because torq focuses on maintenance and repairs. Fuel expenses without an amount, such as a "Gas" expense in a service CSV, are skipped too: without the amount they can't become a fill-up.
 
 ### Odometer updates and atomicity
 
@@ -44,9 +58,9 @@ If an imported record has a higher odometer reading than the vehicle's current o
 ## Permissions and demo mode
 
 - Importing a torq JSON export requires `vehicles.create` plus write/view permissions for any non-empty sections in the file.
-- Importing records into an existing vehicle requires write/view permission for each section being imported (`service_logs.write`, `repairs.write`, or `accessories.write`).
+- Importing records into an existing vehicle requires write/view permission for each section being imported (`service_logs.write`, `repairs.write`, `accessories.write`, or `fuel.write` for fill-ups). Switching fuel logging on needs `fuel_logging.manage`.
 - Imports are disabled in demo mode.
 
 ## API
 
-API level 26 adds `POST /api/v1/import/torq/preview`, `POST /api/v1/import/torq`, `POST /api/v1/vehicles/{id}/import/preview`, and `POST /api/v1/vehicles/{id}/import`, plus an optional `category_key` on `HistoryServiceItem` in JSON exports. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#data-import-api-level-26).
+API level 26 adds `POST /api/v1/import/torq/preview`, `POST /api/v1/import/torq`, `POST /api/v1/vehicles/{id}/import/preview`, and `POST /api/v1/vehicles/{id}/import`, plus an optional `category_key` on `HistoryServiceItem` in JSON exports. API level 39 adds fill-ups to both imports and to the JSON export. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#data-import-api-level-26).

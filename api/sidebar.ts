@@ -462,6 +462,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "set-vehicle-sale",
+          label: "Mark a vehicle as sold or correct its sale",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
           id: "quick-update-odometer",
           label: "Record an odometer reading",
           className: "api-method post",
@@ -1121,6 +1127,18 @@ const sidebar: SidebarsConfig = {
           id: "email-history",
           label: "Email yourself the vehicle history as a PDF",
           className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "list-handover-documents",
+          label: "List the files for the vehicle's handover package",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "download-handover",
+          label: "Download the vehicle's handover package as a ZIP",
+          className: "api-method get",
         },
         {
           type: "doc",

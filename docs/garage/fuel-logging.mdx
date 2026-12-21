@@ -36,6 +36,10 @@ Switching it off again hides the tab, but keeps the fill-ups: switch it back on 
 
 A fill-up with an odometer raises the vehicle's odometer like a service entry does, and appears in the [reading history](/docs/garage/odometer-readings) as **Fill-up**. To change that reading, edit the fill-up on the **Fuel** tab. Deleting a fill-up deletes its reading too.
 
+## Importing fill-ups
+
+*Since `v1.37.0`.* Bring your fuel history along from LubeLogger or Hammond: torq imports their fuel exports as fill-ups, from litres, US gallons or UK gallons. See [Importing data](/docs/garage/importing-data#fill-ups).
+
 ## How economy is calculated
 
 ```mermaid
@@ -77,5 +81,5 @@ Without **See costs**, prices, totals and the fuel spending are hidden. See [Rol
 
 ## Good to know
 
-- Fill-ups aren't part of the history export, the [history PDF](/docs/garage/history-pdf) or [public vehicle links](/docs/projects-and-sharing/public-vehicle-links). They are in every [backup](/docs/operations/data-and-backups).
+- Since `v1.37.0` the vehicle's **JSON** export contains the fill-ups for users who may see them, with costs and notes only when you include those, and [importing](/docs/garage/importing-data#torq-json-export) it restores them. The CSV export, the [history PDF](/docs/garage/history-pdf) and [public vehicle links](/docs/projects-and-sharing/public-vehicle-links) don't show fill-ups. Every [backup](/docs/operations/data-and-backups) contains them.
 - API: `GET`/`POST /vehicles/{id}/fill-ups`, `PUT`/`DELETE /fill-ups/{id}` and `PUT /vehicles/{id}/fuel-logging` (API level 35). Values are metric (`volume_ml`, `odometer_km`, `*_cents`). See the [API Reference](/api/torq-api).
