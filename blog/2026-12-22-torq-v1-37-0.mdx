@@ -1,0 +1,28 @@
+---
+slug: torq-v1-37-0
+title: "torq v1.37.0: Sell a vehicle with its history, import fill-ups, and named service items"
+date: 2026-12-22T12:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.37.0 marks vehicles as sold and packs their history and documents into one ZIP for the buyer, imports fill-ups from LubeLogger and Hammond, and logs oil, filter and gasket as separate items."
+---
+
+torq v1.37.0 helps when a vehicle changes hands: mark it as sold and give the buyer its history and documents in one file. It also imports your fuel history from LubeLogger and Hammond, and an oil change can now list oil, filter and gasket separately.
+
+{/* truncate */}
+
+## Highlights
+
+- **Mark a vehicle as sold:** enter the sale date, the odometer and, if you like, the price. The vehicle moves to the archive with all its records, its reminders stop, and its costs stay in your reports. Changed your mind? **Restore** brings it back. See [Selling a vehicle](/docs/garage/selling-a-vehicle).
+- **Handover package for the buyer:** one ZIP with the history PDF and the invoices, reports, manuals and photos you pick. If the buyer uses torq too, they import the same ZIP and continue with the full history. See [Handover package](/docs/garage/selling-a-vehicle#handover-package).
+- **Fill-ups from LubeLogger and Hammond:** fuel records used to be skipped on import. Now they become fill-ups, from litres, US gallons or UK gallons, with the same preview and duplicate check as other records. See [Importing data](/docs/garage/importing-data#fill-ups).
+- **Fill-ups in torq's JSON export:** moving a vehicle to another torq server now keeps its fuel log. See [Importing data](/docs/garage/importing-data#torq-json-export).
+- **Several items of one category:** service items can have a name, so one entry can hold "Oil", "Oil filter" and "Drain plug gasket" under **Engine Oil & Filter**, each with its own brand, part numbers and cost. **Same as last time** fills each one by its name. See [Filling in service entries](/docs/garage/filling-in-service-entries#several-items-of-one-category).
+
+## Upgrading
+
+This release has database migrations, which run automatically on start. As always, [take a backup](/docs/operations/data-and-backups) first, for example with `docker exec torq /torq backup`. There are no new settings, and existing service entries stay as they are.
+
+Existing mobile app versions keep working without changes. API users find the additive levels 39 and 40 in the [API Reference](/api/torq-api) and [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#named-service-items-api-level-39).
+
+Full release notes: [torq v1.37.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.37.0).

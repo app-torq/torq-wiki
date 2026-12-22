@@ -46,7 +46,7 @@ function tagForPath(p) {
   if (p.includes('/tyre') || p.startsWith('/tyre-sets') || p.includes('/spare-wheel') || p.includes('/accessories') || p.startsWith('/accessories')) {
     return 'Tyres & Accessories';
   }
-  if (p.startsWith('/dashboard') || p.startsWith('/search') || p.startsWith('/reports') || p.startsWith('/import') || p.includes('/history')) {
+  if (p.startsWith('/dashboard') || p.startsWith('/search') || p.startsWith('/reports') || p.startsWith('/import') || p.includes('/history') || p.includes('/handover')) {
     return 'Reports, Search & Import';
   }
   if (p.startsWith('/vehicles') || p.startsWith('/hour-meters') || p.startsWith('/spec-entries')) {
@@ -82,7 +82,8 @@ for (const [p, item] of Object.entries(doc.paths ?? {})) {
       notes.push(`**Operation error codes:** ${op['x-torq-error-codes'].map((c) => `\`${c}\``).join(', ')}`);
     }
     if (typeof op.description === 'string') {
-      op.description = op.description.replaceAll('"', "'");
+      // Placeholders such as <title> would be parsed as JSX in the generated MDX.
+      op.description = op.description.replaceAll('"', "'").replace(/<([a-z][^<>`]*)>/g, '[$1]');
     }
     if (notes.length > 0) {
       const existing = typeof op.description === 'string' && op.description.trim() ? `${op.description.trim()}\n\n` : '';

@@ -1,0 +1,72 @@
+---
+id: list-handover-documents
+title: "List the files for the vehicle's handover package"
+description: "API level 40. The vehicle's files the caller may open in the app, for GET /vehicles/{id}/handover: attachments of service entries, repair projects (work log files included), inspections, spec entries, accessories and tyre sets (attachments.view plus the view permission of the record's area; spec entry files need attachments.view only) and the vehicle's reference library documents (library.view). The vehicle photo and condition report and damage mark photos are not listed. Sorted by section in the order service_logs, repairs, inspections, specs, accessories, tyres, library, then newest entry first, then entry title and id."
+sidebar_label: "List the files for the vehicle's handover package"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"List the files for the vehicle's handover package"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/vehicles/{id}/handover/documents"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+API level 40. The vehicle's files the caller may open in the app, for GET /vehicles/\{id\}/handover: attachments of service entries, repair projects (work log files included), inspections, spec entries, accessories and tyre sets (attachments.view plus the view permission of the record's area; spec entry files need attachments.view only) and the vehicle's reference library documents (library.view). The vehicle photo and condition report and damage mark photos are not listed. Sorted by section in the order service_logs, repairs, inspections, specs, accessories, tyres, library, then newest entry first, then entry title and id.
+
+**Permission:** `history.export`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./list-handover-documents.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-handover-documents.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-handover-documents.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,73 @@
+---
+id: set-vehicle-sale
+title: "Mark a vehicle as sold or correct its sale"
+description: "API level 40. Records the sale and archives the vehicle unless it already is; a sold vehicle behaves like any archived one (inactive reminders, share link disabled) and its costs keep counting in reports. Calling it again on a sold vehicle corrects the sale. odometer_km is required when the vehicle has an odometer (has_odometer) and may not be lower than current_odometer_km (422 with the field code vehicle.sale_odometer_below_current and params.current_km); a higher value is recorded as an odometer reading on sold_on and becomes the current odometer, with the same large-jump confirmation as POST /vehicles/{id}/odometer (409 odometer.large_jump_requires_confirmation, repeat with confirm_large_jump). For vehicles without an odometer it is optional and stored as given. price_cents is optional; callers without costs.view can't set it: the field is ignored and the stored price is kept. POST /vehicles/{id}/unarchive clears the sale. Field codes in validation.failed: sold_on validation.required, validation.date or validation.future_date; odometer_km validation.required, validation.non_negative or vehicle.sale_odometer_below_current; price_cents validation.non_negative."
+sidebar_label: "Mark a vehicle as sold or correct its sale"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "put api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Mark a vehicle as sold or correct its sale"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/vehicles/{id}/sale"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+API level 40. Records the sale and archives the vehicle unless it already is; a sold vehicle behaves like any archived one (inactive reminders, share link disabled) and its costs keep counting in reports. Calling it again on a sold vehicle corrects the sale. odometer_km is required when the vehicle has an odometer (has_odometer) and may not be lower than current_odometer_km (422 with the field code vehicle.sale_odometer_below_current and params.current_km); a higher value is recorded as an odometer reading on sold_on and becomes the current odometer, with the same large-jump confirmation as POST /vehicles/\{id\}/odometer (409 odometer.large_jump_requires_confirmation, repeat with confirm_large_jump). For vehicles without an odometer it is optional and stored as given. price_cents is optional; callers without costs.view can't set it: the field is ignored and the stored price is kept. POST /vehicles/\{id\}/unarchive clears the sale. Field codes in validation.failed: sold_on validation.required, validation.date or validation.future_date; odometer_km validation.required, validation.non_negative or vehicle.sale_odometer_below_current; price_cents validation.non_negative.
+
+**Permission:** `vehicles.edit`  
+**Operation error codes:** `odometer.large_jump_requires_confirmation`, `validation.failed`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./set-vehicle-sale.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./set-vehicle-sale.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./set-vehicle-sale.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

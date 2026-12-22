@@ -1,7 +1,7 @@
 ---
 title: "Filling In Service Entries"
 sidebar_label: Filling in service entries
-description: "Fill a service entry's brand, specification, quantity and part numbers from the vehicle's service plan or from the last entry of the same category."
+description: "Fill a service entry's brand, specification, quantity and part numbers from the service plan or the last entry, and log several named items of one category."
 ---
 
 *Available since `v1.26.0`.*
@@ -20,7 +20,26 @@ This happens only when you choose a category. Opening an existing entry for edit
 
 When the vehicle has an earlier entry with the same category, the item shows **Same as last time** together with that entry's date, brand and quantity. Click it to fill the item's empty fields from that entry. It works without a service plan.
 
-"Last time" is the entry with the latest service date; on the same date the higher odometer reading wins. For categories with an **Axle** selector (**Tires**, **Brake Pads**, **Brake Rotors**), suggestions match per category and axle (an entry for both axles counts for front and rear as well). When you edit an entry, the button offers the most recent *other* entry.
+"Last time" is the entry with the latest service date; on the same date the higher odometer reading wins. For categories with an **Axle** selector (**Tires**, **Brake Pads**, **Brake Rotors**), suggestions match per category and axle (an entry for both axles counts for front and rear as well). When you edit an entry, the button offers the most recent *other* entry. An item with a [name](#several-items-of-one-category) is filled from the last item with that name.
+
+## Several items of one category
+
+*Since `v1.37.0`.* An oil change is more than oil. Each item of a service entry has an optional **Name**, and you can add the same category several times, for example under **Engine Oil & Filter**:
+
+| Name | Brand, part number and cost |
+|---|---|
+| **Oil** | the oil, with its specification and quantity |
+| **Oil filter** | the filter |
+| **Drain plug gasket** | the gasket |
+
+Each item keeps its own brand, specification, quantity, part numbers and cost, so the filter no longer has to go into **Other costs**.
+
+- **Names must differ:** items of one category need different names; upper and lower case don't matter. One item may stay unnamed. A front and a rear item, such as two **Brake Pads** items, may share a name.
+- **Same as last time** fills a named item from the last item with the same name. An unnamed item gets the category's most recent one, as before.
+- **The service plan** describes one item per category, so it fills only the first one you add.
+- **Reminders** work as before: any item of the category counts as the service being done.
+
+The name shows on the entry, on [public vehicle links](/docs/projects-and-sharing/public-vehicle-links) and in the [history PDF](/docs/garage/history-pdf), is kept in the JSON export and import, and is found by the [search](/docs/garage/search). The CSV export doesn't contain it.
 
 ## Brake pads and brake rotors
 
@@ -37,4 +56,4 @@ The spec sheet hint under fluid categories (capacity and specification from the 
 
 ## API
 
-API level 25 adds `GET /api/v1/vehicles/{id}/service-item-defaults` (with an optional `exclude_service_log_id`) and an optional `parts` object on service plan items; API level 38 adds `last_by_axle` and `axle` on defaults plus the `brake_pads` and `brake_rotors` categories. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#service-item-defaults-api-level-25).
+API level 25 adds `GET /api/v1/vehicles/{id}/service-item-defaults` (with an optional `exclude_service_log_id`) and an optional `parts` object on service plan items; API level 38 adds `last_by_axle` and `axle` on defaults plus the `brake_pads` and `brake_rotors` categories; API level 39 adds `name` on items and `last_by_name` on defaults. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#service-item-defaults-api-level-25).

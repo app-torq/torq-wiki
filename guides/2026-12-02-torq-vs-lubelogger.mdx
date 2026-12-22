@@ -9,7 +9,7 @@ description: "An honest comparison of torq and LubeLogger, two free self-hosted 
 
 [LubeLogger](https://github.com/hargata/lubelog) is the best-known self-hosted vehicle maintenance tracker, and people ask how torq differs from it. Both are free, MIT-licensed and run in Docker, but they focus on different things. This post sets out where each one is the better fit, based on both projects' own documentation as of 2 December 2026 (LubeLogger v1.7.5, torq v1.22.0).
 
-*Updated 16 December 2026 for torq v1.35.0, which added fuel logging, inspections, a searchable manual library, a tool inventory and import from LubeLogger. The LubeLogger column still describes v1.7.5.*
+*Updated 16 December 2026 for torq v1.35.0, which added fuel logging, inspections, a searchable manual library, a tool inventory and import from LubeLogger. The LubeLogger column still describes v1.7.5. Since torq v1.37.0 the import also brings over LubeLogger's fuel records.*
 
 {/* truncate */}
 
@@ -37,7 +37,7 @@ description: "An honest comparison of torq and LubeLogger, two free self-hosted 
 | **Single sign-on** | OpenID Connect | OpenID Connect |
 | **Sign-in security** | Authenticator apps with recovery codes, passkeys, admins can require a second factor | See LubeLogger's docs |
 | **Extras** | Searchable library of workshop manuals, tool inventory with QR storage labels, condition reports, offline vehicle catalog with German HSN/TSN lookup, service history as PDF, QR code labels and read-only public links, native Android app | Taxes, supplies, planner, notes, kiosk mode |
-| **Import** | LubeLogger and Hammond exports and any CSV file, with a preview | CSV |
+| **Import** | LubeLogger and Hammond exports, fill-ups included, and any CSV file, with a preview | CSV |
 | **Demo** | [demo.torq-app.tech](https://demo.torq-app.tech) | [demo.lubelogger.com](https://demo.lubelogger.com) |
 
 LubeLogger has been around longer and has a much larger community, with around 3,000 stars on GitHub and plenty of third-party guides. torq is a younger, private, non-commercial project.

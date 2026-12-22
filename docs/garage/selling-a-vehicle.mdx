@@ -1,0 +1,74 @@
+---
+title: Selling a Vehicle
+sidebar_label: Selling a vehicle
+description: "Mark a vehicle as sold in torq and hand its history to the buyer: one ZIP with the history PDF, the documents you choose and a file the buyer can import into torq."
+---
+
+*Available since `v1.37.0` · Found at the end of a vehicle's **Overview**.*
+
+A documented service history helps a used vehicle keep its value. torq records the sale, moves the vehicle out of your way without losing anything, and packs its history and documents into one file for the buyer.
+
+## Marking a vehicle as sold
+
+Click **Mark as sold** on the vehicle's **Overview** and enter:
+
+| Field | Notes |
+|---|---|
+| **Sale date** | Today by default; can't be in the future |
+| **Odometer at sale** | Required for vehicles with an odometer. It can't be lower than the current odometer. A higher value is saved as an [odometer reading](/docs/garage/odometer-readings) on the sale date; torq asks first if the jump is unusually large |
+| **Sale price** | Optional; only shown to users who may see costs |
+
+The vehicle then moves to the archive with all its records:
+
+- Its [reminders](/docs/garage/reminders) stop.
+- It leaves the dashboard and the list of active vehicles. Find it under **Vehicles → Archived**, with a **Sold** badge.
+- Its [public link](/docs/projects-and-sharing/public-vehicle-links) stops working.
+- Its costs stay in the [reports](/docs/garage/reports). The sale price is not counted there.
+
+The overview shows the sale, for example *Sold on 18 Dec 2026 at 142,300 km for €6,500*.
+
+### Correcting or undoing a sale
+
+- **Correct sale** changes the date, odometer or price.
+- **Restore** makes the vehicle active again and clears its sale details. The odometer reading from the sale stays in the reading history, and a public link that was on before works again.
+
+## Handover package
+
+**Handover package** downloads one ZIP file for the buyer. torq offers it right after the sale, and the button is on the overview of every vehicle, active or archived, so you can also prepare the package before you sell.
+
+1. Choose whether to **Include costs**, **Include notes** and, if the vehicle has a photo, **Vehicle photo**. These are ticked by default and work as in the [history export](/docs/garage/history-pdf).
+2. Pick the documents to add, one by one, by section, or with **Select all**. None are selected at first.
+3. Click **Download package**.
+
+:::tip[Check what you hand over]
+Untick **Include costs** and **Include notes** if the buyer shouldn't see them. The options apply to the history, not to the documents: an invoice you add still shows its prices, and perhaps your address. The history also contains the VIN and license plate if your role can see them.
+:::
+
+### What's in the ZIP
+
+| Content | Details |
+|---|---|
+| **History PDF** | The same document as [History as PDF](/docs/garage/history-pdf) |
+| **Data file** | The torq JSON export, which a buyer with torq can import |
+| **Documents** | The files you picked, in one folder per section, named in your language |
+
+Documents can come from the service logbook, repairs, inspections, the spec sheet, accessories, tyres, and the vehicle's own [library](/docs/garage/library) documents. You only see the files your role lets you open. General library documents and photos from [condition reports](/docs/garage/condition-reports) and the damage map can't be added.
+
+If a file is missing on the server, the package is still created and lists the file in `missing-files.txt`.
+
+The sale date and price are not part of the PDF or the data file. The vehicle's current odometer is, and after a sale that is the odometer you entered.
+
+## If the buyer uses torq
+
+The buyer opens **Import** on the Vehicles page, chooses **torq export or handover package**, and picks the ZIP as it is. torq reads the data file inside and creates the vehicle with its history. The documents are not imported; they stay in the ZIP. See [Importing data](/docs/garage/importing-data#torq-json-export).
+
+## Permissions
+
+- Marking as sold, correcting the sale and restoring need permission to edit the vehicle. Someone who can't see costs can still correct a sale; the stored price is kept.
+- The handover package needs **Export and print the vehicle history**.
+
+See [Roles and permissions](/docs/access-and-branding/roles-and-permissions).
+
+## API
+
+API level 40 adds `sale` on vehicles, `PUT /api/v1/vehicles/{id}/sale`, `GET /api/v1/vehicles/{id}/handover/documents` and `GET /api/v1/vehicles/{id}/handover`. See the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#vehicle-sale-and-handover-package-api-level-40).

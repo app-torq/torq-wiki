@@ -12,6 +12,8 @@ Every vehicle keeps a **reading history**: the initial odometer, your manual upd
 
 Enter the new value under **Odometer** on the vehicle's overview, on the dashboard, or in quick actions. torq asks for confirmation before saving a lower value (for example after replacing the instrument cluster) or an unusually large jump. When the value goes down, the confirmation offers an optional **note**, such as "Replaced the instrument cluster".
 
+[Marking a vehicle as sold](/docs/garage/selling-a-vehicle) (since `v1.37.0`) also saves a reading when the odometer at sale is higher than the current one. It counts as a manual update.
+
 ## Correcting or deleting a reading
 
 A typo in a manual update can be fixed from the reading history. Each row shows where the reading came from:

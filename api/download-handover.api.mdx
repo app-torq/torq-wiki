@@ -1,0 +1,72 @@
+---
+id: download-handover
+title: "Download the vehicle's handover package as a ZIP"
+description: "API level 40. A ZIP archive (always a download, named like the history export with -handover.zip) with the history PDF and the torq JSON history at the root (the JSON stored uncompressed), as GET /vehicles/{id}/history with the same options and role limits, and the chosen files from GET /vehicles/{id}/handover/documents in one folder per section, named after their section in the caller's language. Files are named '[entry date] [entry title] - [file name]' (library documents '[title] - [file name]'), made safe for common file systems and numbered when names collide. Files missing on the server are left out and listed in missing-files.txt. Any id that is not in the caller's list for this vehicle answers not_found (404) before anything is sent; ids that aren't positive integers answer request.malformed (400). Without ids the package holds only the PDF and the JSON."
+sidebar_label: "Download the vehicle's handover package as a ZIP"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: api//torq-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Download the vehicle's handover package as a ZIP"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/vehicles/{id}/handover"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+API level 40. A ZIP archive (always a download, named like the history export with -handover.zip) with the history PDF and the torq JSON history at the root (the JSON stored uncompressed), as GET /vehicles/\{id\}/history with the same options and role limits, and the chosen files from GET /vehicles/\{id\}/handover/documents in one folder per section, named after their section in the caller's language. Files are named '[entry date] [entry title] - [file name]' (library documents '[title] - [file name]'), made safe for common file systems and numbered when names collide. Files missing on the server are left out and listed in missing-files.txt. Any id that is not in the caller's list for this vehicle answers not_found (404) before anything is sent; ids that aren't positive integers answer request.malformed (400). Without ids the package holds only the PDF and the JSON.
+
+**Permission:** `history.export`
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./download-handover.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./download-handover.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./download-handover.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      
