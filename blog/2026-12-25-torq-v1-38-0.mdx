@@ -1,0 +1,32 @@
+---
+slug: torq-v1-38-0
+title: "torq v1.38.0: Vans, a unit converter and quick references, and a better odometer history"
+date: 2026-12-25T20:00:00+01:00
+authors: [marek]
+tags: [release]
+description: "torq v1.38.0 adds vans as a vehicle type with their own catalog and damage map, a unit converter and workshop references in the library, notes and distances in the odometer history, and reports without archived vehicles."
+---
+
+torq v1.38.0 makes vans a vehicle type of their own and puts the small things you look up in the garage into the library: a unit converter, tyre rotation, socket and hex key sizes, and tyre markings. The odometer history now shows how far you drove between two readings.
+
+{/* truncate */}
+
+## Highlights
+
+- **Vans:** choose **Van** as the vehicle type, with its own icon and its own outline on the damage map. The catalog has about 1,000 versions of 97 van models, from the Fiat Ducato to the Volkswagen Transporter. Did you add your van as a car? Change its type; nothing is lost. See [Vans](/docs/garage/motorcycles#vans).
+- **Quick references:** the library shows which tyre goes where when you rotate them, which socket or hex key fits which thread, and what `205/55 R16 91V` means. See [Quick references](/docs/garage/library#quick-references).
+- **Unit converter:** torque, volume, temperature, distance, pressure and power, for the lb-ft figure in a US manual when your torque wrench shows Nm. See [Unit converter](/docs/garage/library#unit-converter).
+- **Odometer and hour meter history:** add a note to any new reading, see the distance or hours since the one before, and open a page with every reading and a date filter. See [Odometer readings](/docs/garage/odometer-readings#the-reading-history).
+- **Reports without archived vehicles:** untick **Include archived vehicles** to see only what the vehicles you still have cost you. See [Reports](/docs/garage/reports#archived-and-sold-vehicles).
+- **V-belt category:** **V-Belt/Serpentine Belt** is now built in, for service entries, reminders and the service plan. See [V-belt and serpentine belt](/docs/garage/filling-in-service-entries#v-belt-and-serpentine-belt).
+
+## Upgrading
+
+This release has database migrations, which run automatically on start. As always, [take a backup](/docs/operations/data-and-backups) first, for example with `docker exec torq /torq backup`. There are no new settings.
+
+- **Vehicle catalog:** torq imports its bundled catalog again on the first start, now with vans. It replaces a catalog you updated online earlier.
+- **Your own V-belt category** stays as it is, next to the new built-in one. Archive yours under **Settings → Service categories** if you no longer need it.
+
+Existing mobile app versions keep working without changes. API users find the additive level 41 in the [API Reference](/api/torq-api) and [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md#v-belt-category-api-level-41).
+
+Full release notes: [torq v1.38.0 on GitHub](https://github.com/app-torq/torq/releases/tag/v1.38.0).

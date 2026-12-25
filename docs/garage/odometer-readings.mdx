@@ -1,18 +1,52 @@
 ---
 title: Odometer Readings
 sidebar_label: Odometer readings
-description: "Update a vehicle's odometer in torq, see its reading history, and correct or delete wrong readings, with an optional trail for administrators."
+description: "Update a vehicle's odometer in torq, see its reading history with notes and the distance between readings, and correct or delete wrong readings, with an optional trail for administrators."
 ---
 
-*Correcting and deleting readings since `v1.22.0` · Found on the vehicle’s **Overview**.*
+import ZoomableImage from '@site/src/components/ZoomableImage';
+
+*Correcting and deleting readings since `v1.22.0`; distances and the page with every reading since `v1.38.0` · Found on the vehicle’s **Overview**.*
 
 Every vehicle keeps a **reading history**: the initial odometer, your manual updates, and the readings that come with service entries, completed projects, reminders marked as done, [fill-ups](/docs/garage/fuel-logging), [condition reports](/docs/garage/condition-reports) and [inspections](/docs/garage/inspections). The current odometer, distance-based reminders, the cost per distance in the cost report and the [distance charts](/docs/garage/reports#distance-and-operating-hours-over-time) all build on it.
 
 ## Updating the odometer
 
-Enter the new value under **Odometer** on the vehicle's overview, on the dashboard, or in quick actions. torq asks for confirmation before saving a lower value (for example after replacing the instrument cluster) or an unusually large jump. When the value goes down, the confirmation offers an optional **note**, such as "Replaced the instrument cluster".
+Enter the new value under **Odometer** on the vehicle's overview, on the dashboard, or in quick actions. torq asks for confirmation before saving a lower value (for example after replacing the instrument cluster) or an unusually large jump.
+
+Once you type a value, an optional **Note** field appears (since `v1.38.0`), for example for "Read before the oil change". You see it if your role may see notes. When the value goes down, the note is asked for in the confirmation instead, such as "Replaced the instrument cluster".
+
+A new reading always counts from today. To record an older one, add it and then [correct its date](#correcting-or-deleting-a-reading) with the pencil icon.
 
 [Marking a vehicle as sold](/docs/garage/selling-a-vehicle) (since `v1.37.0`) also saves a reading when the odometer at sale is higher than the current one. It counts as a manual update.
+
+## The reading history
+
+<ZoomableImage
+  src="/img/screenshot-odometer-history.webp"
+  alt="Odometer card on the vehicle overview with the note field and the reading history, showing the distance since the reading before"
+  width={1360}
+  height={820}
+  loading="lazy"
+  decoding="async"
+  className="torq-screenshot"
+/>
+
+*Since `v1.38.0`*, each reading shows the distance since the one before it, for example *+350 km*. Nothing is shown for the first reading, for deleted ones, and when the value went down. For vehicles in miles it is the difference between the two mile values you see.
+
+### All readings
+
+*Since `v1.38.0`.* The history on the overview holds the newest 50 readings. **Show all readings** below it opens a page with every one: narrow it down with **From** and **To**, and click **Load more** for older readings. You can correct and delete readings there too.
+
+<ZoomableImage
+  src="/img/screenshot-odometer-readings.webp"
+  alt="Page with all odometer readings of a vehicle, a date filter, and the distance since the reading before"
+  width={1360}
+  height={820}
+  loading="lazy"
+  decoding="async"
+  className="torq-screenshot"
+/>
 
 ## Correcting or deleting a reading
 
@@ -31,7 +65,7 @@ Deleted readings no longer count anywhere: not for the current odometer, reminde
 
 ## Notes on readings
 
-A reading can carry a short note (up to 200 characters). It shows on its own line under the reading in the history. Add or change it in the **Correct** dialog; changing only the note doesn't count as a correction. Notes follow the role's notes visibility: without it, notes are neither shown nor changed.
+A reading can carry a short note (up to 200 characters). It shows on its own line under the reading in the history. Enter it with a new reading, or add and change it later in the **Correct** dialog; changing only the note doesn't count as a correction. Notes follow the role's notes visibility: without it, notes are neither shown nor changed.
 
 Correcting and deleting needs permission to edit the vehicle (`vehicles.edit`), the same as a manual update. Archived vehicles show no buttons.
 
@@ -48,4 +82,4 @@ torq always keeps the first original value of a corrected reading and every dele
 
 ## For API users
 
-API level 21 adds `PATCH` and `DELETE` on `/vehicles/{id}/odometer-readings/{reading_id}` and `/hour-meters/{id}/readings/{reading_id}`, and a `note` on readings. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#corrected-readings-api-level-21).
+API level 21 adds `PATCH` and `DELETE` on `/vehicles/{id}/odometer-readings/{reading_id}` and `/hour-meters/{id}/readings/{reading_id}`, and a `note` on readings. API level 41 adds `limit` and `offset` to both reading lists, a `total` that counts every matching reading, and `previous_odometer_km` or `previous_hours` on each reading. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#corrected-readings-api-level-21).

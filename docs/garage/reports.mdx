@@ -4,7 +4,9 @@ sidebar_label: Reports
 description: "The torq Reports page: maintenance and repair spending per period and vehicle, cost per distance or hour, and charts of distance driven and operating hours over time with trend lines."
 ---
 
-*Found under **Reports** in the navigation · Distance and operating-hours charts since `v1.34.0` · Fuel since `v1.35.0`.*
+import ZoomableImage from '@site/src/components/ZoomableImage';
+
+*Found under **Reports** in the navigation · Distance and operating-hours charts since `v1.34.0` · Fuel since `v1.35.0` · Leaving out archived vehicles since `v1.38.0`.*
 
 The Reports page answers two questions for the whole garage or one vehicle: what did maintenance cost, and how much was the vehicle used?
 
@@ -13,15 +15,33 @@ The Reports page answers two questions for the whole garage or one vehicle: what
 - **Vehicle:** **All vehicles** or one vehicle.
 - **Period:** **This year**, **Last year**, **Last 12 months**, **All time**, or **Custom** with a start and end date.
 
-Both filters apply to everything on the page, the charts included.
+- **Include archived vehicles** (since `v1.38.0`): shown when you have an archived vehicle, and on each time you open the page. See [Archived and sold vehicles](#archived-and-sold-vehicles).
+
+The filters apply to everything on the page, the charts included.
+
+<ZoomableImage
+  src="/img/screenshot-reports.webp"
+  alt="Reports page with the vehicle and period filters, the option to include archived vehicles, and spending by source and type"
+  width={1360}
+  height={820}
+  loading="lazy"
+  decoding="async"
+  className="torq-screenshot"
+/>
 
 ## Spending
 
 The tiles show the **Total spent**, the **Distance driven** or **Operating hours**, and the cost per distance or per hour (for [hours-only vehicles](/docs/garage/hour-meters)). Below them, the spending is broken down by source (routine service, self-repair projects, accessories, tyres, and [fuel](/docs/garage/fuel-logging) since `v1.35.0`) and by type (parts, fluids and consumables, other), and per vehicle in a table.
 
-Archived and [sold](/docs/garage/selling-a-vehicle) vehicles still count: the money was spent. The sale price isn't part of the report.
-
 Fill-ups count here even after fuel logging is switched off again for the vehicle; roles without **See fill-ups and fuel economy** don't see fuel. Roles without **See costs** don't see amounts; roles without **See reports and the vehicle history** don't see the page (see [Roles and permissions](/docs/access-and-branding/roles-and-permissions)).
+
+### Archived and sold vehicles
+
+Archived and [sold](/docs/garage/selling-a-vehicle) vehicles count by default: the money was spent. The sale price isn't part of the report.
+
+To look only at the vehicles you still have, untick **Include archived vehicles** (since `v1.38.0`). Archived and sold vehicles are then left out of the totals, the breakdowns, the table by vehicle, the charts and the **Vehicle** selection.
+
+While they are included, you can tell them apart: *(archived)* follows the name in the selection, and the table shows an **Archived** or **Sold** badge.
 
 ## Distance and operating hours over time
 

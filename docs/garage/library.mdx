@@ -1,12 +1,20 @@
 ---
 title: Technical Reference Library
 sidebar_label: Library
-description: "Keep workshop manuals, wiring diagrams and service bulletins as PDFs in torq, search their pages in full text, add captions and bookmarks, recognise scanned pages with OCR, and import PDFs from Nextcloud or any WebDAV server."
+description: "Keep workshop manuals, wiring diagrams and service bulletins as PDFs in torq, search their pages in full text, add captions and bookmarks, recognise scanned pages with OCR, and import PDFs from Nextcloud or any WebDAV server. With a unit converter and quick references for tyre rotation, sockets and tyre sizes."
 ---
 
-*Available since `v1.34.0` · Found under **Library** in the navigation.*
+import ZoomableImage from '@site/src/components/ZoomableImage';
+
+*Available since `v1.34.0`; References and Converter since `v1.38.0` · Found under **Library** in the navigation.*
 
 The torque spec for that caliper bolt is on page 412 of a 900-page workshop manual, and the wiring diagram for the trailer socket is somewhere in a service bulletin. The library keeps the PDFs you work from in torq and makes every page searchable, so you find the page instead of the file.
+
+The page has three tabs:
+
+- **Documents:** your PDFs and their search, described first on this page.
+- **[References](#quick-references):** tyre rotation, socket and hex key sizes, and what the markings on a tyre mean.
+- **[Converter](#unit-converter):** torque, volume, temperature, distance, pressure and power.
 
 ## Documents
 
@@ -80,13 +88,88 @@ Each file gets its own result; a file that fails doesn't stop the others. The im
 
 **Replace** changes the stored credentials, and removing them deletes the user name and password. Removing works even after the administrator has turned the integration off. Documents you already imported stay.
 
+## Quick references
+
+*Since `v1.38.0`.* The **References** tab holds the small things you look up in the garage. They come with torq, so they need no internet connection, and nothing you enter there is saved.
+
+### Tyre rotation
+
+Choose the driven wheels (**FWD**, **RWD** or **AWD/4WD**) and the tread (**Non-directional** or **Directional**). torq shows which tyre goes where, as a diagram and in words.
+
+| Tyres | Driven wheels | Pattern |
+|---|---|---|
+| **Non-directional** | FWD | **Forward cross:** front tyres straight back, rear tyres crosswise to the front |
+| **Non-directional** | RWD, AWD/4WD | **Rearward cross:** rear tyres straight to the front, front tyres crosswise to the back |
+| **Directional** | any | **Front to back:** every tyre stays on its side |
+
+<ZoomableImage
+  src="/img/screenshot-references-rotation.webp"
+  alt="Tyre rotation reference showing the forward cross pattern as a diagram and in words"
+  width={1360}
+  height={820}
+  loading="lazy"
+  decoding="async"
+  className="torq-screenshot"
+/>
+
+The vehicle's owner's manual takes precedence over these patterns. Tyres of different sizes front and rear can't be rotated this way. To record who went where on your own vehicle, use [tyre and wheel sets](/docs/garage/tyre-and-wheel-sets).
+
+### Sockets and hex keys
+
+- **Sockets:** the spanner or socket for a thread. The metric table (`M3` to `M30`) has the current **ISO** size, the older **DIN** size, and **JIS**, the smaller head on Japanese vehicles. The inch table (`1/4″` to `1″`) has the bolt and its nut. Highlighted sizes differ: DIN from ISO, or the nut from the bolt.
+- **Hex keys:** the key for cap, button, countersunk and grub screws, metric (`M2` to `M24`) and inch (`#4` to `3/4″`).
+
+<ZoomableImage
+  src="/img/screenshot-references-sockets.webp"
+  alt="Table of metric socket sizes by thread for ISO, DIN and JIS bolts, with differing sizes highlighted"
+  width={1360}
+  height={820}
+  loading="lazy"
+  decoding="async"
+  className="torq-screenshot"
+/>
+
+Both start with the inch table when your **Small lengths** are set to inches (see [Units and formats](/docs/garage/units-and-formats)). The thread size is the diameter of the thread, not of the head. Flange bolts and special car bolts often have a different head: when unsure, measure across the flats.
+
+### Tyre sidewall
+
+- **Tyre size:** type the marking, such as `205/55 R16 91V`, and torq explains it part by part: width, aspect ratio, construction, rim, maximum load (kg and lb) and maximum speed (km/h and mph), plus the sidewall height and the overall diameter. US sizes (`P`, `LT`, …), van tyres (`C`) and motorcycle tyres (`M/C`) work too. Inch-style sizes such as `5.50-17` are not recognised.
+- **DOT code:** the last four digits, or the full code, give the week and year the tyre was made, and its age.
+
+## Unit converter
+
+*Since `v1.38.0`.* The **Converter** tab converts the units found in workshop manuals and on tools:
+
+| Type | Units |
+|---|---|
+| **Torque** | Nm, lb-ft, lb-in, kgf·cm |
+| **Volume** | L, mL, qt, fl oz, gal (US units) |
+| **Temperature** | °C, °F |
+| **Distance** | km, mi |
+| **Pressure** | bar, psi, kPa |
+| **Power** | kW, PS, hp |
+
+<ZoomableImage
+  src="/img/screenshot-converter.webp"
+  alt="Unit converter turning 85 lb-ft into Nm, with the value in the other torque units below"
+  width={1360}
+  height={820}
+  loading="lazy"
+  decoding="async"
+  className="torq-screenshot"
+/>
+
+It starts by converting into your own unit from [your preferences](/docs/garage/units-and-formats#your-personal-units). The button between the units swaps them, and **In all units** lists the value in the other units of that type.
+
+The address keeps the topic or type, so you can bookmark the one you need, for example `/library/references?topic=sockets` or `/library/converter?type=pressure`.
+
 ## Who can see and change documents
 
 Four [role permissions](/docs/access-and-branding/roles-and-permissions#library) control the library:
 
 | Permission | Allows |
 |---|---|
-| **See the library** | The Library page, its search, and library hits in the garage search |
+| **See the library** | The Library page with all three tabs, its search, and library hits in the garage search |
 | **Add and edit library documents, page captions and bookmarks** | Per vehicle: upload, import, edit and reindex a vehicle's documents; captions and bookmarks |
 | **Delete library documents** | Per vehicle: delete a vehicle's documents |
 | **Manage library documents for all vehicles** | Garage-wide: the same for general documents |
