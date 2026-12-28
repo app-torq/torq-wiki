@@ -48,6 +48,12 @@ The name shows on the entry, on [public vehicle links](/docs/projects-and-sharin
 - Choosing **Brake Rotors** automatically adds a **Brake Pads** item for the same axle (you can remove it if you didn't replace the pads).
 - **Upgrading from earlier versions:** **Brake Pads/Rotors** is archived. Previously logged items keep it and those entries remain editable. Existing reminders and service-plan intervals on it move to **Brake Pads**, and until you log the first new entry under **Brake Pads** or **Brake Rotors**, the latest **Brake Pads/Rotors** entry counts as the last brake service.
 
+## V-belt and serpentine belt
+
+*Since `v1.38.0`.* **V-Belt/Serpentine Belt** is a built-in category right after the timing belt, for all vehicle types. You can use it in service entries, [reminders](/docs/garage/reminders) and the [service plan](/docs/garage/service-plan). Its default interval is 90,000 km or 72 months; adjust it to your owner's manual like any other.
+
+If you made your own V-belt category earlier, it stays as it is, with its entries and reminders, and both show up in the lists. Archive the one you made under **Settings → Service categories** if you no longer want to pick it. The motorcycle category **Drive belt** is something else: the belt that drives the rear wheel.
+
 ## Who gets the values
 
 Anyone who may add and edit service entries for the vehicle gets both, even without access to reminders and the service plan. See [Roles and permissions](/docs/access-and-branding/roles-and-permissions).
@@ -56,4 +62,4 @@ The spec sheet hint under fluid categories (capacity and specification from the 
 
 ## API
 
-API level 25 adds `GET /api/v1/vehicles/{id}/service-item-defaults` (with an optional `exclude_service_log_id`) and an optional `parts` object on service plan items; API level 38 adds `last_by_axle` and `axle` on defaults plus the `brake_pads` and `brake_rotors` categories; API level 39 adds `name` on items and `last_by_name` on defaults. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#service-item-defaults-api-level-25).
+API level 25 adds `GET /api/v1/vehicles/{id}/service-item-defaults` (with an optional `exclude_service_log_id`) and an optional `parts` object on service plan items; API level 38 adds `last_by_axle` and `axle` on defaults plus the `brake_pads` and `brake_rotors` categories; API level 39 adds `name` on items and `last_by_name` on defaults; API level 41 adds the `v_belt` category. See [API and apps](/docs/operations/api-and-apps) and the [API documentation](https://github.com/app-torq/torq/blob/main/docs/api.md#service-item-defaults-api-level-25).

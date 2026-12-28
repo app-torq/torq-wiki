@@ -55,7 +55,7 @@ The **Wear** card charts the measurements over all reports, once at least two re
 
 *Available since `v1.36.0` · Found under **Condition** → **Damage map**.*
 
-The damage map puts visual markers for body damage, rust, and leaks directly onto an outline of the vehicle (car or motorcycle; one outline per vehicle type for all body styles) in five views: **top**, **left side**, **right side**, **front**, and **rear**. Each view tab shows its number of open marks.
+The damage map puts visual markers for body damage, rust, and leaks directly onto an outline of the vehicle (car, van since `v1.38.0`, or motorcycle; one outline per vehicle type for all body styles) in five views: **top**, **left side**, **right side**, **front**, and **rear**. Each view tab shows its number of open marks.
 
 <ZoomableImage
   src="/img/screenshot-damage-map.webp"
@@ -67,10 +67,22 @@ The damage map puts visual markers for body damage, rust, and leaks directly ont
   className="torq-screenshot"
 />
 
+The van outline has a sliding door on the right side and two rear doors:
+
+<ZoomableImage
+  src="/img/screenshot-damage-map-van.webp"
+  alt="Damage map of a van from the right side, with a dent on the sliding door and rust on the wheel arch"
+  width={1360}
+  height={820}
+  loading="lazy"
+  decoding="async"
+  className="torq-screenshot"
+/>
+
 - **Placing a mark:** tap or click anywhere on the outline to place a mark. Choose its kind — **damage**, **rust**, or **leak** (each drawn with its own colour and symbol) — and add an optional note and photos (images only).
 - **Editing, moving, and fixing:** open any mark from the outline or from the list below it to edit its details, move it (**Move**, then tap the new spot), mark it **Fixed**, or delete it. Fixed marks stay hidden unless **Show fixed** is turned on, when they are drawn faded. The list below the outline can be filtered by kind.
 - **Linking to condition findings:** a mark can link to a finding from any of the vehicle's condition reports. The mark then shows the finding, its report, and its repair project (if any), and the finding in the report shows **On the damage map**. From a finding, **Mark on damage map** opens the map to place a mark already linked to it (with the note and kind suggested from the finding). Deleting a report or a finding keeps its marks on the map without the link.
-- **Per vehicle:** the map belongs to the vehicle, not to a single report, and keeps its marks across reports and vehicle type changes. Up to `500` marks per vehicle.
+- **Per vehicle:** the map belongs to the vehicle, not to a single report, and keeps its marks across reports and vehicle type changes. After changing the type, check the marks: they keep their relative position, but the outline is a different one. Up to `500` marks per vehicle.
 
 ## Permissions
 

@@ -6,11 +6,17 @@ description: "Track motorcycle maintenance in torq: a motorcycle catalog, chain,
 
 *Available since `v1.8.0`; tyre sizes, suspension and the service plan since `v1.23.0`.*
 
-Every vehicle in torq is either a **Car** or a **Motorcycle**. Motorcycles get their own catalog, spec sheet fields, and service categories.
+Every vehicle in torq is a **Car**, a **Van** (since `v1.38.0`) or a **Motorcycle**. Motorcycles get their own catalog, spec sheet fields, and service categories.
 
 ## Vehicle type
 
 Choose the type at the top of the vehicle form. You can switch it later at any time — nothing is deleted, and fields that do not apply to the selected type are simply hidden until you switch back. Vehicles created before `v1.8.0` default to cars. Motorcycles without a photo display a motorbike icon.
+
+### Vans
+
+*Since `v1.38.0`.* A **Van** works like a car: the same spec sheet, tyres, service plan and service categories, including cabin filter and differential fluid. It has its own icon, its own outline on the [damage map](/docs/garage/condition-reports#damage-map), and its own models in the [vehicle catalog](/docs/garage/vehicle-catalog#vans-make--model--version).
+
+Did you add your van as a car? Edit the vehicle and change its type to **Van**. Nothing is lost. Marks on the damage map keep their relative position on the new outline, so check them afterwards.
 
 ## Adding a motorcycle
 
@@ -46,13 +52,13 @@ Motorcycles include built-in service categories with default intervals you can a
 | **Valve clearance check** | `24,000 km` |
 | **Fork oil** | `24 months` |
 | **Final drive oil** | `24 months` |
-| **Drive belt** | *(none)* |
+| **Drive belt** (the final-drive belt, not the [V-belt](/docs/garage/filling-in-service-entries#v-belt-and-serpentine-belt)) | *(none)* |
 | **Fork service** (seals, full service; fork oil stays its own category) | `30,000 km` |
 | **Rear shock service** | `30,000 km` |
 
-The **Tires** category (`72 months`, the common age limit for tyres) applies to cars and motorcycles.
+The **Tires** category (`72 months`, the common age limit for tyres) applies to cars, vans and motorcycles.
 
-Service entries and reminders only offer categories relevant to the vehicle type (shared categories like engine oil, brake fluid, and spark plugs, plus type-specific and custom categories). Car-only categories such as cabin filter and differential are hidden on motorcycles. Under **Settings → Service categories**, you can see which built-in categories belong to each type. Changing a vehicle's type later preserves existing entries.
+Service entries and reminders only offer categories relevant to the vehicle type (shared categories like engine oil, brake fluid, and spark plugs, plus type-specific and custom categories). Categories for cars and vans such as cabin filter and differential are hidden on motorcycles. Under **Settings → Service categories**, you can see which built-in categories belong to each type. Changing a vehicle's type later preserves existing entries.
 
 ## Intervals from your owner's manual
 
